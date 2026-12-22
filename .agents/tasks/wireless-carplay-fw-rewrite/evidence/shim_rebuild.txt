@@ -1,0 +1,28 @@
+iAP2 CarPlay identification shim — reproducible rebuild (FEAT-002 step 2)
+
+Source of truth:
+  wireless-carplay/gr86_cp_ident_shim.c
+  wireless-carplay/gr86_cp_ident_shim.map  (version script: GR86_CP_IDENT_1 { global: iAP2ServiceDeviceDiscovered; local: *; })
+
+Build command (zig 0.13.0, clang 18.1.6):
+  zig cc -target x86_64-linux-gnu.2.17 -shared -fPIC -O2 shim.c -o shim.so -Wl,--version-script=shim.map
+  (staged under a space-free path because the version-script arg cannot contain spaces)
+
+Output: package/gr86_cp_ident_shim.so
+  size   = 28536 bytes
+  sha256 = e78380cac2890acbff47cd59995097665c750531968d0e71f4f55932a7c60733
+
+Equivalence vs pre-built local-files/local-data/build-cp-ident-shim/gr86_cp_ident_shim.so
+  pre-built size   = 28600 bytes
+  pre-built sha256 = de171709075737cca705e4e60ecdce86930f886d315b3fc00b716ed6349362f1
+
+  readelf --dyn-syms, defined (non-UND) FUNC exports:
+    rebuilt :  iAP2ServiceDeviceDiscovered@@GR86_CP_IDENT_1   size 1127   (one, versioned)
+    prebuilt:  iAP2ServiceDeviceDiscovered@@GR86_CP_IDENT_1   size 1127   (one, versioned)
+
+Verdict: the rebuild exports exactly the one interposed symbol the pre-built artifact
+does, under the same version node, with identical function size. The byte difference
+between the two .so files is build-path/metadata only, not a behavioral regression.
+The rebuilt copy is what the package installs at /usr/lib64/gr86_cp_ident_shim.so,
+activated by the drop-in /etc/systemd/system/ipod-player.service.d/cpident.conf
+(Environment=LD_PRELOAD=/usr/lib64/gr86_cp_ident_shim.so).

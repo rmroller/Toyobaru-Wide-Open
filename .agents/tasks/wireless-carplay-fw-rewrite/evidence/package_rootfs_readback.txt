@@ -1,0 +1,24 @@
+== driver sha256 (expect bada7570d65a1f9519910177c00633ca41c62198eac6fa84440049558028807f) ==
+bada7570d65a1f9519910177c00633ca41c62198eac6fa84440049558028807f  /tmp/rb/lib/modules/denso/unifi_sdio.ko
+== shim sha256 ==
+e78380cac2890acbff47cd59995097665c750531968d0e71f4f55932a7c60733  /tmp/rb/usr/lib64/gr86_cp_ident_shim.so
+== bringup client sha256 (expect 7bcbde19ac7abdc2a801501bc8e0b5e2570a167f9909adaa602c38de61fd3f34) ==
+7bcbde19ac7abdc2a801501bc8e0b5e2570a167f9909adaa602c38de61fd3f34  /tmp/rb/usr/bin/gr86_ap_vif_bringup
+== drop-in ==
+[Service]
+Environment=LD_PRELOAD=/usr/lib64/gr86_cp_ident_shim.so
+== sshd PermitRootLogin ==
+PermitRootLogin yes
+== authorized_keys ==
+<redacted public key>
+== vocoderInfo line ==
+56:extended-features-1                     vocoderInfo           //Required when accessory supports CarPlay over wireless.
+== hcf 0x8042 tail ==
+ 42 80 0a 00 a1 08 11 03 0f f3 11 01 02 03
+== version string in image ==
+TG1CMM161-980== enable symlinks ==
+lrwxrwxrwx 1 root root 39 Dec 22 04:31 cplay-dhcpd.service -> /lib/systemd/system/cplay-dhcpd.service
+lrwxrwxrwx 1 root root 41 Dec 22 04:31 cplay-hostapd.service -> /lib/systemd/system/cplay-hostapd.service
+lrwxrwxrwx 1 root root 47 Dec 22 04:31 gr86-ap-vif-bringup.service -> /etc/systemd/system/gr86-ap-vif-bringup.service
+lrwxrwxrwx 1 root root 45 Dec 22 04:31 gr86-ssh-firewall.service -> /etc/systemd/system/gr86-ssh-firewall.service
+lrwxrwxrwx 1 root root 38 Dec 22 04:31 wifi-setup.service -> /lib/systemd/system/wifi-setup.service

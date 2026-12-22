@@ -1,0 +1,4 @@
+# Multi-GB build artifacts and images — kept on disk for the next car session,
+# not committed. Hashes are recorded in MANIFEST.sha256.txt.
+*.pkg
+*.img

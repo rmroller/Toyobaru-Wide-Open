@@ -1,0 +1,11 @@
+# FEAT-002 build artifacts — sha256 manifest.
+# The three multi-GB images are intentionally NOT committed to git (see .gitignore in this
+# folder); they live on disk for the next on-car session. This manifest records their hashes.
+
+ALLUPD-NAVI.pkg        3710090770  3fcec66196096ebf55e9a8b93784424867ac5f4fc6f6996964844db7634702ae
+Linux_rfs.img          3670016000  37d6ff9827cfc7f26ce23e8605913f6bafdeef57735056ac0f03988f05d73826
+Linux_rfs.base.img     3670016000  c65a522e3da7c5fc62e150cbec83e3f2a51ba82932a7e310a0cafcca5e4a7f78
+gr86_cp_ident_shim.so       28536  e78380cac2890acbff47cd59995097665c750531968d0e71f4f55932a7c60733
+
+# Official source (input, not produced here):
+# ALLUPD-NAVI.pkg (official) 4339236930  85d3812dec3813ab5cdeb5e2a8ee76622744992b041c9d88e915f370f29e8775
