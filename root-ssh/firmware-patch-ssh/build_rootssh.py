@@ -64,10 +64,26 @@ def _linux_cmd(argv):
 def _linux_path(path: Path) -> str:
     if os.name == "nt":
         p = str(path.resolve())
-        drive = p[0].lower()
-        assert drive == "c" and " " not in p, f"path must be on C:, no spaces: {p}"
-        return "/mnt/c/" + p[3:].replace("\\", "/")
+        return f"/mnt/{p[0].lower()}/" + p[3:].replace("\\", "/")
     return str(path.resolve())
+
+
+def _stage_in_wsl(data: bytes, name: str) -> str:
+    """Write `data` to a space-free WSL-native path and return that path.
+
+    debugfs `-R "write <src> <dest>"` whitespace-splits the command string, so a
+    source path containing a space (e.g. this workspace's own path) is silently
+    mis-parsed and the write corrupts the image. Staging under /tmp keeps the
+    source path space-free regardless of where the repo lives.
+    """
+    if os.name != "nt":
+        dst = Path("/tmp") / name
+        dst.write_bytes(data)
+        return str(dst)
+    dst = f"/tmp/{name}"
+    subprocess.run(["wsl.exe", "--exec", "tee", dst],
+                   input=data, stdout=subprocess.DEVNULL, check=True)
+    return dst
 
 
 def debugfs(image: Path, command: str, write: bool = True) -> str:
@@ -211,15 +227,12 @@ def create_image(out: Path, image: Path, stock_version: bytes, new_version: byte
         print("WARNING: in-image version string not found; continuing "
               "(section version still bumped). You may need --image-version-offset.")
 
-    stage = HERE / "build-tmp"
-    stage.mkdir(exist_ok=True)
     debugfs(out, "mkdir /home/root/.ssh")
     debugfs(out, "set_inode_field /home/root/.ssh mode 040700")
     for idx, (dest, (data, mode)) in enumerate(sorted(payload_files(pubkey).items())):
-        src = stage / f"file-{idx:02d}"
-        src.write_bytes(data)
+        src = _stage_in_wsl(data, f"file-{idx:02d}")
         debugfs_try(out, f"rm {dest}")
-        debugfs(out, f"write {_linux_path(src)} {dest}")
+        debugfs(out, f"write {src} {dest}")
         debugfs(out, f"set_inode_field {dest} mode 0100{mode:o}")
         stat = debugfs(out, f"stat {dest}", write=False)
         if f"Mode:  {mode:04o}" not in stat or f"Size: {len(data)}" not in stat:
