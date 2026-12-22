@@ -1,0 +1,12 @@
+# Bulk/raw dump material (README: do not commit firmware or dump images,
+# raw captures, or generated output). 253 GB of head-unit dumps, firmware
+# images, and captures; never meant to be tracked.
+local-files/
+
+# Python bytecode caches produced by research/analysis scripts.
+__pycache__/
+*.pyc
+
+# OS cruft.
+.DS_Store
+Thumbs.db
