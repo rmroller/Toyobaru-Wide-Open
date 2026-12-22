@@ -40,11 +40,11 @@
     "canmid": "CANMID_UART (C++ HCUPF, text 0x0..0x31b70): ctx 2AAC x1, CANMiddle x5, UART x16, CAN x39; types CAN_UART_ReceiveMsgBuilder/MessageHandler/RMCANMiddle. Decode site 0x10900-0x10990 (log fmt [CANID:0x%x%02x] @0x28e12): inbound frame layout = route/opcode byte at buf+0x80 (bit7 flag, low7 = code via 'and eax,0x7f', first cmp 0x20), CAN id from buf+0x82 (and 0xf) + buf+0x83 (high byte).",
     "switch_id_map": "GAP: numeric nav opcode values (left/right/up/down/select/back/display-change) at buf+0x80 feed a large branch with no literal strings/symbols; exact code->action constants not recovered statically. CANMiddle-opcode -> MeterCore MET data_id correspondence also GAP pending the nav code map.",
     "gaps": [
-      "CANMID_UART nav opcode->action map (the integer code for each of left/right/up/down/select/back/display-change at receive buffer +0x80).",
-      "CANMiddle decoded-opcode -> MeterCore MET data_id correspondence.",
-      "MeterCore off-table ids 1-4 handler vaddrs (names recovered, entry points not in the contiguous table).",
-      "MeterCore per-id SEND_* semantic name map (no data_id->name array in the binary)."
+      "CANMID_UART nav opcode->action map (the integer code for each of left/right/up/down/select/back/display-change at receive buffer +0x80); the decode site shows only a single cmp al,0x20 plus a [rsp+0x84] range check, not a large nav case table, and no routine turning a classified frame into an outbound message was recovered.",
+      "CANMiddle decoded-opcode -> MeterCore MET data_id correspondence (and whether the CANMID_UART route touches MID page selection at all; page selection is the meter-ECU mml_transition_disp channel, FEAT-002).",
+      "MeterCore off-table ids 1-4 handler vaddrs (names recovered; these are vehicle-setting switches SEND_CSTM_UNIT/XMODE_SW/ISS_SW/VDC_SW, not shown to drive MID page navigation; entry points not in the contiguous table)."
     ],
+    "met_name_map_resolved": "Per-id SEND_* names for ids 5-114 are recovered by FEAT-002 from the MeterCore name chain 0x11096 (scripts/out/middraw_recipes.json metercore.met[*].name); off-table 1-4 from rodata 0x1b270; only 115-117 remain unnamed. The earlier 'no data_id->name array' GAP is resolved for 1-114.",
     "scripts": "scripts/qnxelf.py, find_met_table.py, dump_met_table.py, analyze_uartmid.py, analyze_canmid.py; generated scripts/out/met_table.json",
     "verification": "All FEAT-001 verification commands run clean with the venv python; no qnx-extract binary executed."
   }

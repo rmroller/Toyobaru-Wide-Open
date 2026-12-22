@@ -13,12 +13,23 @@ All binaries analyzed read-only with the shared `scripts/qnxelf.py` loader
 ## Goal 1 — Switch / MID wire-format (UART frame -> CANMiddle decode -> MET id -> MID page)
 
 ### Physical path overview `[I] [qnx-decompile]`
-A steering-wheel / panel switch press travels: **switch contact -> MID serial
-line -> `devc-uartmid` (HDLC transport) -> `CANMID_UART` (CANMiddle, UART<->CAN
-decode + routing) -> MeterCore MET message (`DISPLIB_Met_Send` / `/dev/MeterCom`)
--> MET dispatch table handler -> MIDDraw page change.** The two unresolved
-semantic links (exact nav code numbers, off-table handler entry) are marked
-`[GAP]` below.
+The verified end-to-end path that selects the HU-drawn MID page is the
+**meter-ECU channel**, not a MET id. The meter ECU decides the page and reports
+it to the HU: **meter ECU -> `devc-metermid` on `/dev/MeterCom`
+(`devctl 0xc0080602` receive) -> MeterCore `uart_recv` struct 0x22f360 bytes
+`mml_transition_disp` (+0x184) and +0x187 -> MeterCore 0xcf0d looks the pair up
+in table 0x2268c0 -> `base_type` -> MIDDraw base-page draw.** This is corrected
+and detailed in Goal 4 (the `/dev/MeterCom` channel) and Goal 3 (the 0x2268c0
+page table); the fold-in list item 4 states the same: the page decision reaches
+the HU as `mml_transition_disp`, not as a MET id. `[V] [qnx-decompile]`
+
+The `devc-uartmid` / `CANMID_UART` chain below is a **separate CAN/UART route**
+that this analysis did not connect to MID page selection. CANMID_UART decodes
+inbound frames and builds CAN ids, but no link from its decoded opcodes to a MID
+page change (nor to a MET `data_id`) was recovered statically, so this whole
+route stays `[I]`/`[GAP]`: **switch contact -> MID serial line -> `devc-uartmid`
+(HDLC transport) -> `CANMID_UART` (CANMiddle UART<->CAN decode) -> [GAP: no shown
+tie to page selection].** `[I] [qnx-decompile]`
 
 ### HDLC transport — `extract-boot/usr/bin/devc-uartmid` (text 0x0..0x60f4) `[V] [qnx-decompile]`
 `scripts/analyze_uartmid.py` confirms the framing the emulator's TX decoder
@@ -55,36 +66,52 @@ context: `2AAC` ×1, `CANMiddle` ×5, `UART` ×16, `CAN` ×39, and RTTI type nam
 `CAN_UART_ReceiveMsgBuilder`, `CANReceiveDataFrame`, `CANSendDataFrame`,
 `MessageBuilder`, `MessageHandler`, `RMCANMiddle`, `UARTMessage`, `SimpleReceiver`.
 
-**Inbound switch frame layout, recovered at the decode site 0x10900–0x10990** (the
-`[CANID:0x%x%02x]` log format at vaddr 0x28e12 is assembled here): `[V]`
+**Inbound switch frame layout, recovered at the decode site 0x10947–0x10995** (the
+`[CANID:0x%x%02x]` log format at vaddr 0x28e12 is assembled by the lea at 0x10950): `[V]`
 
 | receive-buffer offset | meaning |
 |---|---|
-| `+0x80` | route/opcode byte: bit7 is a flag (`test al,al; jns`), low 7 bits are the code (`and eax,0x7f`), first branch compares `0x20` |
-| `+0x82` | CAN id low nibble group (`movzx; and ecx,0xf`) |
-| `+0x83` | CAN id high byte (passed as `r8d` into the `%x%02x` format) |
+| `+0x80` | opcode byte: `movzx eax,[rsp+0x80]; test al,al; jns 0x10e60` tests bit7, then `and eax,0x7f; cmp al,0x20; je 0x10cd0` compares the low 7 bits against `0x20` |
+| `+0x82` | CAN id low nibble group (`movzx ecx,[rsp+0x82]; and ecx,0xf`) |
+| `+0x83` | CAN id high byte (`movzx r8d,[rsp+0x83]`, passed as `r8d` into the `%x%02x` format at 0x10947/0x10950) |
 
-So CANMiddle builds the outbound CAN id from two buffer bytes and classifies the
-payload by the masked 7-bit opcode at +0x80. `[V] [qnx-decompile]`
+So CANMiddle builds the outbound CAN id string from two buffer bytes and then
+branches on the opcode byte at +0x80. `[V] [qnx-decompile]`
+(`scripts/analyze_canmid.py` prints the decode site 0x108c0–0x109d0 and both
+branch targets; the `[CANID:0x%x%02x]` format lea at 0x10950 confirms the
+assembly point.)
 
+- **The bit7 test at +0x80 is not a nav-code flag.** The string adjacent to the
+  CANID format at 0x28e12 is `::: M/S bit error, ms =` (0x28e23). Both arms of
+  the +0x80 branch — the `jns 0x10e60` target and the fall-through after `cmp
+  al,0x20` — immediately call a 2-argument compare helper `0x7610` (`edx=2`,
+  `cmp eax,1`) and, on mismatch, assemble an error log via repeated string-append
+  calls (`0x7190`) ending in `ERROR_CODE =` and `::: Pid =` with source-line
+  immediates `0x29f`/`0x2c2`. These are error/assertion sites, so bit7 reads as a
+  validity bit (consistent with the "M/S bit error" string), not a navigation
+  flag. `[V] [qnx-decompile]`
 - **`[GAP]` nav code map (left/right/up/down/select/back/display-change).** The
-  masked 7-bit opcode at buffer +0x80 feeds a large branch (`and eax,0x7f; cmp
-  al,0x20; je ...` onward) whose individual case values are not backed by any
-  literal strings or exported symbols in this stripped C++ binary. Recovering
-  the numeric code -> nav-action mapping requires tracing that branch / the
-  `MessageHandler` vtable dispatch, which was not completed statically. What is
-  missing precisely: the integer opcode constant for each of
-  left/right/up/down/select/back/display-change at buffer offset +0x80.
-  `[GAP] [qnx-decompile]`
+  disassembly at the decode site shows only the single `cmp al,0x20` on the
+  masked +0x80 opcode and a `[rsp+0x84]` range check (`sub 1; cmp al,7; ja`)
+  inside the 0x10cd0 arm; it does **not** contain a large case table of nav
+  opcodes at this site. A numeric code -> nav-action mapping is therefore not
+  recoverable here and would require following the `MessageHandler` dispatch
+  that consumes these classified frames, which was not completed statically.
+  What is missing precisely: the integer opcode constant for each of
+  left/right/up/down/select/back/display-change, and the routine that turns a
+  classified frame into an outbound message. `[GAP] [qnx-decompile]`
 
-### Tie to MeterCore `[I] [qnx-decompile]`
-CANMiddle's decoded switch message enters MeterCore as a MET message whose MET
-`data_id` selects a handler in the dispatch table (Goal 2). The off-table ids
-1–4 (`SEND_CSTM_UNIT` / `SEND_XMODE_SW` / `SEND_ISS_SW` / `SEND_VDC_SW`,
-confirmed as a descending name run at MeterCore rodata 0x1b270) are the
-switch-class MET commands; a display/page change then reaches MIDDraw. The exact
-CANMiddle-opcode -> MET-`data_id` correspondence is unresolved pending the nav
-code map above. `[GAP] [qnx-decompile]`
+### Tie to MeterCore `[GAP] [qnx-decompile]`
+No tie from the CANMID_UART route to MID page selection was recovered. The
+page-selection path is the meter-ECU `mml_transition_disp` channel in the
+overview above (verified in Goal 3/Goal 4), not a CANMiddle-produced MET id.
+The off-table ids 1–4 (`SEND_CSTM_UNIT` / `SEND_XMODE_SW` / `SEND_ISS_SW` /
+`SEND_VDC_SW`, confirmed as a descending name run at MeterCore rodata 0x1b270)
+are **vehicle-setting switches** (custom-unit, X-mode, ISS, VDC); nothing in the
+analysis links them to MID page navigation, so they are not "the switch-class
+MET commands that change the page". The CANMiddle-opcode -> MET-`data_id`
+correspondence, and any CANMiddle role in page changes, remain unresolved
+pending the nav code map above. `[GAP] [qnx-decompile]`
 
 ---
 
@@ -130,27 +157,31 @@ Every handler is `void handler(msg* rdi)`:
 ### High-value handler vaddrs `[V] [qnx-decompile]`
 (full list in met_table.json → `high_value_handlers`)
 
-| data_id | role (plan) | handler vaddr | note |
-|---|---|---|---|
-| 19 | nav/TBT | 0x105b9 | thin dispatcher, calls 0x16c99/0xc2de |
-| 20 | nav/TBT | 0x1062c | int32 -> global [rip+0x21d048] |
-| 22 | nav/TBT | 0x107df | int32 -> global [rip+0x21ce99], redraw |
-| 41 | (was anon) | 0xf980 | 4-way config-gated |
-| 42 | (was anon) | 0xfa53 | |
-| 43 | (was anon) | 0xfae9 | |
-| 44 | (was anon) | 0x10662 | |
-| 45 | (was anon) | 0x10815 | copies 272-byte struct |
-| 76 | (was anon) | 0xfcff | int32 -> 0x16ae3 |
-| 99 | (was anon) | 0x10297 | |
-| 100 | (was anon) | 0x10af6 | no-op stub |
-| 115 | switch/display | 0xfff1 | int32 -> setter 0x172a7 |
-| 116 | switch/display | 0x10013 | int32 -> setter 0x172ba |
+Names below are the recovered MET names from the MeterCore name chain 0x11096
+(`scripts/out/middraw_recipes.json` → `metercore.met[*].name`); 115–117 have no
+name in that chain and stay `[GAP]`.
 
-- **`[GAP]` per-id semantic names.** MeterCore has no `data_id -> name` array;
-  the `SEND_*` strings are referenced individually inside handler callees, so a
-  complete numeric-id -> `SEND_*` label map is not recoverable without tracing
-  every handler's callee chain. The off-table 1–4 names are the exception
-  (recovered from the rodata name run). `[GAP] [qnx-decompile]`
+| data_id | MET name | handler vaddr | note |
+|---|---|---|---|
+| 19 | SEND_AA_NAVIGATION_STATUS | 0x105b9 | thin dispatcher, calls 0x16c99/0xc2de |
+| 20 | SEND_AA_NAVIGATION_INFO_UPDATA | 0x1062c | int32 -> global [rip+0x21d048] |
+| 22 | SEND_CP_NAVIGATION_INFO_UPDATA | 0x107df | int32 -> global [rip+0x21ce99], redraw |
+| 41 | REPLY_ROUTE_GUIDANCE_STATE | 0xf980 | 4-way config-gated |
+| 42 | REPLY_GET_CURRENT_ROAD_INFO | 0xfa53 | |
+| 43 | REPLY_GET_NEXT_GUIDANCE_INFO | 0xfae9 | |
+| 44 | REPLY_GET_AA_NEXT_GUIDANCE_INFO | 0x10662 | |
+| 45 | REPLY_GET_CP_NEXT_GUIDANCE_INFO | 0x10815 | copies 272-byte struct |
+| 76 | SOCKET_SEND_NAVI_IMAGE_UPDATE | 0xfcff | int32 -> 0x16ae3 |
+| 99 | SEND_CONNECTION_SERVICE_INFO | 0x10297 | |
+| 100 | SEND_LAYER_CONFIGURATION | 0x10af6 | no-op stub |
+| 115 | `[GAP]` unnamed | 0xfff1 | int32 -> setter 0x172a7; no name, no PPS field |
+| 116 | `[GAP]` unnamed | 0x10013 | int32 -> setter 0x172ba; no name, no PPS field |
+
+- **`[V]` per-id names for ids 5–114** are recovered from the MeterCore name
+  chain at 0x11096 (FEAT-002), listed with their PPS fields in
+  `scripts/out/middraw_recipes.json`. Off-table ids 1–4 are named from the
+  separate rodata run at 0x1b270. **`[GAP]`** only ids 115–117 remain unnamed
+  (no entry in the 0x11096 chain). `[V]/[GAP] [qnx-decompile]`
 
 ---
 
