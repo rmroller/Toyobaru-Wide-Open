@@ -1,0 +1,23 @@
+﻿msoc_ver=TG1CMM181-980
+judge_kenpro_line39=exit 1
+wifi_station_script=755 0:0
+wifi_station_unit=644 0:0
+wifi_station_conf=600 0:0
+wifi_station_symlink=/lib/systemd/system/gr86-wifi-station.service
+driver_sha256=bada7570d65a1f9519910177c00633ca41c62198eac6fa84440049558028807f
+shim_present=yes
+cpident_conf=yes
+ap_symlinks=cplay-dhcpd.service,cplay-hostapd.service,gr86-ap-vif-bringup.service,wifi-setup.service,
+vif_client=yes
+vocoderInfo=1
+ssh_firewall_symlink=yes
+root_authorized_keys=<redacted public key>
+sshd_config_global:
+PermitRootLogin no
+PasswordAuthentication no
+PermitEmptyPasswords no
+sshd_config_match_block:
+Match User root
+    PermitRootLogin yes
+    PasswordAuthentication yes
+sshd_socket_listen=6:ListenStream=0.0.0.0:5657

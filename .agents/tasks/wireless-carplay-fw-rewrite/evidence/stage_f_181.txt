@@ -1,0 +1,2 @@
+staged F:\MSOC\TG1CMM\ALLUPD-NAVI.pkg size=3710090770 sha256=2088aa2cb4f70f80b5d4568908a9c229cc72f99174c2e4d65868d6f805a0cc38 (matches built package)
+F: cleanup check: F:\MSOC\TG1CMM\ALLUPD-NAVI.pkg is the only firmware package file anywhere on F:; no .prev-c936de95 backup found (already absent); F:\REPRO_MNG.csv and F:\AUDIO\ untouched.

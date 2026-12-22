@@ -208,6 +208,70 @@ nl80211 path is itself refused on this variant. They do not interfere with the h
 
 ---
 
+## 5a. `TG1CMM181-980` — eth_debug (wired SSH) fix (this session)
+
+`180-980` was flashed to the real car and verified installed (unit shows `180-980`), but wired
+SSH on `eth_debug` (`root@192.168.3.55:5657`) did not come up — only SSH over the WiFi path
+worked once the unit was joined to an iPhone-hotspot network (even then, SSH on 5657 still
+timed out at `172.20.10.2`). Root cause, found by diffing the `180` rootfs against the
+previous working wireless-SSH build's `do_edits.sh`: **the `180` package never patched
+`/usr/bin/judge_kenpro.sh`.** That script's line 39, `exit ${KENPRO_BIT}`, is the eth_debug
+gate — the prior working wireless-SSH build changed it to `exit 1` and that change was lost
+when `180` was built from a different lineage. `sshd.socket` on `180` already listens on
+`0.0.0.0:5657`, so the only missing piece was this gate script.
+
+**`181-980` adds, on top of the already-edited `180` rootfs (all `180` payload preserved):**
+
+| Path | Change |
+|---|---|
+| `/usr/bin/judge_kenpro.sh` | line 39 `exit ${KENPRO_BIT}` → `exit 1` (eth_debug enabler) |
+| `/usr/bin/gr86-wifi-station.sh` (0:0, 755) | installed — joins `/etc/gr86-wifi.conf` on `unifi0`, DHCPs, never touches `tel.service` |
+| `/lib/systemd/system/gr86-wifi-station.service` (0:0, 644) + `multi-user.target.wants` enable symlink | installed/enabled |
+| `/etc/gr86-wifi.conf` (0:0, 600) | installed with placeholder SSID/PSK (must be edited before relying on it) |
+| `/etc/ssh/sshd_config` | reconciled: global posture tightened to key-only (`PermitRootLogin no`, `PermitEmptyPasswords no`, `PasswordAuthentication no` — `180` shipped these as globally `yes`/`yes`/`yes`), plus one new `Match User root` block (`PermitRootLogin yes`, `PasswordAuthentication yes`) so root can still log in with its existing password hash and with the key already installed by `180`. No duplicate blocks; `180`'s existing `root` `authorized_keys` (owner key `gr86-headunit-owner`) was left untouched — not overwritten, not duplicated. |
+| `/usr/etc/version/linux/msoc_ver` | `TG1CMM180-980` → `TG1CMM181-980` (13 bytes in, 13 bytes out) |
+
+`adit-service`'s shadow/`.ssh` state from `180` was inspected and left as-is — out of this
+change's scope, no duplication risk since nothing in `180` touched it beyond what was already
+there.
+
+Edited via WSL loop-mount of a working copy of `180`'s `Linux_rfs.img` (not debugfs — the
+workspace path contains a space, `Kiro WorkSpaces`, which a prior session found corrupts
+debugfs `-R` writes; loop-mount is block-level and unaffected). `e2fsck -fn` clean before and
+after. `180`'s own payload (patched `unifi_sdio.ko` `bada7570…`, `gr86_cp_ident_shim.so`,
+`cpident.conf`, the `cplay-hostapd`/`wifi-setup`/`cplay-dhcpd` AP symlinks, `gr86_ap_vif_bringup`
++ its unit, the `0x8042` hcf record, `carplay.cfg` `vocoderInfo`, the `gr86-ssh-firewall`
+symlink) was read back byte-for-byte/bit-for-bit identical (`evidence/package_rootfs_readback_181.txt`).
+
+**Validation:**
+
+- `validate_pkg.py … --version TG1CMM181-980` → `PASS: canonical structure, contiguous data,
+  CRCs, rootfs, and all NAVIHVOS bytes verified` (`evidence/package_validation_181.txt`).
+- `gate_sim.py … --current TG1CMM180-980` → `ALL GATES PASS` (`evidence/package_gate_sim_181.txt`);
+  G4 confirms `181-980 > 180-980` against the real on-car baseline; G7 confirms all 14 signed
+  entries (`bzImage`/`bzImage.sign`/`linux.config_1..6`/`.sign`) remain byte-identical to the
+  official source — untouched.
+- `e2fsck -fn` on the edited rootfs: clean, exit 0 (`evidence/package_e2fsck_181.txt`).
+- Final package: `package/ALLUPD-NAVI-181.pkg`, **3,710,090,770 B**, SHA-256
+  **`2088aa2cb4f70f80b5d4568908a9c229cc72f99174c2e4d65868d6f805a0cc38`**
+  (`evidence/package_hashes_181.txt`). The `180` package (`package/ALLUPD-NAVI.pkg`) was left
+  untouched as a fallback.
+- Staged to `F:\MSOC\TG1CMM\ALLUPD-NAVI.pkg` (overwriting the `180` copy — this is the path
+  `REPRO_MNG.csv` maps assy `468700478*`/`468700480*` → `TG1CMM` to, the path the unit's
+  updater reads). F: copy hash confirmed to match the built package
+  (`evidence/stage_f_181.txt`). `F:\REPRO_MNG.csv` and `F:\AUDIO\` were left untouched; F: had
+  no stale firmware backups or stray `ALLUPD-NAVI*` files before or after this change, so no
+  cleanup was needed beyond the overwrite.
+
+**Still unverified — the car was not touched in this session:** whether `181-980` actually
+installs and whether `eth_debug` SSH (`root@192.168.3.55:5657`) comes up once flashed. The
+`judge_kenpro.sh` fix matches exactly what the previously-working wireless-SSH build did, and
+`sshd.socket` already listens on 5657 in this rootfs, but on-car behavior of the gate script —
+and of the new `gr86-wifi-station` service, which ships with placeholder WiFi credentials that
+must be edited before it can join a real network — is only provable by flashing and testing.
+
+---
+
 ## 5. Honest offline limits and the exact next-car-session steps
 
 **Nothing in this package's on-car behavior was verified. The car was disconnected for the

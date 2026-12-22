@@ -7,5 +7,10 @@ Linux_rfs.img          3670016000  37d6ff9827cfc7f26ce23e8605913f6bafdeef5773505
 Linux_rfs.base.img     3670016000  c65a522e3da7c5fc62e150cbec83e3f2a51ba82932a7e310a0cafcca5e4a7f78
 gr86_cp_ident_shim.so       28536  e78380cac2890acbff47cd59995097665c750531968d0e71f4f55932a7c60733
 
+# TG1CMM181-980 (this session) — adds judge_kenpro.sh eth_debug enabler + gr86-wifi-station,
+# built from the 180 rootfs above (Linux_rfs.img is the 180 base; 181 edits applied to a copy):
+ALLUPD-NAVI-181.pkg    3710090770  2088aa2cb4f70f80b5d4568908a9c229cc72f99174c2e4d65868d6f805a0cc38
+Linux_rfs.181.img      3670016000  (edited copy of Linux_rfs.img; see evidence/package_rootfs_readback_181.txt)
+
 # Official source (input, not produced here):
 # ALLUPD-NAVI.pkg (official) 4339236930  85d3812dec3813ab5cdeb5e2a8ee76622744992b041c9d88e915f370f29e8775
