@@ -22,6 +22,13 @@ Some cited material for the Toyobaru-Open-Headunit pin exists only in that repos
 
 Each domain document names its exact source paths. The imported research is evidence context, not a replacement for 68RG authority in the stated conflict areas.
 
+Additional GR86 repository citations (uncommitted task trees, no fixed commit pin — the `GR86` workspace root is not a single git repository; each nested package has its own history):
+
+- `GR86/gr86-headunit-firmware/.agents/tasks/build-ssh-package-v3/report.md`: the GR86-side three-section/`TG1CMM160-980`/SoftAP/passwordless-root update-package build, offline/emulator-validated, not hardware-confirmed. Used in [platform.md](platform.md) and [connectivity.md](connectivity.md).
+- `GR86/gr86-headunit-firmware/.agents/tasks/investigate-ssh-update-failure/report.md`: the one observed physical flash attempt against that configuration's `TG1CMM161-980` predecessor build, reported "unsuccessful" immediately after confirmation. Used in [platform.md](platform.md).
+
+These are evidence context for the 2023-TG1CMM update-package conflict recorded in [conflicts.md](../../.agents/tasks/consolidate-gr86-and-open-headunit/conflicts.md); they do not supersede the hardware-verified Toyobaru-Open-Headunit configuration for that unit.
+
 Toyobaru-Infotainment-Turbo is an older near-duplicate. Toyobaru-vm-display has uncommitted work. Neither source is copied wholesale.
 
 ## Exclusions

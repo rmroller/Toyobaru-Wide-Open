@@ -18,7 +18,9 @@
 
 [V] A runtime gate normally withholds the debug-Ethernet SSH path on this platform; a persistence patch disables that gate so the path comes up automatically on boot instead of needing a manual enable step each time.
 
-[V] The stock Linux WiFi stack can be put into a working client mode through the unit's own settings-menu WiFi-join UI. This hands the guest a real DHCP-leased interface, and this path yields root SSH with no credential injected by the research.
+[V] The stock Linux WiFi stack can be put into a working client mode through the unit's own settings-menu WiFi-join UI. This hands the guest a real DHCP-leased interface, and this path yields root SSH with no credential injected by the research. This native-join, key-only-SSH configuration is the one confirmed to flash and give root SSH on real 2023 TG1CMM hardware; see [platform.md's verified exception](platform.md#verified-exception-2023-tg1cmm-update-package-shape-hardware-proven-2026-12-20).
+
+[I] A separate line of research built a CSR SoftAP (driver `iwpriv`/`unifi0`) access point as the WiFi path instead of native client-mode join, paired with a passwordless-root SSH exception layered onto otherwise key-only sshd. That configuration passed offline/emulator validation but was not confirmed hardware-accepted; see [platform.md's verified exception](platform.md#verified-exception-2023-tg1cmm-update-package-shape-hardware-proven-2026-12-20) and [conflicts.md](../../.agents/tasks/consolidate-gr86-and-open-headunit/conflicts.md).
 
 [GAP] Live DHCP lease persistence, firewall-rule survival across reloads, and coexistence of the debug and WiFi SSH paths remain hardware-unconfirmed for every specific rebuilt package.
 
@@ -40,6 +42,7 @@ See the 68RG boundary paragraph below for the authoritative reference on this pl
 
 - `Toyobaru-Open-Headunit@373da28d559b0ccbb90804a8a45db90e5d91f050`: `research/connectivity/projection/README.md` and `usb/README.md`.
 - `Toyobaru-Open-Headunit@d526790441532a968d6677c7e39d91586f1e5fe8: .agents/tasks/{ssh-pkg-68rg/wifi-investigation.md,eth-debug-ssh-autostart/evidence.md}` (uncommitted working tree at time of citation; see [source register](sources.md)) — root SSH access paths.
+- `GR86/gr86-headunit-firmware/.agents/tasks/build-ssh-package-v3/report.md` (GR86 repository, uncommitted task tree; see [source register](sources.md)) — the alternate SoftAP/passwordless-root configuration, not hardware-confirmed.
 - `Toyobaru-Open-Headunit@d526790441532a968d6677c7e39d91586f1e5fe8: .agents/tasks/findings-iap2-identification-layer.md` (committed at `df31431`, part of `main` history) and `.agents/tasks/hardware-staging/phase-a-baseline.md` (uncommitted working tree at time of citation) — wireless CarPlay architecture verdict and the hardware-tested Bluetooth-discovery-layer fix.
 - `Toyobaru-findings-sync@91b10f230346693cc47b998fb811220e22232214`: `docs/hardware/README.md` and `wireless-aa/README.md`.
 - `gr86-usb-ethernet-evidence-review/report.md`: SHA-256 `BAEFA80023D8B84EA62120CE819E652FC087BB0DA37624A358BC87039278F2AF`.
