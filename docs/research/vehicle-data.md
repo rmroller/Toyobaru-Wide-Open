@@ -2,9 +2,9 @@
 
 ## Platform architecture clarification
 
-[V] The Linux head-unit guest and the QNX instrument-cluster/meter guest are not two ECUs joined by a vehicle bus — they are two guest VMs co-resident on one SoC under a hypervisor, sharing the GPU via GPU passthrough, bridged by a dedicated inter-VM kernel-module/daemon pair (a `service_bus` kernel module plus a `bus_proxy` daemon) over a private internal virtio network link, separate from the vehicle's actual CAN bus.
+[V] The Linux head-unit guest and the QNX instrument-cluster/meter guest are not two ECUs joined by a vehicle bus — they are two guest VMs co-resident on one SoC under a hypervisor, sharing the GPU via GPU passthrough, bridged by the Hydra and service-bus stack described in `platform.md`, separate from the vehicle's actual CAN bus.
 
-> Correction: this document's CAN-delivery section already describes a QNX+Linux split bridged by `hydra_core`/`service_bus` over SDIO, which was correct as far as it went; this clarifies that the bridge is a hypervisor/VM relationship on shared silicon, not a bus connection between separate ECU hardware — readers should not infer two physical boxes.
+> Correction: platform.md describes the guests as communicating through the Hydra and service-bus stack over SDIO, and earlier wording here could be read as two separate ECUs on a bus; this clarifies that the bridge is a hypervisor/VM relationship on shared silicon, not a bus connection between separate ECU hardware — readers should not infer two physical boxes.
 
 [GAP] The Linux guest has zero CAN-bus kernel support and cannot see steering-wheel/MID switch input at all; that path is entirely internal to the QNX side and was not observable from the Linux guest in this investigation.
 
