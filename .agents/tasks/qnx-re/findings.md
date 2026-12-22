@@ -418,10 +418,12 @@ models only the devc-uartmid EXFM boot frames.
    page decision reaches the HU as `mml_transition_disp`, not as a MET id. `[I]`
 
 ### Goal 2: MET ids
-5. **Use the recovered MET id -> name map.** It covers ids 1–4 and 5–114 from the
-   MeterCore name chain 0x11096; 115–117 stay unnamed. This resolves the FEAT-001
-   "per-id semantic names" [GAP]. The map is in `scripts/out/middraw_recipes.json`
-   (`metercore.met[*].name`, `.pps_fields`). The community offset 0x327760 is the
+5. **Use the recovered MET id -> name map.** The MeterCore name chain 0x11096 names
+   ids 5–114; off-table ids 1–4 (`SEND_CSTM_UNIT`/`SEND_XMODE_SW`/`SEND_ISS_SW`/
+   `SEND_VDC_SW`) are named from the separate rodata run at 0x1b270 (FEAT-001); ids
+   115–117 stay unnamed. Together these resolve the FEAT-001 "per-id semantic names"
+   [GAP] for 1–114. The 5–114 map (with PPS fields) is in
+   `scripts/out/middraw_recipes.json` (`metercore.met[*].name`, `.pps_fields`). The community offset 0x327760 is the
    Ghidra image base 0x100000 plus the real vaddr 0x227760. `[V]` arithmetic.
 6. **Inject app data as MET messages** instead of PPS writes, when a guest helper is
    available. Send `MsgSend(name_open("meter_msg_passing"), buf, 0x408)` with `buf+0x18`
@@ -457,7 +459,7 @@ models only the devc-uartmid EXFM boot frames.
     BT 31–35, USB 54–59, iPod 36–40, AUX 97, CarPlay 72/73, AA 70/71). On the Linux side
     these mirror the same service packages the Director SWF uses (`usradio`,
     `btaudio`, `solidmv`, …), so the emulator's offline audio/radio services
-    (`linux-hmi/guest/offline_audio.py`, `radio_runtime.py`) are the right upstream for a
+    (`linux-hmi/guest/offline_audio.py`, `linux-hmi/radio_runtime.py`) are the right upstream for a
     MeterService-shaped feeder. `[I]`
 12. **Volume.** MET 87 `{volume_icon, volume_mute, volume_value}`; the interrupt
     request fires 130 with `intena_volume`. `[V]`
