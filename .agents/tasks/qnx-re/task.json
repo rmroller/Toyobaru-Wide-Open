@@ -1,0 +1,7 @@
+{
+  "task_id": "task-qnx-re",
+  "task_description": "Reverse-engineer the extracted QNX binaries (devc-uartmid, CANMID_UART, MeterCore, MIDDraw, MeterService, libdispmet.so) to recover the real mechanisms the GR86 emulator stands in for, and write .agents/tasks/qnx-re/findings.md addressing four goals in priority order: (1) steering-wheel/MID switch UART+CANMiddle wire-format and nav id map to replace the Phase-2 page-cycle stand-in, (2) MeterCore MET dispatch table + handler structs, (3) MIDDraw scene/field semantics incl. TBT/naviImage page recipes, (4) app feed paths (DISPLIB_Met_Send -> /dev/MeterCom and SWF/HMI). No binaries executed, no git commit, old Toyobaru-Open-Headunit untouched, extracted binaries read-only.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}

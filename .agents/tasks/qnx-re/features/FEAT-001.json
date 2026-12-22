@@ -1,0 +1,51 @@
+{
+  "id": "FEAT-001",
+  "type": "docs",
+  "description": "Recover the switch/MID wire-format (Goal 1, the #1 unblock) and the MeterCore MET dispatch table + handler structs (Goal 2) from the actual binaries, and write their sections of .agents/tasks/qnx-re/findings.md. These two goals share the MeterCore binary and the UART/CAN switch chain, so they are one coherent unit: the end-to-end switch path (UART frame -> CANMiddle decode -> MET id/struct -> page change) needs both the UART/CAN decode AND the MeterCore dispatch-table entry points. Build the shared qnxelf.py toolchain here since Goal 1/2 are the first consumers. This feature leaves findings.md with Goals 1 and 2 complete and the shared scripts in place for FEAT-002.",
+  "status": "completed",
+  "steps": [
+    "Create .agents/tasks/qnx-re/scripts/qnxelf.py: a shared QNX x86-64 PIE helper that loads an ELF with pyelftools, lists PT_LOAD segments, maps vaddr<->fileoff, enumerates dynamic symbols MANUALLY by walking PT_DYNAMIC (DT_SYMTAB/DT_STRTAB/DT_GNU_HASH) because get_section_by_name('.dynsym') returns 0 for these stripped QNX binaries, provides a capstone Cs(CS_ARCH_X86, CS_MODE_64) disassembly helper, and a find_pointers(lo, hi) scanner over the RW segment for 8-byte LE pointers landing in [lo,hi). Give it an __main__ self-check that prints the segment table and dynsym count for a path argument. Reuse/fold in the existing scripts/_probe_sections.py and _probe_segments.py logic.",
+    "Create scripts/analyze_uartmid.py for local-files/local-data/qnx-extract/extract-boot/usr/bin/devc-uartmid. Confirm (or correct) the HDLC framing constants that uartmid_peer.py cites (framing at 0x2dd0/0x27a0, receive checks at 0x2910/0x2af0; flag 0x7e, escape 0x7d, addr 0xff, ctrl 0x03, poly 0x8408, residue 0xF0B8) against THIS ELF, then disassemble the receive/dispatch side to recover how an inbound frame's route/opcode bytes are classified and where non-EXFM (switch) frames are routed. Output the switch-direction frame layout: address, control, route byte(s), payload offsets.",
+    "Create scripts/analyze_canmid.py for local-files/local-data/qnx-extract/extract-boot/usr/bin/CANMID_UART (the 217KB ELF, NOT the 394-B shell wrapper of the same name under headunit-emu). Verify the community context (ApID CAN, ctx 2AAC, thread CANMID_UART) against strings/symbols in this ELF, locate the UART->CAN decode routine, recover how a decoded switch frame becomes the outbound message/id toward MeterCore/MIDDraw, and extract the switch-code table. Identify the MID page-navigation codes: left/right/up/down/select/back / display-change. Where a code cannot be resolved statically, record a precise [GAP] naming exactly what is missing.",
+    "Create scripts/find_met_table.py: scan MeterCore's RW segment (vaddr 0x226848..) for runs of 16-byte records whose +8 field is a pointer into the text segment (0x0..0x25c34) and whose +0 field is a small int data_id; find the ~110-entry contiguous run with ids ~5-117. Report the table's real vaddr/fileoff in THIS binary (expect it is NOT the community 0x327760, which is out of range).",
+    "Create scripts/dump_met_table.py (imports find_met_table.py): emit all 114 data_id->handler vaddr mappings (110 on-table ids 5-117 plus off-table 1-4 = SEND_CSTM_UNIT/XMODE_SW/ISS_SW/VDC_SW) to scripts/out/met_table.json, then disassemble the high-value handlers (nav/TBT 19/20/22, audio, volume, the switch/display ids, and the 10 previously-anonymous handlers 41-45/76/99-100/115-116) to recover each expected argument struct / payload field layout.",
+    "Write the Goal 1 section of .agents/tasks/qnx-re/findings.md: the end-to-end switch path (physical press -> UART frame bytes -> CANMiddle decode -> MET id/struct -> MID page change), the concrete byte/struct wire format, and the nav id map, cross-referencing MeterCore off-table ids 1-4 and any switch/display MET id to tie CANMiddle output to the MeterCore entry point. Every claim tagged [V]/[I]/[GAP] and [qnx-decompile].",
+    "Write the Goal 2 section of findings.md: the dispatch-table location/shape confirmed in this binary, the full 114-id dump reference (met_table.json), and the recovered handler structs for the high-value ids. Every claim tagged [V]/[I]/[GAP] and [qnx-decompile]."
+  ],
+  "acceptance_criteria": [
+    "scripts/qnxelf.py self-check prints MeterCore text segment 0x0..0x25c34, RW segment vaddr 0x226848, and a non-zero dynamic-symbol count.",
+    "scripts/analyze_uartmid.py and scripts/analyze_canmid.py each run clean against their named read-only binary and print the recovered switch framing / decode routine / nav switch-code map (or a precise [GAP]).",
+    "scripts/out/met_table.json contains 114 data_id->handler entries with ids spanning ~5-117 plus off-table 1-4.",
+    "findings.md Goal 1 section states the concrete switch wire-format + nav id map, and Goal 2 section states the table location + key handler structs, each claim tagged [V]/[I]/[GAP] and [qnx-decompile].",
+    "No qnx-extract binary was executed; no git commit; old Toyobaru-Open-Headunit untouched."
+  ],
+  "verification": [
+    "Run: & 'D:\\Downloads\\Kiro WorkSpaces\\.kiro\\.venv\\Scripts\\python.exe' '.agents\\tasks\\qnx-re\\scripts\\qnxelf.py' 'local-files\\local-data\\qnx-extract\\extract-image3\\usr\\bin\\MeterCore' and confirm the segment table + non-zero dynsym count.",
+    "Run analyze_uartmid.py against extract-boot/usr/bin/devc-uartmid and analyze_canmid.py against extract-boot/usr/bin/CANMID_UART; confirm each prints its recovered output without error.",
+    "Run dump_met_table.py against extract-image3/usr/bin/MeterCore and confirm scripts/out/met_table.json has 114 entries (e.g. python -c reading the json length).",
+    "Open findings.md and confirm Goal 1 and Goal 2 sections exist with tagged claims."
+  ],
+  "blocked_reason": null,
+  "findings": {
+    "met_table_vaddr": "0x227760",
+    "met_table_fileoff": "0x27760",
+    "met_record_layout": "16 bytes {int32 data_id; int32 pad=0; void* handler}",
+    "met_on_table_count": 110,
+    "met_on_table_id_range": "5..117 (unsorted, ids 5-9 interleaved; terminator data_id=122 handler=0 at 0x227e40)",
+    "met_off_table_ids": {"1": "SEND_CSTM_UNIT", "2": "SEND_XMODE_SW", "3": "SEND_ISS_SW", "4": "SEND_VDC_SW (names from rodata run at 0x1b270; handler vaddrs GAP)"},
+    "met_table_json": "scripts/out/met_table.json (114 entries = 110 on-table + 4 off-table)",
+    "handler_abi": "void handler(msg* rdi); payload read via shared accessor 0xe355 which does mov rax,[rdi]; mov eax,[rax] => msg struct +0 is int32 value. id45@0x10815 copies a 272-byte (0x22-qword) struct; id100@0x10af6 is a no-op stub; id41@0xf980 is config-gated.",
+    "high_value_handler_vaddrs": {"19": "0x105b9", "20": "0x1062c", "22": "0x107df", "41": "0xf980", "42": "0xfa53", "43": "0xfae9", "44": "0x10662", "45": "0x10815", "76": "0xfcff", "99": "0x10297", "100": "0x10af6", "115": "0xfff1", "116": "0x10013"},
+    "uartmid": "devc-uartmid (text 0x0..0x60f4) is pure HDLC transport: flag 0x7e(x10), escape 0x7d(x10), addr 0xff(x12), residue 0xF0B8(x1); framing writer 0x27a0 (via 0x2dd0), RX de-stuff 0x2910; ctrl 0x03 = 'mov esi,3', CRC = byte-wise 0xff/xor loop at 0x2b20 (no literal 0x8408). NO EXFM-vs-switch routing in this ELF [GAP -> CANMID_UART].",
+    "canmid": "CANMID_UART (C++ HCUPF, text 0x0..0x31b70): ctx 2AAC x1, CANMiddle x5, UART x16, CAN x39; types CAN_UART_ReceiveMsgBuilder/MessageHandler/RMCANMiddle. Decode site 0x10900-0x10990 (log fmt [CANID:0x%x%02x] @0x28e12): inbound frame layout = route/opcode byte at buf+0x80 (bit7 flag, low7 = code via 'and eax,0x7f', first cmp 0x20), CAN id from buf+0x82 (and 0xf) + buf+0x83 (high byte).",
+    "switch_id_map": "GAP: numeric nav opcode values (left/right/up/down/select/back/display-change) at buf+0x80 feed a large branch with no literal strings/symbols; exact code->action constants not recovered statically. CANMiddle-opcode -> MeterCore MET data_id correspondence also GAP pending the nav code map.",
+    "gaps": [
+      "CANMID_UART nav opcode->action map (the integer code for each of left/right/up/down/select/back/display-change at receive buffer +0x80).",
+      "CANMiddle decoded-opcode -> MeterCore MET data_id correspondence.",
+      "MeterCore off-table ids 1-4 handler vaddrs (names recovered, entry points not in the contiguous table).",
+      "MeterCore per-id SEND_* semantic name map (no data_id->name array in the binary)."
+    ],
+    "scripts": "scripts/qnxelf.py, find_met_table.py, dump_met_table.py, analyze_uartmid.py, analyze_canmid.py; generated scripts/out/met_table.json",
+    "verification": "All FEAT-001 verification commands run clean with the venv python; no qnx-extract binary executed."
+  }
+}

@@ -1,0 +1,758 @@
+{
+  "binary": "MeterCore",
+  "table_vaddr": 2258784,
+  "table_fileoff": 161632,
+  "record_size": 16,
+  "record_layout": "{int32 data_id; int32 pad; void* handler}",
+  "on_table_count": 110,
+  "off_table_count": 4,
+  "total": 114,
+  "entries": [
+    {
+      "data_id": 10,
+      "handler_vaddr": 58388,
+      "table_vaddr": 2258784,
+      "off_table": false
+    },
+    {
+      "data_id": 11,
+      "handler_vaddr": 86982,
+      "table_vaddr": 2258800,
+      "off_table": false
+    },
+    {
+      "data_id": 12,
+      "handler_vaddr": 58433,
+      "table_vaddr": 2258816,
+      "off_table": false
+    },
+    {
+      "data_id": 24,
+      "handler_vaddr": 61886,
+      "table_vaddr": 2258832,
+      "off_table": false
+    },
+    {
+      "data_id": 30,
+      "handler_vaddr": 58580,
+      "table_vaddr": 2258848,
+      "off_table": false
+    },
+    {
+      "data_id": 31,
+      "handler_vaddr": 59397,
+      "table_vaddr": 2258864,
+      "off_table": false
+    },
+    {
+      "data_id": 36,
+      "handler_vaddr": 59538,
+      "table_vaddr": 2258880,
+      "off_table": false
+    },
+    {
+      "data_id": 46,
+      "handler_vaddr": 59679,
+      "table_vaddr": 2258896,
+      "off_table": false
+    },
+    {
+      "data_id": 47,
+      "handler_vaddr": 59713,
+      "table_vaddr": 2258912,
+      "off_table": false
+    },
+    {
+      "data_id": 48,
+      "handler_vaddr": 59837,
+      "table_vaddr": 2258928,
+      "off_table": false
+    },
+    {
+      "data_id": 49,
+      "handler_vaddr": 59961,
+      "table_vaddr": 2258944,
+      "off_table": false
+    },
+    {
+      "data_id": 50,
+      "handler_vaddr": 60034,
+      "table_vaddr": 2258960,
+      "off_table": false
+    },
+    {
+      "data_id": 51,
+      "handler_vaddr": 60220,
+      "table_vaddr": 2258976,
+      "off_table": false
+    },
+    {
+      "data_id": 53,
+      "handler_vaddr": 60344,
+      "table_vaddr": 2258992,
+      "off_table": false
+    },
+    {
+      "data_id": 54,
+      "handler_vaddr": 60378,
+      "table_vaddr": 2259008,
+      "off_table": false
+    },
+    {
+      "data_id": 55,
+      "handler_vaddr": 60567,
+      "table_vaddr": 2259024,
+      "off_table": false
+    },
+    {
+      "data_id": 56,
+      "handler_vaddr": 60763,
+      "table_vaddr": 2259040,
+      "off_table": false
+    },
+    {
+      "data_id": 60,
+      "handler_vaddr": 60797,
+      "table_vaddr": 2259056,
+      "off_table": false
+    },
+    {
+      "data_id": 61,
+      "handler_vaddr": 60921,
+      "table_vaddr": 2259072,
+      "off_table": false
+    },
+    {
+      "data_id": 62,
+      "handler_vaddr": 61045,
+      "table_vaddr": 2259088,
+      "off_table": false
+    },
+    {
+      "data_id": 13,
+      "handler_vaddr": 62450,
+      "table_vaddr": 2259104,
+      "off_table": false
+    },
+    {
+      "data_id": 14,
+      "handler_vaddr": 62725,
+      "table_vaddr": 2259120,
+      "off_table": false
+    },
+    {
+      "data_id": 16,
+      "handler_vaddr": 63035,
+      "table_vaddr": 2259136,
+      "off_table": false
+    },
+    {
+      "data_id": 15,
+      "handler_vaddr": 64598,
+      "table_vaddr": 2259152,
+      "off_table": false
+    },
+    {
+      "data_id": 17,
+      "handler_vaddr": 63357,
+      "table_vaddr": 2259168,
+      "off_table": false
+    },
+    {
+      "data_id": 18,
+      "handler_vaddr": 63408,
+      "table_vaddr": 2259184,
+      "off_table": false
+    },
+    {
+      "data_id": 41,
+      "handler_vaddr": 63872,
+      "table_vaddr": 2259200,
+      "off_table": false
+    },
+    {
+      "data_id": 42,
+      "handler_vaddr": 64083,
+      "table_vaddr": 2259216,
+      "off_table": false
+    },
+    {
+      "data_id": 43,
+      "handler_vaddr": 64233,
+      "table_vaddr": 2259232,
+      "off_table": false
+    },
+    {
+      "data_id": 25,
+      "handler_vaddr": 61554,
+      "table_vaddr": 2259248,
+      "off_table": false
+    },
+    {
+      "data_id": 26,
+      "handler_vaddr": 61637,
+      "table_vaddr": 2259264,
+      "off_table": false
+    },
+    {
+      "data_id": 27,
+      "handler_vaddr": 61720,
+      "table_vaddr": 2259280,
+      "off_table": false
+    },
+    {
+      "data_id": 28,
+      "handler_vaddr": 61803,
+      "table_vaddr": 2259296,
+      "off_table": false
+    },
+    {
+      "data_id": 29,
+      "handler_vaddr": 58524,
+      "table_vaddr": 2259312,
+      "off_table": false
+    },
+    {
+      "data_id": 66,
+      "handler_vaddr": 61203,
+      "table_vaddr": 2259328,
+      "off_table": false
+    },
+    {
+      "data_id": 67,
+      "handler_vaddr": 61313,
+      "table_vaddr": 2259344,
+      "off_table": false
+    },
+    {
+      "data_id": 68,
+      "handler_vaddr": 61481,
+      "table_vaddr": 2259360,
+      "off_table": false
+    },
+    {
+      "data_id": 69,
+      "handler_vaddr": 62263,
+      "table_vaddr": 2259376,
+      "off_table": false
+    },
+    {
+      "data_id": 70,
+      "handler_vaddr": 62559,
+      "table_vaddr": 2259392,
+      "off_table": false
+    },
+    {
+      "data_id": 71,
+      "handler_vaddr": 62801,
+      "table_vaddr": 2259408,
+      "off_table": false
+    },
+    {
+      "data_id": 72,
+      "handler_vaddr": 63169,
+      "table_vaddr": 2259424,
+      "off_table": false
+    },
+    {
+      "data_id": 73,
+      "handler_vaddr": 63705,
+      "table_vaddr": 2259440,
+      "off_table": false
+    },
+    {
+      "data_id": 74,
+      "handler_vaddr": 63973,
+      "table_vaddr": 2259456,
+      "off_table": false
+    },
+    {
+      "data_id": 75,
+      "handler_vaddr": 64448,
+      "table_vaddr": 2259472,
+      "off_table": false
+    },
+    {
+      "data_id": 77,
+      "handler_vaddr": 62025,
+      "table_vaddr": 2259488,
+      "off_table": false
+    },
+    {
+      "data_id": 76,
+      "handler_vaddr": 64767,
+      "table_vaddr": 2259504,
+      "off_table": false
+    },
+    {
+      "data_id": 78,
+      "handler_vaddr": 62105,
+      "table_vaddr": 2259520,
+      "off_table": false
+    },
+    {
+      "data_id": 5,
+      "handler_vaddr": 58558,
+      "table_vaddr": 2259536,
+      "off_table": false
+    },
+    {
+      "data_id": 79,
+      "handler_vaddr": 64872,
+      "table_vaddr": 2259552,
+      "off_table": false
+    },
+    {
+      "data_id": 80,
+      "handler_vaddr": 65036,
+      "table_vaddr": 2259568,
+      "off_table": false
+    },
+    {
+      "data_id": 81,
+      "handler_vaddr": 64794,
+      "table_vaddr": 2259584,
+      "off_table": false
+    },
+    {
+      "data_id": 84,
+      "handler_vaddr": 65199,
+      "table_vaddr": 2259600,
+      "off_table": false
+    },
+    {
+      "data_id": 85,
+      "handler_vaddr": 65280,
+      "table_vaddr": 2259616,
+      "off_table": false
+    },
+    {
+      "data_id": 86,
+      "handler_vaddr": 65448,
+      "table_vaddr": 2259632,
+      "off_table": false
+    },
+    {
+      "data_id": 115,
+      "handler_vaddr": 65521,
+      "table_vaddr": 2259648,
+      "off_table": false
+    },
+    {
+      "data_id": 116,
+      "handler_vaddr": 65555,
+      "table_vaddr": 2259664,
+      "off_table": false
+    },
+    {
+      "data_id": 6,
+      "handler_vaddr": 58569,
+      "table_vaddr": 2259680,
+      "off_table": false
+    },
+    {
+      "data_id": 87,
+      "handler_vaddr": 66582,
+      "table_vaddr": 2259696,
+      "off_table": false
+    },
+    {
+      "data_id": 37,
+      "handler_vaddr": 65657,
+      "table_vaddr": 2259712,
+      "off_table": false
+    },
+    {
+      "data_id": 57,
+      "handler_vaddr": 65774,
+      "table_vaddr": 2259728,
+      "off_table": false
+    },
+    {
+      "data_id": 32,
+      "handler_vaddr": 65891,
+      "table_vaddr": 2259744,
+      "off_table": false
+    },
+    {
+      "data_id": 88,
+      "handler_vaddr": 66858,
+      "table_vaddr": 2259760,
+      "off_table": false
+    },
+    {
+      "data_id": 89,
+      "handler_vaddr": 66957,
+      "table_vaddr": 2259776,
+      "off_table": false
+    },
+    {
+      "data_id": 91,
+      "handler_vaddr": 66968,
+      "table_vaddr": 2259792,
+      "off_table": false
+    },
+    {
+      "data_id": 92,
+      "handler_vaddr": 66979,
+      "table_vaddr": 2259808,
+      "off_table": false
+    },
+    {
+      "data_id": 97,
+      "handler_vaddr": 65928,
+      "table_vaddr": 2259824,
+      "off_table": false
+    },
+    {
+      "data_id": 59,
+      "handler_vaddr": 65962,
+      "table_vaddr": 2259840,
+      "off_table": false
+    },
+    {
+      "data_id": 93,
+      "handler_vaddr": 66990,
+      "table_vaddr": 2259856,
+      "off_table": false
+    },
+    {
+      "data_id": 82,
+      "handler_vaddr": 65589,
+      "table_vaddr": 2259872,
+      "off_table": false
+    },
+    {
+      "data_id": 83,
+      "handler_vaddr": 65623,
+      "table_vaddr": 2259888,
+      "off_table": false
+    },
+    {
+      "data_id": 96,
+      "handler_vaddr": 67986,
+      "table_vaddr": 2259904,
+      "off_table": false
+    },
+    {
+      "data_id": 19,
+      "handler_vaddr": 67001,
+      "table_vaddr": 2259920,
+      "off_table": false
+    },
+    {
+      "data_id": 20,
+      "handler_vaddr": 67116,
+      "table_vaddr": 2259936,
+      "off_table": false
+    },
+    {
+      "data_id": 44,
+      "handler_vaddr": 67170,
+      "table_vaddr": 2259952,
+      "off_table": false
+    },
+    {
+      "data_id": 21,
+      "handler_vaddr": 67382,
+      "table_vaddr": 2259968,
+      "off_table": false
+    },
+    {
+      "data_id": 22,
+      "handler_vaddr": 67551,
+      "table_vaddr": 2259984,
+      "off_table": false
+    },
+    {
+      "data_id": 45,
+      "handler_vaddr": 67605,
+      "table_vaddr": 2260000,
+      "off_table": false
+    },
+    {
+      "data_id": 23,
+      "handler_vaddr": 67817,
+      "table_vaddr": 2260016,
+      "off_table": false
+    },
+    {
+      "data_id": 98,
+      "handler_vaddr": 68027,
+      "table_vaddr": 2260032,
+      "off_table": false
+    },
+    {
+      "data_id": 58,
+      "handler_vaddr": 65996,
+      "table_vaddr": 2260048,
+      "off_table": false
+    },
+    {
+      "data_id": 38,
+      "handler_vaddr": 66233,
+      "table_vaddr": 2260064,
+      "off_table": false
+    },
+    {
+      "data_id": 39,
+      "handler_vaddr": 66267,
+      "table_vaddr": 2260080,
+      "off_table": false
+    },
+    {
+      "data_id": 40,
+      "handler_vaddr": 66301,
+      "table_vaddr": 2260096,
+      "off_table": false
+    },
+    {
+      "data_id": 33,
+      "handler_vaddr": 66030,
+      "table_vaddr": 2260112,
+      "off_table": false
+    },
+    {
+      "data_id": 34,
+      "handler_vaddr": 66131,
+      "table_vaddr": 2260128,
+      "off_table": false
+    },
+    {
+      "data_id": 35,
+      "handler_vaddr": 66165,
+      "table_vaddr": 2260144,
+      "off_table": false
+    },
+    {
+      "data_id": 99,
+      "handler_vaddr": 66199,
+      "table_vaddr": 2260160,
+      "off_table": false
+    },
+    {
+      "data_id": 94,
+      "handler_vaddr": 68129,
+      "table_vaddr": 2260176,
+      "off_table": false
+    },
+    {
+      "data_id": 95,
+      "handler_vaddr": 68140,
+      "table_vaddr": 2260192,
+      "off_table": false
+    },
+    {
+      "data_id": 52,
+      "handler_vaddr": 66335,
+      "table_vaddr": 2260208,
+      "off_table": false
+    },
+    {
+      "data_id": 64,
+      "handler_vaddr": 68151,
+      "table_vaddr": 2260224,
+      "off_table": false
+    },
+    {
+      "data_id": 63,
+      "handler_vaddr": 68226,
+      "table_vaddr": 2260240,
+      "off_table": false
+    },
+    {
+      "data_id": 65,
+      "handler_vaddr": 61079,
+      "table_vaddr": 2260256,
+      "off_table": false
+    },
+    {
+      "data_id": 7,
+      "handler_vaddr": 68309,
+      "table_vaddr": 2260272,
+      "off_table": false
+    },
+    {
+      "data_id": 8,
+      "handler_vaddr": 68320,
+      "table_vaddr": 2260288,
+      "off_table": false
+    },
+    {
+      "data_id": 9,
+      "handler_vaddr": 68331,
+      "table_vaddr": 2260304,
+      "off_table": false
+    },
+    {
+      "data_id": 100,
+      "handler_vaddr": 68342,
+      "table_vaddr": 2260320,
+      "off_table": false
+    },
+    {
+      "data_id": 101,
+      "handler_vaddr": 68353,
+      "table_vaddr": 2260336,
+      "off_table": false
+    },
+    {
+      "data_id": 102,
+      "handler_vaddr": 68477,
+      "table_vaddr": 2260352,
+      "off_table": false
+    },
+    {
+      "data_id": 103,
+      "handler_vaddr": 68601,
+      "table_vaddr": 2260368,
+      "off_table": false
+    },
+    {
+      "data_id": 104,
+      "handler_vaddr": 68725,
+      "table_vaddr": 2260384,
+      "off_table": false
+    },
+    {
+      "data_id": 105,
+      "handler_vaddr": 68827,
+      "table_vaddr": 2260400,
+      "off_table": false
+    },
+    {
+      "data_id": 106,
+      "handler_vaddr": 68921,
+      "table_vaddr": 2260416,
+      "off_table": false
+    },
+    {
+      "data_id": 107,
+      "handler_vaddr": 69091,
+      "table_vaddr": 2260432,
+      "off_table": false
+    },
+    {
+      "data_id": 109,
+      "handler_vaddr": 69197,
+      "table_vaddr": 2260448,
+      "off_table": false
+    },
+    {
+      "data_id": 110,
+      "handler_vaddr": 69276,
+      "table_vaddr": 2260464,
+      "off_table": false
+    },
+    {
+      "data_id": 111,
+      "handler_vaddr": 69418,
+      "table_vaddr": 2260480,
+      "off_table": false
+    },
+    {
+      "data_id": 112,
+      "handler_vaddr": 69497,
+      "table_vaddr": 2260496,
+      "off_table": false
+    },
+    {
+      "data_id": 114,
+      "handler_vaddr": 69639,
+      "table_vaddr": 2260512,
+      "off_table": false
+    },
+    {
+      "data_id": 117,
+      "handler_vaddr": 69725,
+      "table_vaddr": 2260528,
+      "off_table": false
+    },
+    {
+      "data_id": 1,
+      "handler_vaddr": null,
+      "name": "SEND_CSTM_UNIT",
+      "name_string_vaddr": 111249,
+      "off_table": true,
+      "note": "off-table id; handler not in contiguous table [GAP]"
+    },
+    {
+      "data_id": 2,
+      "handler_vaddr": null,
+      "name": "SEND_XMODE_SW",
+      "name_string_vaddr": 111235,
+      "off_table": true,
+      "note": "off-table id; handler not in contiguous table [GAP]"
+    },
+    {
+      "data_id": 3,
+      "handler_vaddr": null,
+      "name": "SEND_ISS_SW",
+      "name_string_vaddr": 111223,
+      "off_table": true,
+      "note": "off-table id; handler not in contiguous table [GAP]"
+    },
+    {
+      "data_id": 4,
+      "handler_vaddr": null,
+      "name": "SEND_VDC_SW",
+      "name_string_vaddr": 111211,
+      "off_table": true,
+      "note": "off-table id; handler not in contiguous table [GAP]"
+    }
+  ],
+  "high_value_handlers": {
+    "19": {
+      "handler_vaddr": 67001,
+      "string_refs": []
+    },
+    "20": {
+      "handler_vaddr": 67116,
+      "string_refs": []
+    },
+    "22": {
+      "handler_vaddr": 67551,
+      "string_refs": []
+    },
+    "41": {
+      "handler_vaddr": 63872,
+      "string_refs": []
+    },
+    "42": {
+      "handler_vaddr": 64083,
+      "string_refs": []
+    },
+    "43": {
+      "handler_vaddr": 64233,
+      "string_refs": []
+    },
+    "44": {
+      "handler_vaddr": 67170,
+      "string_refs": []
+    },
+    "45": {
+      "handler_vaddr": 67605,
+      "string_refs": []
+    },
+    "76": {
+      "handler_vaddr": 64767,
+      "string_refs": []
+    },
+    "99": {
+      "handler_vaddr": 66199,
+      "string_refs": []
+    },
+    "100": {
+      "handler_vaddr": 68342,
+      "string_refs": []
+    },
+    "115": {
+      "handler_vaddr": 65521,
+      "string_refs": []
+    },
+    "116": {
+      "handler_vaddr": 65555,
+      "string_refs": []
+    }
+  }
+}

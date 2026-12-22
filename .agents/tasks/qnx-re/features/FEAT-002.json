@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-002",
+  "type": "docs",
+  "description": "Recover MIDDraw scene/field semantics incl. the TBT/nav black-page recipe (Goal 3) and the app feed paths (Goal 4, DISPLIB_Met_Send -> /dev/MeterCom plus the SWF/HMI map), then write their findings.md sections AND the consolidated 'Ready to fold into the emulator' synthesis that spans all four goals. Depends on FEAT-001: reuses scripts/qnxelf.py and the MET id/handler results (met_table.json, the switch id map) to make the MIDDraw page recipes and the fold-in list concrete. This feature completes findings.md.",
+  "status": "pending",
+  "steps": [
+    "Create scripts/analyze_middraw.py for local-files/local-data/qnx-extract/extract-image3/usr/bin/MIDDraw (47 MB — iterate segments / read in chunks, do not slurp the whole file). Verify/extend the base_type 6/7/8 and interrupt_id 128-132 dispatch and the PPS field table against this exact binary, and resolve the TBT/nav black-page mechanism: which MET ids drive it and how /tmp/naviImage%d.png is consumed. Reference any prior MIDDraw RE notes in the repo instead of redoing settled analysis.",
+    "Create scripts/analyze_feed.py for local-files/local-data/qnx-extract/extract-boot/usr/lib/libdispmet.so and .../extract-boot/usr/bin/MeterService. Resolve the exported DISPLIB_Met_Send symbol in libdispmet.so (manual dynamic-symbol enumeration via qnxelf.py), recover its message format and how it reaches /dev/MeterCom in MeterService, then survey basefs-swfs/ (Director/AIR SWFs) and headunit-emu/linux-hmi to map how each center-display app's data reaches the HMI (which service-bus messages / PPS fields).",
+    "Write the Goal 3 section of findings.md: per drawn page (including the TBT/nav black page) the base_type, interrupt_id, PPS fields, and the exact MET ids + naviImage step that reproduce it — a reproducible recipe. Every claim tagged [V]/[I]/[GAP] and [qnx-decompile].",
+    "Write the Goal 4 section of findings.md: the HU->cluster feed chain (DISPLIB_Met_Send format -> /dev/MeterCom -> MeterCore) and the per-app feed map (service-bus messages / PPS). Every claim tagged [V]/[I]/[GAP] and [qnx-decompile].",
+    "Write the final 'Ready to fold into the emulator' section: for each goal, exactly what Stage-2 should change. Name the Phase-2 Steering Wheel page-cycle stand-in to replace (the A14Panel WinForms buttons driven by .agents/tasks/stage2-apps/p2-press.ps1 and the virtual peer headunit-emu/tools/graphics/stock_boot_adapter/qemu_uartmid.py), the real switch frame + MET id path to drive instead (from FEAT-001), and which MET ids/struct fields to feed for nav/TBT/audio/volume, grounded in the feed map.",
+    "Do a final proof-of-done pass: confirm findings.md addresses all four goals from the actual binaries (not restating community docs), every claim tagged [V]/[I]/[GAP] and [qnx-decompile], all scripts saved under scripts/, and the fold-in list is concrete."
+  ],
+  "acceptance_criteria": [
+    "scripts/analyze_middraw.py runs against the 47 MB MIDDraw without exhausting memory and prints the confirmed base_type/interrupt_id dispatch and naviImage handling.",
+    "scripts/analyze_feed.py resolves DISPLIB_Met_Send in libdispmet.so and the /dev/MeterCom string in MeterService and prints the send format.",
+    "findings.md Goal 3 gives reproducible per-page recipes (incl. TBT) and Goal 4 gives the feed map, each claim tagged [V]/[I]/[GAP] and [qnx-decompile].",
+    "findings.md ends with a 'Ready to fold into the emulator' section naming the exact stand-in to replace and the fields/ids to feed for each item.",
+    "No qnx-extract binary was executed; no git commit; old Toyobaru-Open-Headunit untouched."
+  ],
+  "verification": [
+    "Run: & 'D:\\Downloads\\Kiro WorkSpaces\\.kiro\\.venv\\Scripts\\python.exe' '.agents\\tasks\\qnx-re\\scripts\\analyze_middraw.py' 'local-files\\local-data\\qnx-extract\\extract-image3\\usr\\bin\\MIDDraw' and confirm the dispatch + naviImage output.",
+    "Run analyze_feed.py against libdispmet.so and MeterService; confirm DISPLIB_Met_Send and /dev/MeterCom are resolved and the format printed.",
+    "Open findings.md and confirm Goal 3, Goal 4, and the 'Ready to fold into the emulator' sections exist with tagged claims and a concrete fold-in list."
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
