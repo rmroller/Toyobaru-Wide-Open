@@ -1,0 +1,14 @@
+[Unit]
+Description=GR86 CarPlay AP-type VIF bring-up (tag 1 / vifIndex 2)
+# Order after the unifi_sdio module load so /dev/unifi0 exists and the driver's own
+# station-VIF bring-up on tag 0 has already run; this avoids racing it on a different tag.
+After=unifi_sdio_load.service wifi-setup.service
+Requires=unifi_sdio_load.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/gr86_ap_vif_bringup
+
+[Install]
+WantedBy=multi-user.target

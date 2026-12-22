@@ -1,0 +1,9 @@
+driver: unifi_sdio.ko.fielded sha256 320fb1bbbfd0d07173440a3275a13fba5eff66e3d68c8885f23dadf4bab31079
+tag=1 RouterCtrl vifIndex=2 packet-scheduler vif_id=1 slot=[sched+1*8+0x720]
+[PASS] slot starts NULL (was 0x0)
+[PASS] empty-slot VIFDisassociate returns 0xffff = 0xFFFF (the documented 'instance does not exist' line)
+[PASS] after ModeSetReq(mode=3/AP): VIFAssociate created the packet-scheduler VIF instance, slot now 0x500000
+[PASS] after bring-up, VIFDisassociate(same vif) returns 0x0000 (success, NOT 0xFFFF)
+[PASS] teardown freed the instance, slot cleared (now 0x0)
+[PASS] full NONE-mode route via CsrWifiHipVifModeSetReq(mode=0) after a fresh bring-up cleared the slot (now 0x0) without a disassociate failure
+ALL ASSERTIONS PASS
