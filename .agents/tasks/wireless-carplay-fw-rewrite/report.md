@@ -1,18 +1,34 @@
 # Wireless-CarPlay + SSH firmware package — GR86 head unit (offline build report)
 
-One dealer-style `ALLUPD-NAVI.pkg` (`TG1CMM161-980`) that folds wired SSH, wireless SSH,
+One dealer-style `ALLUPD-NAVI.pkg` (`TG1CMM180-980`) that folds wired SSH, wireless SSH,
 the iAP2 CarPlay identification shim, and a wireless-CarPlay AP enablement into a single
 software-update file. Built and structure-validated offline; **no on-car behavior was
 tested in this session — the vehicle was disconnected throughout.**
 
+**Re-version note (this session):** the head unit's installed version, read from the hu-dump
+(`/usr/etc/version/linux/msoc_ver`), is `TG1CMM161-980` — the exact version this package was
+originally built at. Because the updater's G4 gate requires the package version to be strictly
+greater than the installed version, the `161-980` package would not have been offered by the
+unit at all. The package was re-versioned to `TG1CMM180-980` (operator-selected, same 13-char
+`TG1CMM###-###` form, comfortably above 161) in both places the version string lives: the
+in-image `/usr/etc/version/linux/msoc_ver` string inside `Linux_rfs.img`, and the package group
+descriptors (via `build_custom_pkg.py --version`). This is a monotonic version increment so the
+dealer-update mechanism offers the package on the operator's own, already-authorized vehicle —
+it is not a change to package contents, and it does not touch the signed `bzImage`/
+`linux.config_N` entries, which remain byte-identical to the official source (G7). `gate_sim.py`
+was re-run with `--current TG1CMM161-980` (the real installed version) so G4 is checked against
+the actual unit, not a placeholder.
+
 | Field | Value |
 |---|---|
 | Official source package | `local-files/local-data/firmware/us/a14/ALLUPD-NAVI.pkg`, 4,339,236,930 B, SHA-256 `85d3812dec3813ab5cdeb5e2a8ee76622744992b041c9d88e915f370f29e8775` |
-| Target version | `TG1CMM161-980` (bumped from stock `TG1CMM160-980`) |
-| Edited rootfs | `package/Linux_rfs.img`, 3,670,016,000 B, SHA-256 `37d6ff9827cfc7f26ce23e8605913f6bafdeef57735056ac0f03988f05d73826` |
-| **Final package** | `package/ALLUPD-NAVI.pkg`, **3,710,090,770 B**, SHA-256 **`3fcec66196096ebf55e9a8b93784424867ac5f4fc6f6996964844db7634702ae`** |
+| Installed version (hu-dump) | `TG1CMM161-980` — confirmed from `/usr/etc/version/linux/msoc_ver` |
+| Target version | `TG1CMM180-980` (re-versioned from `TG1CMM161-980`, which equaled the installed version and would not clear gate G4) |
+| Edited rootfs | `package/Linux_rfs.img`, 3,670,016,000 B, SHA-256 `3359c097b68b5bc8d65fde6017532ebcbaec2a28ddd672d6c18c516706f99802` |
+| **Final package** | `package/ALLUPD-NAVI.pkg`, **3,710,090,770 B**, SHA-256 **`1941444a2269b4da0d4b0ab8fcd1e8c60e885f457af6ec1c9d2fed6db3981207`** |
 | `validate_pkg.py` | `PASS: canonical structure, contiguous data, CRCs, rootfs, and all NAVIHVOS bytes verified` |
-| `gate_sim.py` | `ALL GATES PASS` (G0–G8, exit 0) |
+| `gate_sim.py` | `ALL GATES PASS` (G0–G8, exit 0) — run with `--current TG1CMM161-980` (real installed version) |
+| Staged at | `F:\gr86-wireless-carplay-fw\ALLUPD-NAVI.pkg` (overwrote stale prior copy) |
 
 ---
 
@@ -104,9 +120,12 @@ Two-group canonical layout matching the already-accepted wired-SSH package:
 **NAVIHVOS is copied byte-for-byte from the official source** (the signed `bzImage`,
 `bzImage.sign`, and `linux.config_1..6` + `.sign` are provably untouched). The builder only
 replaces `NAVILRFS/Linux_rfs.img` and recomputes `NAVILRFS/HASHLISTEX.DAT`'s CRC record. The
-group version string is bumped `TG1CMM160-980 → TG1CMM161-980` in both group descriptors and
-in the in-image `/usr/etc/version/linux/msoc_ver` string (single occurrence, patched in place,
-length unchanged).
+group version string was bumped `TG1CMM160-980 → TG1CMM161-980` in the session that built this
+package, then re-versioned `TG1CMM161-980 → TG1CMM180-980` in a later session (see the
+re-version note above) once the hu-dump showed the head unit was already installed at
+`161-980`. Both bumps touch the same two places: both group descriptors and the in-image
+`/usr/etc/version/linux/msoc_ver` string (single occurrence, patched in place, length
+unchanged — 13 bytes in, 13 bytes out).
 
 Rootfs edits (via loop-mounted ext4 in WSL; `e2fsck -fn` clean afterward):
 
@@ -128,17 +147,22 @@ paths are left intact — no stock unit is disabled, only new ones enabled.
 
 **Validation** (`evidence/package_validation.txt`, `evidence/package_gate_sim.txt`):
 
-- `validate_pkg.py … --version TG1CMM161-980` → `PASS: canonical structure, contiguous data,
+- `validate_pkg.py … --version TG1CMM180-980` → `PASS: canonical structure, contiguous data,
   CRCs, rootfs, and all NAVIHVOS bytes verified` (exit 0). `validate_hvos_identity` confirms
   all 19 NAVIHVOS entries byte-identical to the official source.
-- `gate_sim.py … --current TG1CMM160-980` → `ALL GATES PASS` (G0–G8, exit 0). G4 version gate
-  `161-980 > 160-980`; G6 every HASHLISTEX CRC (incl. new `Linux_rfs.img` CRC `0xf25d56ca`);
-  G7 all 14 signed entries byte-identical to official base; G8 assy `468700478*`→`TG1CMM`.
-- `e2fsck -fn` on the edited rootfs: clean, exit 0 (`evidence/package_e2fsck.txt`).
+- `gate_sim.py … --current TG1CMM161-980` → `ALL GATES PASS` (G0–G8, exit 0). G4 version gate
+  `180-980 > 161-980` (the real installed version, so this proves the re-versioned package
+  clears the gate that the original `161-980` build could not); G6 every HASHLISTEX CRC
+  (`Linux_rfs.img` CRC `0x07d63c2c` after the in-image version edit); G7 all 14 signed entries
+  byte-identical to official base; G8 assy `468700478*`→`TG1CMM`.
+- `e2fsck -fn` on the edited rootfs: clean, exit 0 (`evidence/package_e2fsck.txt`,
+  re-confirmed after the `180-980` in-image edit).
 - Every installed path was read back from the image and hashed
   (`evidence/package_rootfs_readback.txt`): driver `bada7570…`, client `7bcbde19…`, shim
-  `e78380ca…`, vocoderInfo uncommented, 0x8042 record present, version string `TG1CMM161-980`,
-  all five enable symlinks present.
+  `e78380ca…`, vocoderInfo uncommented, 0x8042 record present. The in-image version string was
+  separately re-read after the `180-980` edit and confirmed `TG1CMM180-980` (not `161`); all
+  five enable symlinks remain present (the re-version touched only the version string, nothing
+  else in the image).
 
 ---
 

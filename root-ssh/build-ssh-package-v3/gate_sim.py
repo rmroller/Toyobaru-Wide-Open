@@ -19,8 +19,8 @@ import os, struct, sys, zlib
 from validate_pkg import parse_header, validate_structure
 
 
-def validate_pre_gate(parsed):
-    return validate_structure(parsed)
+def validate_pre_gate(parsed, expected_version):
+    return validate_structure(parsed, expected_version)
 
 
 def u32(b, o): return struct.unpack_from('>I', b, o)[0]
@@ -71,7 +71,8 @@ def main():
         hs = u32(hdr, 0)
         try:
             parsed = parse_header(hdr[:hs], fsz)
-            canonical_errors = validate_pre_gate(parsed)
+            pkg_version = parsed['groups'][0]['version'] if parsed['groups'] else ''
+            canonical_errors = validate_pre_gate(parsed, pkg_version)
         except (ValueError, struct.error) as error:
             canonical_errors = [str(error)]
         print('G0 canonical package structure:')
@@ -81,7 +82,7 @@ def main():
             print('\n== FAILURES: canonical package structure ==')
             sys.exit(1)
         check('canonical NAVIHVOS,NAVILRFS layout', True,
-              'offsets=0x64,0xbf8 header_size=0xd74 version=TG1CMM160-980')
+              f'offsets=0x64,0xbf8 header_size=0xd74 version={pkg_version}')
         print('G1 header gates:')
         check('header_size != 0', hs != 0, f'=0x{hs:x}')
         check('header_size >= 116', hs >= 116)

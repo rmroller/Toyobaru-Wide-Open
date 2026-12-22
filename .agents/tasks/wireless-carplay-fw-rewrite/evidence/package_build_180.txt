@@ -1,0 +1,2 @@
+﻿wrote D:\Downloads\Kiro WorkSpaces\Toyobaru-Wide-Open\.agents\tasks\wireless-carplay-fw-rewrite\package\ALLUPD-NAVI.pkg: 3,710,090,770 bytes; groups=['NAVIHVOS', 'NAVILRFS']; offsets=['0x64', '0xbf8']
+EXITCODE=0

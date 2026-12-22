@@ -1,0 +1,61 @@
+﻿G0 canonical package structure:
+  [PASS] canonical NAVIHVOS,NAVILRFS layout offsets=0x64,0xbf8 header_size=0xd74 version=TG1CMM180-980
+G1 header gates:
+  [PASS] header_size != 0 =0xd74
+  [PASS] header_size >= 116 
+  [PASS] header_size < filesize 0xd74 < 0xdd237e12
+  [PASS] format tag TIFF 
+G2 TOC:
+  [PASS] entry ranges valid 
+G3 integ check (mono-group rejection + version consistency):
+  [PASS] ships NAVIHVOS + NAVILRFS ['NAVIHVOS', 'NAVILRFS']
+  [PASS] after_verup_ver consistent across groups {'TG1CMM180-980'}
+G4 version gate:
+  [PASS] len == 13 TG1CMM180-980
+  [PASS] charset ok 
+  [PASS] after > current (last 7) 180-980 vs 161-980
+G5 KEY_REVOKE:
+  [PASS] no KEY_REVOKE entry (absence tolerated) []
+G6 HASHLISTEX CRC-32 (streamed):
+  [PASS] NAVIHVOS/linux.config_1.sign crc calc=0xce2ed381 listed=0xce2ed381
+  [PASS] NAVIHVOS/linux.config_6 crc calc=0x53ccca87 listed=0x53ccca87
+  [PASS] NAVIHVOS/bzImage.sign crc calc=0xce794063 listed=0xce794063
+  [PASS] NAVIHVOS/linux.config_2.sign crc calc=0x02317ae9 listed=0x02317ae9
+  [PASS] NAVIHVOS/linux.config_4 crc calc=0x8ae7a182 listed=0x8ae7a182
+  [PASS] NAVIHVOS/hvImage_abl_emmc.img crc calc=0x51dd57f3 listed=0x51dd57f3
+  [PASS] NAVIHVOS/linux.config_3.sign crc calc=0x232638f0 listed=0x232638f0
+  [PASS] NAVIHVOS/mount_qnxrootfs_1.sh crc calc=0xbbaf3e6b listed=0xbbaf3e6b
+  [PASS] NAVIHVOS/linux.config_5.sign crc calc=0xbcbbf136 listed=0xbcbbf136
+  [PASS] NAVIHVOS/bzImage crc calc=0xffffffff listed=0xffffffff
+  [PASS] NAVIHVOS/linux.config_2 crc calc=0x9fbd131b listed=0x9fbd131b
+  [PASS] NAVIHVOS/linux.config_3 crc calc=0x72a0b70b listed=0x72a0b70b
+  [PASS] NAVIHVOS/linux.config_6.sign crc calc=0xd3f4eaa9 listed=0xd3f4eaa9
+  [PASS] NAVIHVOS/linux.config_4.sign crc calc=0xd9907969 listed=0xd9907969
+  [PASS] NAVIHVOS/mount_qnxrootfs_2.sh crc calc=0x497c8451 listed=0x497c8451
+  [PASS] NAVIHVOS/linux.config_1 crc calc=0x67fa0592 listed=0x67fa0592
+  [PASS] NAVIHVOS/hmvup.sh crc calc=0x65798c36 listed=0x65798c36
+  [PASS] NAVIHVOS/linux.config_5 crc calc=0xad3c5cbc listed=0xad3c5cbc
+  [PASS] NAVIHVOS no orphan hashlist records set()
+  [PASS] NAVILRFS/Linux_rfs.img crc calc=0x07d63c2c listed=0x07d63c2c
+  [PASS] NAVILRFS no orphan hashlist records set()
+G7 signed entries byte-identical to official base:
+  [PASS] NAVIHVOS/linux.config_1.sign identical 
+  [PASS] NAVIHVOS/linux.config_6 identical 
+  [PASS] NAVIHVOS/bzImage.sign identical 
+  [PASS] NAVIHVOS/linux.config_2.sign identical 
+  [PASS] NAVIHVOS/linux.config_4 identical 
+  [PASS] NAVIHVOS/linux.config_3.sign identical 
+  [PASS] NAVIHVOS/linux.config_5.sign identical 
+  [PASS] NAVIHVOS/bzImage identical 
+  [PASS] NAVIHVOS/linux.config_2 identical 
+  [PASS] NAVIHVOS/linux.config_3 identical 
+  [PASS] NAVIHVOS/linux.config_6.sign identical 
+  [PASS] NAVIHVOS/linux.config_4.sign identical 
+  [PASS] NAVIHVOS/linux.config_1 identical 
+  [PASS] NAVIHVOS/linux.config_5 identical 
+G8 CSV assy match (REPRO_MNG.csv):
+  [PASS] assy row matches assy=468700478 -> 468700478* MSOC=TG1CMM
+  [PASS] row MSOC folder matches pkg family TG1CMM
+
+== ALL GATES PASS ==
+EXITCODE=0

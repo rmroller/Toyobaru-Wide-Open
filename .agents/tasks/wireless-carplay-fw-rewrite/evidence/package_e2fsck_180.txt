@@ -1,0 +1,10 @@
+e2fsck 1.46.5 (30-Dec-2021)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/mnt/d/Downloads/Kiro_WorkSpaces/Toyobaru-Wide-Open/.agents/tasks/wireless-carplay-fw-rewrite/package/Linux_rfs.img: 19206/896000 files (0.2% non-contiguous), 579831/896000 blocks
+EXIT=0
+
+msoc_ver readback (loop-mount, read-only): TG1CMM180-980
