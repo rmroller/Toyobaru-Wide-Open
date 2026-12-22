@@ -14,9 +14,11 @@ The target already carries the relevant 68RG code. The archive and extracted sna
 
 Canonical non-68RG research sources:
 
-- Toyobaru-Open-Headunit at `373da28d559b0ccbb90804a8a45db90e5d91f050`: platform, vehicle-data, interface, connectivity, diagnostics, and emulator summaries.
+- Toyobaru-Open-Headunit at `d526790441532a968d6677c7e39d91586f1e5fe8`: platform, vehicle-data, interface, connectivity, diagnostics, emulator, update-boundary, connectivity/access, and wireless-CarPlay architecture summaries.
 - GR86/Toyobaru-findings-sync at `91b10f230346693cc47b998fb811220e22232214`: architecture, catalog, updater, CAN, cluster, personalization, hardware, wireless-AA, and application summaries.
 - GR86 USB Ethernet evidence review: `gr86-usb-ethernet-evidence-review/report.md`; report SHA-256 `BAEFA80023D8B84EA62120CE819E652FC087BB0DA37624A358BC87039278F2AF`.
+
+Some cited material for the Toyobaru-Open-Headunit pin exists only in that repository's uncommitted working tree at the time of citation (modified: `wireless-bt-handoff/verdict.json`, `emulation/linux-hmi/native_meter.py`, two files under `emulation/paired-a14/source-kit/tools/graphics/`; and roughly 35 untracked task directories and files under `.agents/tasks/`, plus `build-ssh-package-v3/`, `reference/68rg/`, and two files under `emulation/experiments/wireless-carplay/`) — not reachable from a fresh checkout of that commit. Domain documents name the exact path and say so where this applies.
 
 Each domain document names its exact source paths. The imported research is evidence context, not a replacement for 68RG authority in the stated conflict areas.
 

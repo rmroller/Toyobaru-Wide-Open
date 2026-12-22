@@ -36,7 +36,7 @@ When sources disagree, a claim marked **68RG** is authoritative for access, upda
 
 ### Connectivity
 
-[Connectivity findings](connectivity.md) cover projection, USB Ethernet evidence, and the 68RG access-reference boundary.
+[Connectivity findings](connectivity.md) cover projection, USB Ethernet evidence, root SSH access paths, the wireless CarPlay architecture verdict, and the 68RG access-reference boundary.
 
 ### Diagnostics
 
