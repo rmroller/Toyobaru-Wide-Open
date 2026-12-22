@@ -1,0 +1,1204 @@
+{
+ "middraw": {
+  "pps_rows": 401,
+  "state": "0x39e0d40",
+  "base_pages": [
+   {
+    "base_type": 6,
+    "scene": "BASIC",
+    "draw": "0x15e724"
+   },
+   {
+    "base_type": 7,
+    "scene": "TBT1",
+    "draw": "0x15f855"
+   },
+   {
+    "base_type": 8,
+    "scene": "AUDIO",
+    "draw": "0x15cb08"
+   }
+  ],
+  "interrupts": [
+   {
+    "interrupt_id": 128,
+    "scene": "INFORM",
+    "draw": "0x15765f",
+    "row": "0x2ffa020"
+   },
+   {
+    "interrupt_id": 129,
+    "scene": "INFORM",
+    "draw": "0x157c55",
+    "row": "0x2ffa088"
+   },
+   {
+    "interrupt_id": 130,
+    "scene": "INFORM",
+    "draw": "0x157dc7",
+    "row": "0x2ffa0f0"
+   },
+   {
+    "interrupt_id": 132,
+    "scene": "INFORM",
+    "draw": "0x1570bc",
+    "row": "0x2ffa158"
+   },
+   {
+    "interrupt_id": -1,
+    "scene": "WARNING",
+    "draw": "0x0",
+    "row": "0x2ffa1c0"
+   }
+  ],
+  "scene_loads": [
+   "WARNING",
+   "INFORM",
+   "BASIC",
+   "TBT1",
+   "AUDIO",
+   "DIAG"
+  ],
+  "metercom_report": {
+   "dcmd": "0xc0080601",
+   "slots": {
+    "byte ptr [rbp - 0x10e]": {
+     "7": 1,
+     "8": 2
+    },
+    "byte ptr [rbp - 0x10d]": {
+     "129": 4,
+     "128": 2,
+     "130": 8,
+     "132": 1
+    }
+   }
+  },
+  "tbt": {
+   "0x15eddf": {
+    "reads": [
+     [
+      "0x15ee25",
+      "dest",
+      1
+     ],
+     [
+      "0x15ee75",
+      "navi_condition",
+      2
+     ],
+     [
+      "0x15eea6",
+      "navi_guide_state",
+      3
+     ],
+     [
+      "0x15eeb5",
+      "navi_guide_state",
+      4
+     ],
+     [
+      "0x15eec8",
+      "navi_update_flag",
+      null
+     ],
+     [
+      "0x15eef5",
+      "navi_guide_icon",
+      1
+     ],
+     [
+      "0x15f071",
+      "navi_guide_type",
+      1
+     ],
+     [
+      "0x15f104",
+      "navi_dist_unit",
+      4
+     ],
+     [
+      "0x15f113",
+      "navi_dist_unit",
+      null
+     ],
+     [
+      "0x15f13f",
+      "navi_dist_unit",
+      null
+     ],
+     [
+      "0x15f15f",
+      "dest",
+      1
+     ],
+     [
+      "0x15f27b",
+      "navi_dist_unit",
+      4
+     ],
+     [
+      "0x15f28e",
+      "navi_dist_unit",
+      null
+     ],
+     [
+      "0x15f2be",
+      "navi_dist_unit",
+      null
+     ],
+     [
+      "0x15f2e5",
+      "navi_guide_state",
+      1
+     ],
+     [
+      "0x15f2f8",
+      "navi_guide_state",
+      2
+     ],
+     [
+      "0x15f30b",
+      "navi_road_shield_icon",
+      1
+     ],
+     [
+      "0x15f48d",
+      "navi_condition",
+      4
+     ]
+    ],
+    "texture_ids": [
+     3,
+     1
+    ]
+   },
+   "0x15f4f4": {
+    "reads": [
+     [
+      "0x15f585",
+      "aa_navi_guide_update_flag",
+      null
+     ],
+     [
+      "0x15f592",
+      "aa_navi_guide_next_turn_info_icon_flag",
+      null
+     ],
+     [
+      "0x15f59f",
+      "aa_navi_guide_next_turn_distance_unit",
+      null
+     ],
+     [
+      "0x15f5ca",
+      "cp_navi_guide_update_flag",
+      null
+     ],
+     [
+      "0x15f5d7",
+      "cp_navi_guide_next_turn_info_icon_flag",
+      null
+     ],
+     [
+      "0x15f5e4",
+      "cp_navi_guide_next_turn_distance_unit",
+      null
+     ]
+    ],
+    "texture_ids": [
+     3
+    ]
+   }
+  },
+  "navi_imagepath_ctx": "0x4c0",
+  "naviImage_string_hits": 0
+ },
+ "metercore": {
+  "encoder_rows": 517,
+  "encoder_lo": "0x227ee0",
+  "met": {
+   "10": {
+    "name": "SEND_SET_LANG",
+    "handler": "0xe414",
+    "pps_fields": [
+     "cstm_lang"
+    ]
+   },
+   "11": {
+    "name": "SEND_DATE_TIME",
+    "handler": "0x153c6",
+    "pps_fields": [
+     "datetime_format",
+     "datetime_hour",
+     "datetime_minute"
+    ]
+   },
+   "12": {
+    "name": "SEND_SPEED_LIMIT",
+    "handler": "0xe441",
+    "pps_fields": [
+     "linux_reset_state",
+     "speed_limit",
+     "speed_limit_icon_type"
+    ]
+   },
+   "24": {
+    "name": "SEND_DRUFLAINFO",
+    "handler": "0xf1be",
+    "pps_fields": [
+     "inattention_distance",
+     "inattention_distanceunit",
+     "inattention_minute",
+     "inattention_second",
+     "inattention_state"
+    ]
+   },
+   "30": {
+    "name": "SEND_MODEMEDIATOR_MODE",
+    "handler": "0xe4d4",
+    "pps_fields": [
+     "audiosource",
+     "linux_reset_state"
+    ]
+   },
+   "31": {
+    "name": "SEND_BTAUDIO_TRACK_INFO",
+    "handler": "0xe805",
+    "pps_fields": [
+     "artistnamebta",
+     "btaartistnamevalid",
+     "btatracktitlevalid",
+     "tracktitlebta"
+    ]
+   },
+   "36": {
+    "name": "SEND_IPOD_FILE_INFO",
+    "handler": "0xe892",
+    "pps_fields": [
+     "artistnameipod",
+     "ipodartistnamevalid",
+     "ipodtracktitlevalid",
+     "tracktitleipod"
+    ]
+   },
+   "46": {
+    "name": "SEND_AM_FREQUENCY",
+    "handler": "0xe91f",
+    "pps_fields": [
+     "amfrequency"
+    ]
+   },
+   "47": {
+    "name": "SEND_USRADIO_SONG_TITLE",
+    "handler": "0xe941",
+    "pps_fields": [
+     "radiosongnamesize",
+     "songnameradio"
+    ]
+   },
+   "48": {
+    "name": "SEND_AM_INFO",
+    "handler": "0xe9bd",
+    "pps_fields": [
+     "amballgame",
+     "amdigitalreceive",
+     "amdigitalvoiceon",
+     "amhdradioon",
+     "amradiostatus"
+    ]
+   },
+   "49": {
+    "name": "SEND_FM_FREQUENCY",
+    "handler": "0xea39",
+    "pps_fields": [
+     "fmfrequency"
+    ]
+   },
+   "50": {
+    "name": "SEND_FM_INFO",
+    "handler": "0xea82",
+    "pps_fields": [
+     "fmballgame",
+     "fmdigitalreceive",
+     "fmdigitalvoiceon",
+     "fmhdradioon",
+     "fmmulticastch",
+     "fmradiostatus",
+     "fmspsdigitalstatus"
+    ]
+   },
+   "51": {
+    "name": "SEND_STATION_NAME",
+    "handler": "0xeb3c",
+    "pps_fields": [
+     "radiostationnamesize",
+     "stationnameradio"
+    ]
+   },
+   "53": {
+    "name": "SEND_TRAFFIC_INFO_FREQUENCY",
+    "handler": "0xebb8",
+    "pps_fields": [
+     "tifrequency"
+    ]
+   },
+   "54": {
+    "name": "SEND_AUDIO_FILE_INFO",
+    "handler": "0xebda",
+    "pps_fields": [
+     "artistnameusbaudio",
+     "filenameusbaudio",
+     "tracknameusbaudio",
+     "usbaudioartistvalid",
+     "usbaudiofilevalid",
+     "usbaudiotrackvalid"
+    ]
+   },
+   "55": {
+    "name": "SEND_VIDEO_FILE_INFO",
+    "handler": "0xec97",
+    "pps_fields": [
+     "filenameusbvideo",
+     "foldernameusbvideo",
+     "rootusbvideo",
+     "tracknameusbvideo",
+     "usbvideofilevalid",
+     "usbvideofoldervalid",
+     "usbvideotrackvalid"
+    ]
+   },
+   "56": {
+    "name": "SEND_PLAYING_SELECTIONS",
+    "handler": "0xed5b",
+    "pps_fields": [
+     "usbplaymode"
+    ]
+   },
+   "60": {
+    "name": "SEND_SDARS_CHANNEL_NAME",
+    "handler": "0xed7d",
+    "pps_fields": [
+     "channelnamesxm",
+     "sxmchannelsize"
+    ]
+   },
+   "61": {
+    "name": "SEND_SDARS_SONG_TITLE",
+    "handler": "0xedf9",
+    "pps_fields": [
+     "songnamesxm",
+     "sxmsongsize"
+    ]
+   },
+   "62": {
+    "name": "SEND_SDARS_INFO",
+    "handler": "0xee75",
+    "pps_fields": [
+     "sxmstatus"
+    ]
+   },
+   "13": {
+    "name": "SEND_NAVIGATION_CONDITION",
+    "handler": "0xf3f2",
+    "pps_fields": [
+     "linux_reset_state",
+     "navi_condition"
+    ]
+   },
+   "14": {
+    "name": "SEND_ROAD_INFO_UPDATE",
+    "handler": "0xf505",
+    "pps_fields": [
+     "linux_reset_state"
+    ]
+   },
+   "16": {
+    "name": "SEND_NEXT_GUIDANCE_INFO_UPDATE",
+    "handler": "0xf63b",
+    "pps_fields": [
+     "linux_reset_state",
+     "navi_update_flag"
+    ]
+   },
+   "15": {
+    "name": "SEND_DISTANCE_TO_GUIDANCE_POINT",
+    "handler": "0xfc56",
+    "pps_fields": [
+     "navi_dist_unit",
+     "navi_distance",
+     "navi_update_flag"
+    ]
+   },
+   "17": {
+    "name": "SEND_ROUTE_GUIDANCE_INTERRUPT_MODE",
+    "handler": "0xf77d",
+    "pps_fields": [
+     "linux_reset_state"
+    ]
+   },
+   "18": {
+    "name": "SEND_CURRENT_VEHICLE_POSITION",
+    "handler": "0xf7b0",
+    "pps_fields": [
+     "linux_reset_state",
+     "navi_direction_icon",
+     "navi_direction_text",
+     "navi_vehicle_direction",
+     "navi_vehicle_positon_valid",
+     "speed_limit",
+     "speed_limit_icon_type"
+    ]
+   },
+   "41": {
+    "name": "REPLY_ROUTE_GUIDANCE_STATE",
+    "handler": "0xf980",
+    "pps_fields": [
+     "linux_reset_state",
+     "navi_guide_state"
+    ]
+   },
+   "42": {
+    "name": "REPLY_GET_CURRENT_ROAD_INFO",
+    "handler": "0xfa53",
+    "pps_fields": [
+     "navi_road_name",
+     "navi_road_shield_icon"
+    ]
+   },
+   "43": {
+    "name": "REPLY_GET_NEXT_GUIDANCE_INFO",
+    "handler": "0xfae9",
+    "pps_fields": [
+     "navi_exit_num",
+     "navi_guide_icon",
+     "navi_guide_point_name",
+     "navi_guide_type"
+    ]
+   },
+   "25": {
+    "name": "SEND_DRUFLAWARNINFO",
+    "handler": "0xf072",
+    "pps_fields": []
+   },
+   "26": {
+    "name": "SEND_DRUFDOZEINFO",
+    "handler": "0xf0c5",
+    "pps_fields": []
+   },
+   "27": {
+    "name": "SEND_DRUFDROWSINFO",
+    "handler": "0xf118",
+    "pps_fields": []
+   },
+   "28": {
+    "name": "SEND_DRUFRESTINFO",
+    "handler": "0xf16b",
+    "pps_fields": []
+   },
+   "29": {
+    "name": "SEND_DRUFREFREINFO",
+    "handler": "0xe49c",
+    "pps_fields": []
+   },
+   "66": {
+    "name": "SEND_TELEPHONESERVICE_CALL_STATUS",
+    "handler": "0xef13",
+    "pps_fields": [
+     "linux_reset_state",
+     "telcallStatus"
+    ]
+   },
+   "67": {
+    "name": "SEND_TELEPHONESERVICE_CALL_INFO",
+    "handler": "0xef81",
+    "pps_fields": [
+     "phonestatus",
+     "telcallerdisplay",
+     "telfirstname",
+     "tellabel",
+     "tellastname",
+     "telphonenumber"
+    ]
+   },
+   "68": {
+    "name": "SEND_TELEPHONESERVICE_PHONEBOOK_BY",
+    "handler": "0xf029",
+    "pps_fields": [
+     "telby"
+    ]
+   },
+   "69": {
+    "name": "SEND_STARLINK_AUDIO_META_INFO",
+    "handler": "0xf337",
+    "pps_fields": [
+     "artistnamestarlink",
+     "starlinkartistnamevalid",
+     "starlinkpropertystatus",
+     "starlinktitlenamevalid",
+     "tracktitlestarlink"
+    ]
+   },
+   "70": {
+    "name": "SEND_ANDROIDAUTO_AUDIO_META_STATE",
+    "handler": "0xf45f",
+    "pps_fields": [
+     "aa_navi_connection_state",
+     "aa_navi_guide_status",
+     "androidautoartistnamevalid",
+     "androidautoconnectstate",
+     "androidautotitlenamevalid",
+     "linux_reset_state"
+    ]
+   },
+   "71": {
+    "name": "SEND_ANDROIDAUTO_AUDIO_META_INFO",
+    "handler": "0xf551",
+    "pps_fields": [
+     "androidautopropertystatus",
+     "artistnameandroidauto",
+     "tracktitleandroidauto"
+    ]
+   },
+   "72": {
+    "name": "SEND_CARPLAY_AUDIO_META_STATE",
+    "handler": "0xf6c1",
+    "pps_fields": [
+     "carplayconnectstate",
+     "cp_navi_connection_state",
+     "cp_navi_guide_status",
+     "linux_reset_state"
+    ]
+   },
+   "73": {
+    "name": "SEND_CARPLAY_AUDIO_META_INFO",
+    "handler": "0xf8d9",
+    "pps_fields": [
+     "artistnamecarplay",
+     "carplayartistnamevalid",
+     "carplaypropertystatus",
+     "carplaytitlenamevalid",
+     "tracktitlecarplay"
+    ]
+   },
+   "74": {
+    "name": "SEND_CARPLAY_CALL_STATE",
+    "handler": "0xf9e5",
+    "pps_fields": [
+     "carplaytelcallstatus",
+     "linux_reset_state"
+    ]
+   },
+   "75": {
+    "name": "SEND_CARPLAY_CALL_INFO",
+    "handler": "0xfbc0",
+    "pps_fields": [
+     "carplaytelfirstname",
+     "carplaytellabel",
+     "carplaytelphonenumber"
+    ]
+   },
+   "77": {
+    "name": "SEND_VR_DISPLAY",
+    "handler": "0xf249",
+    "pps_fields": [
+     "linux_reset_state"
+    ]
+   },
+   "76": {
+    "name": "SOCKET_SEND_NAVI_IMAGE_UPDATE",
+    "handler": "0xfcff",
+    "pps_fields": [
+     "linux_reset_state",
+     "navi_imagepath"
+    ]
+   },
+   "78": {
+    "name": "SEND_VR_CHANGE_ICON",
+    "handler": "0xf299",
+    "pps_fields": [
+     "linux_reset_state",
+     "vr_change_icon"
+    ]
+   },
+   "5": {
+    "name": "SEND_ECO_GAUGE_AREA",
+    "handler": "0xe4be",
+    "pps_fields": []
+   },
+   "79": {
+    "name": "SEND_DECK_TRACK_INFO",
+    "handler": "0xfd68",
+    "pps_fields": [
+     "artistnamecdda",
+     "cddaartistvalid",
+     "cddatracknum",
+     "cddatracktotalnum",
+     "cddatrackvalid",
+     "tracknamecdda"
+    ]
+   },
+   "80": {
+    "name": "SEND_DECK_FILE_INFO",
+    "handler": "0xfe0c",
+    "pps_fields": [
+     "artistnamecdr",
+     "cdrartistvalid",
+     "cdrfilevalid",
+     "filenamecdr"
+    ]
+   },
+   "81": {
+    "name": "SEND_DECK_CONNECT_INFO",
+    "handler": "0xfd1a",
+    "pps_fields": [
+     "cdconnectstate",
+     "cdmediakind",
+     "dvd_list_mode",
+     "dvd_parental_state",
+     "dvdplayingtitleid",
+     "dvdplayingtitlenamesize"
+    ]
+   },
+   "84": {
+    "name": "SEND_DECK_FILE_LIST_INFO",
+    "handler": "0xfeaf",
+    "pps_fields": [
+     "cdrfiletotalnum"
+    ]
+   },
+   "85": {
+    "name": "SEND_DECK_TITLE_INFO",
+    "handler": "0xff00",
+    "pps_fields": [
+     "dvdplayingtitlename"
+    ]
+   },
+   "86": {
+    "name": "SEND_DECK_CHAPTER_INFO",
+    "handler": "0xffa8",
+    "pps_fields": [
+     "dvdplayingchapterid"
+    ]
+   },
+   "115": {
+    "name": null,
+    "handler": "0xfff1",
+    "pps_fields": []
+   },
+   "116": {
+    "name": null,
+    "handler": "0x10013",
+    "pps_fields": []
+   },
+   "6": {
+    "name": "SEND_TBT_INTERRUPT_DISP_CHANGE",
+    "handler": "0xe4c9",
+    "pps_fields": []
+   },
+   "87": {
+    "name": "SEND_VOLUME_DISPLAY",
+    "handler": "0x10416",
+    "pps_fields": [
+     "linux_reset_state",
+     "volume_icon",
+     "volume_mute",
+     "volume_value"
+    ]
+   },
+   "37": {
+    "name": "SEND_IPOD_CONNECT_INFO",
+    "handler": "0x10079",
+    "pps_fields": [
+     "ipodconnectstate"
+    ]
+   },
+   "57": {
+    "name": "SEND_USB_CONNECT_INFO",
+    "handler": "0x100ee",
+    "pps_fields": [
+     "usbconnectstate"
+    ]
+   },
+   "32": {
+    "name": "SEND_BTAUDIO_CONNECT_INFO",
+    "handler": "0x10163",
+    "pps_fields": [
+     "btconnectstate"
+    ]
+   },
+   "88": {
+    "name": "SEND_DMS_INFO_USER_CTRL_STATUS",
+    "handler": "0x1052a",
+    "pps_fields": []
+   },
+   "89": {
+    "name": "SEND_DMS_INFO_CURRENT_USER",
+    "handler": "0x1058d",
+    "pps_fields": []
+   },
+   "91": {
+    "name": "SEND_DMS_INFO_OPR_KIND",
+    "handler": "0x10598",
+    "pps_fields": []
+   },
+   "92": {
+    "name": "SEND_DMS_INFO_USER_LIST",
+    "handler": "0x105a3",
+    "pps_fields": []
+   },
+   "97": {
+    "name": "SEND_AUX_CONNECT_INFO",
+    "handler": "0x10188",
+    "pps_fields": [
+     "auxconnectstate"
+    ]
+   },
+   "59": {
+    "name": "SEND_USB_LOADING_INFO",
+    "handler": "0x101aa",
+    "pps_fields": [
+     "usbloadingstate"
+    ]
+   },
+   "93": {
+    "name": "SEND_DMS_INFO_STATUS_UPDATE",
+    "handler": "0x105ae",
+    "pps_fields": []
+   },
+   "82": {
+    "name": "SEND_DECK_ERROR_STATE",
+    "handler": "0x10035",
+    "pps_fields": [
+     "cderrorstate"
+    ]
+   },
+   "83": {
+    "name": "SEND_DECK_DISC_STATE",
+    "handler": "0x10057",
+    "pps_fields": [
+     "cddiscstate"
+    ]
+   },
+   "96": {
+    "name": "SEND_GOODBYE_FNC_STATUS",
+    "handler": "0x10992",
+    "pps_fields": []
+   },
+   "19": {
+    "name": "SEND_AA_NAVIGATION_STATUS",
+    "handler": "0x105b9",
+    "pps_fields": [
+     "aa_navi_guide_status",
+     "linux_reset_state"
+    ]
+   },
+   "20": {
+    "name": "SEND_AA_NAVIGATION_INFO_UPDATA",
+    "handler": "0x1062c",
+    "pps_fields": []
+   },
+   "44": {
+    "name": "REPLY_GET_AA_NEXT_GUIDANCE_INFO",
+    "handler": "0x10662",
+    "pps_fields": [
+     "aa_navi_guide_next_turn_info_icon_flag",
+     "aa_navi_guide_next_turn_road_name",
+     "aa_navi_guide_update_flag"
+    ]
+   },
+   "21": {
+    "name": "SEND_AA_DISTANCE_INFO",
+    "handler": "0x10736",
+    "pps_fields": [
+     "aa_navi_guide_next_turn_distance",
+     "aa_navi_guide_next_turn_distance_unit",
+     "aa_navi_guide_update_flag"
+    ]
+   },
+   "22": {
+    "name": "SEND_CP_NAVIGATION_INFO_UPDATA",
+    "handler": "0x107df",
+    "pps_fields": []
+   },
+   "45": {
+    "name": "REPLY_GET_CP_NEXT_GUIDANCE_INFO",
+    "handler": "0x10815",
+    "pps_fields": [
+     "cp_navi_guide_next_turn_info_icon_flag",
+     "cp_navi_guide_next_turn_road_name",
+     "cp_navi_guide_update_flag"
+    ]
+   },
+   "23": {
+    "name": "SEND_CP_DISTANCE_INFO",
+    "handler": "0x108e9",
+    "pps_fields": [
+     "cp_navi_guide_next_turn_distance",
+     "cp_navi_guide_next_turn_distance_unit",
+     "cp_navi_guide_update_flag"
+    ]
+   },
+   "98": {
+    "name": "SEND_NOTIFY_APL_START_INIT",
+    "handler": "0x109bb",
+    "pps_fields": []
+   },
+   "58": {
+    "name": "SEND_USB_DEVICE_STATUS",
+    "handler": "0x101cc",
+    "pps_fields": [
+     "usbdevicestate"
+    ]
+   },
+   "38": {
+    "name": "SEND_IPOD_ERROR_STATE",
+    "handler": "0x102b9",
+    "pps_fields": [
+     "ipoderrorstate"
+    ]
+   },
+   "39": {
+    "name": "SEND_IPOD_DEVICE_INFO",
+    "handler": "0x102db",
+    "pps_fields": [
+     "ipoddevicestate"
+    ]
+   },
+   "40": {
+    "name": "SEND_IPOD_PLAY_STATE",
+    "handler": "0x102fd",
+    "pps_fields": [
+     "ipodplaystate"
+    ]
+   },
+   "33": {
+    "name": "SEND_BTAUDIO_SUPPORT_INFO",
+    "handler": "0x101ee",
+    "pps_fields": [
+     "btaplaysupportstatus",
+     "btatrackinfosupportstatus"
+    ]
+   },
+   "34": {
+    "name": "SEND_BTAUDIO_STREAMING_STATE",
+    "handler": "0x10253",
+    "pps_fields": [
+     "btastreamingstate"
+    ]
+   },
+   "35": {
+    "name": "SEND_BTAUDIO_PLAY_STATE",
+    "handler": "0x10275",
+    "pps_fields": [
+     "btaplaystate"
+    ]
+   },
+   "99": {
+    "name": "SEND_CONNECTION_SERVICE_INFO",
+    "handler": "0x10297",
+    "pps_fields": [
+     "appledevicestate"
+    ]
+   },
+   "94": {
+    "name": "SEND_DSP_INFO_DMS",
+    "handler": "0x10a21",
+    "pps_fields": []
+   },
+   "95": {
+    "name": "SEND_DSP_INFO_DMS_RECOG_SET",
+    "handler": "0x10a2c",
+    "pps_fields": []
+   },
+   "52": {
+    "name": "SEND_HD_SETTING_STATUS",
+    "handler": "0x1031f",
+    "pps_fields": [
+     "hdamsettingstatus",
+     "hdfmsettingstatus"
+    ]
+   },
+   "64": {
+    "name": "SEND_SDARS_NOTIFY_ADV_MESSAGE",
+    "handler": "0x10a37",
+    "pps_fields": [
+     "sxmtargetadvisorymessage"
+    ]
+   },
+   "63": {
+    "name": "SEND_SDARS_CHANNEL_INFO",
+    "handler": "0x10a82",
+    "pps_fields": [
+     "sxmtargetchannelnumber"
+    ]
+   },
+   "65": {
+    "name": "SEND_SDARS_IDCODE",
+    "handler": "0xee97",
+    "pps_fields": [
+     "sxmidcode",
+     "sxmidcodesize"
+    ]
+   },
+   "7": {
+    "name": "SEND_STATUS_AREA_SETTING",
+    "handler": "0x10ad5",
+    "pps_fields": []
+   },
+   "8": {
+    "name": "SEND_MET_LAYOUT_STATE",
+    "handler": "0x10ae0",
+    "pps_fields": []
+   },
+   "9": {
+    "name": "SEND_MET_MAP_DISP_STATE",
+    "handler": "0x10aeb",
+    "pps_fields": []
+   },
+   "100": {
+    "name": "SEND_LAYER_CONFIGURATION",
+    "handler": "0x10af6",
+    "pps_fields": []
+   },
+   "101": {
+    "name": "SEND_DAB_DABFREQUENCY",
+    "handler": "0x10b01",
+    "pps_fields": [
+     "dabblock_label",
+     "dabblock_labelsize"
+    ]
+   },
+   "102": {
+    "name": "SEND_DAB_SERVICENAME",
+    "handler": "0x10b7d",
+    "pps_fields": [
+     "dabservicename",
+     "dabservicenamesize"
+    ]
+   },
+   "103": {
+    "name": "SEND_DAB_SERVICECOMPONENTNAME",
+    "handler": "0x10bf9",
+    "pps_fields": [
+     "dabservicecomponentname",
+     "dabservicecomponentnamesize"
+    ]
+   },
+   "104": {
+    "name": "SEND_DAB_DABINFO",
+    "handler": "0x10c75",
+    "pps_fields": [
+     "dabrecivesrvcomp",
+     "dabstatus"
+    ]
+   },
+   "105": {
+    "name": "SEND_DTV_DTVINFO",
+    "handler": "0x10cdb",
+    "pps_fields": [
+     "dtv_presetmode",
+     "dtvstatus"
+    ]
+   },
+   "106": {
+    "name": "SEND_DTV_PROGRAM_INFO",
+    "handler": "0x10d39",
+    "pps_fields": [
+     "dtv_proginfo_program_name",
+     "dtv_proginfo_service_number",
+     "dtv_proginfo_station_name",
+     "dtv_proginfo_tsid"
+    ]
+   },
+   "107": {
+    "name": "SEND_DTV_CHANNEL_NUMBER",
+    "handler": "0x10de3",
+    "pps_fields": [
+     "dtv_channelnum_channel_number",
+     "dtv_channelnum_service_number",
+     "dtv_channelnum_signal_status",
+     "dtv_channelnum_tsid"
+    ]
+   },
+   "109": {
+    "name": "SEND_CARLIFE_STATUS",
+    "handler": "0x10e4d",
+    "pps_fields": [
+     "carlife_connect_status"
+    ]
+   },
+   "110": {
+    "name": "SEND_CARLIFE_MEDIA_DATA",
+    "handler": "0x10e9c",
+    "pps_fields": [
+     "carlife_artistname",
+     "carlife_songname"
+    ]
+   },
+   "111": {
+    "name": "SEND_WELINK_STATUS",
+    "handler": "0x10f2a",
+    "pps_fields": [
+     "welink_connect_status"
+    ]
+   },
+   "112": {
+    "name": "SEND_WELINK_MEDIA_DATA",
+    "handler": "0x10f79",
+    "pps_fields": [
+     "welink_artistname",
+     "welink_songname"
+    ]
+   },
+   "114": {
+    "name": "SEND_BANKINFO_STATUS",
+    "handler": "0x11007",
+    "pps_fields": [
+     "am_bank_no",
+     "fm_bank_no"
+    ]
+   },
+   "117": {
+    "name": null,
+    "handler": "0x1105d",
+    "pps_fields": [
+     "dab_bank_no"
+    ]
+   }
+  },
+  "base_select": {
+   "struct": "0x22f360",
+   "keys": [
+    [
+     "0x187",
+     "(unnamed)"
+    ],
+    [
+     "0x184",
+     "mml_transition_disp"
+    ]
+   ],
+   "table": "0x2268c0",
+   "rows": [
+    {
+     "mml_transition_disp": 0,
+     "recv_byte_0x187": 0,
+     "base_type": 0,
+     "on_enter": "0x0"
+    },
+    {
+     "mml_transition_disp": 1,
+     "recv_byte_0x187": 0,
+     "base_type": 0,
+     "on_enter": "0x0"
+    },
+    {
+     "mml_transition_disp": 1,
+     "recv_byte_0x187": 1,
+     "base_type": 7,
+     "on_enter": "0xd00e"
+    },
+    {
+     "mml_transition_disp": 1,
+     "recv_byte_0x187": 2,
+     "base_type": 6,
+     "on_enter": "0x0"
+    },
+    {
+     "mml_transition_disp": 2,
+     "recv_byte_0x187": "any",
+     "base_type": 8,
+     "on_enter": "0x0"
+    }
+   ]
+  },
+  "interrupt_arbiter": {
+   "table": "0x227020",
+   "rows": [
+    {
+     "interrupt_id": 128,
+     "auto_clear_ms": 0,
+     "request": {
+      "fn": "0xb1bb",
+      "getters": [
+       "phonestatus"
+      ],
+      "met_ids": [
+       66,
+       67,
+       74,
+       75
+      ]
+     },
+     "enable": {
+      "fn": "0xb3d0",
+      "getters": [
+       "intena_handsfree"
+      ]
+     }
+    },
+    {
+     "interrupt_id": 132,
+     "auto_clear_ms": 0,
+     "request": {
+      "fn": "0xb196",
+      "getters": [
+       "base_type"
+      ],
+      "met_ids": [
+       17
+      ]
+     },
+     "enable": {
+      "fn": "0xb3b7",
+      "getters": [
+       "intena_tbt"
+      ]
+     }
+    },
+    {
+     "interrupt_id": 129,
+     "auto_clear_ms": 0,
+     "request": {
+      "fn": "0xb1df",
+      "getters": [
+       "0x17090"
+      ],
+      "met_ids": [
+       77,
+       78
+      ]
+     },
+     "enable": {
+      "fn": "0xb3eb",
+      "getters": [
+       "intena_voice"
+      ]
+     }
+    },
+    {
+     "interrupt_id": 130,
+     "auto_clear_ms": 3000,
+     "request": {
+      "fn": "0xb1fa",
+      "getters": [
+       "0x17513",
+       "0x174ef",
+       "0x17490"
+      ],
+      "met_ids": [
+       87
+      ]
+     },
+     "enable": {
+      "fn": "0xb407",
+      "getters": [
+       "intena_volume"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

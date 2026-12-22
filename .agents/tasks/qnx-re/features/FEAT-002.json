@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "docs",
   "description": "Recover MIDDraw scene/field semantics incl. the TBT/nav black-page recipe (Goal 3) and the app feed paths (Goal 4, DISPLIB_Met_Send -> /dev/MeterCom plus the SWF/HMI map), then write their findings.md sections AND the consolidated 'Ready to fold into the emulator' synthesis that spans all four goals. Depends on FEAT-001: reuses scripts/qnxelf.py and the MET id/handler results (met_table.json, the switch id map) to make the MIDDraw page recipes and the fold-in list concrete. This feature completes findings.md.",
-  "status": "pending",
+  "status": "completed",
   "steps": [
     "Create scripts/analyze_middraw.py for local-files/local-data/qnx-extract/extract-image3/usr/bin/MIDDraw (47 MB — iterate segments / read in chunks, do not slurp the whole file). Verify/extend the base_type 6/7/8 and interrupt_id 128-132 dispatch and the PPS field table against this exact binary, and resolve the TBT/nav black-page mechanism: which MET ids drive it and how /tmp/naviImage%d.png is consumed. Reference any prior MIDDraw RE notes in the repo instead of redoing settled analysis.",
     "Create scripts/analyze_feed.py for local-files/local-data/qnx-extract/extract-boot/usr/lib/libdispmet.so and .../extract-boot/usr/bin/MeterService. Resolve the exported DISPLIB_Met_Send symbol in libdispmet.so (manual dynamic-symbol enumeration via qnxelf.py), recover its message format and how it reaches /dev/MeterCom in MeterService, then survey basefs-swfs/ (Director/AIR SWFs) and headunit-emu/linux-hmi to map how each center-display app's data reaches the HMI (which service-bus messages / PPS fields).",
@@ -24,5 +24,23 @@
     "Open findings.md and confirm Goal 3, Goal 4, and the 'Ready to fold into the emulator' sections exist with tagged claims and a concrete fold-in list."
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": {
+    "scripts": "scripts/analyze_middraw.py (MIDDraw read by seek; also maps MeterCore MET id -> PPS fields; writes scripts/out/middraw_recipes.json), scripts/analyze_feed.py (libdispmet + MeterService + libdispmet users + SWF survey + linux-hmi survey + per-app map).",
+    "middraw": "Byte-identical to the firmware/us/a14 copy used by emu-cluster-1to1. PPS table 401 rows @0x2ffa240 (353 int/48 str), state struct 0x39e0d40. base_type table 0x2fdf2a0: 6 BASIC 0x15e724, 7 TBT1 0x15f855, 8 AUDIO 0x15cb08. interrupt table 0x2ffa020: 128/129/130/132 INFORM, fallback -1 WARNING. MIDDraw has no 'naviImage' string; it loads navi_imagepath (ctx+0x4c0) via 0x164809 texid 3 -> img_load_file after strcmp change. MIDDraw reports drawn page to meter ECU via devctl 0xc0080601 on /dev/MeterCom.",
+    "metercore": "base_type is NOT set by a MET id: 0xcf0d maps meter-ECU recv bytes mml_transition_disp(+0x184)/+0x187 via table 0x2268c0: (1,2)->6, (1,1)->7, (2,*)->8, else 0. interrupt_id arbiter 0xad6b: 128<-MET 66/67/74/75+intena_handsfree, 132<-MET 17+intena_tbt (not while base_type 7), 129<-MET 77/78+intena_voice, 130<-MET 87+intena_volume (3000 ms auto-clear). MET name chain 0x11096 names ids 1-114 (resolves FEAT-001 per-id name GAP). MET->PPS writes e.g. 13 navi_condition, 41 navi_guide_state, 43 navi_guide_icon/type/point/exit, 42 road name/shield, 15/16 navi_update_flag+distance, 76 navi_imagepath, 87 volume_*, 30 audiosource.",
+    "feed": "App data path: service -> MeterService (30 lib*svcontainer.so) -> MsgSend 'meter_msg_passing' 0x408 B (MET msg {int32 id; payload} at +0x18, 0x3ec B) -> MeterCore -> /pps/pps_meter -> MIDDraw; reverse MeterCore -> mq /core_service -> MeterService. MeterService has no /dev/MeterCom. /dev/MeterCom = devc-metermid (/dev/ser3 over GMSL); DISPLIB_Met_Send(snd_num, 8-byte {u8 id<=0x3c; u8 data} items, ctx) -> C_ConvertSndIdBytePos (41 rows {id,u16 pos,u8 mask}) -> 0xf0 buffer (data +8+pos, mask +0x80+pos) -> devctl 0xc0080601; users acn/stc/system_setting/tmm. MeterService SocketTask writes /tmp/naviImage%d.png then sends MET 76 with the path. devc-metermid has fake-UART reading /pps/metdebug.",
+    "fold_in": "Replace A14Panel Steering Wheel PPS page cycle (p2-press.ps1/cluster-page.ps1 -Next/-Prev) with mml_transition_disp/+0x187 pairs on the meter-ECU channel (peer behind devc-metermid, or /pps/metdebug fake UART, else PPS base_type fallback); keep qemu_uartmid.py for EXFM boot only; inject app data as MET messages to meter_msg_passing; nav/TBT/audio/volume ids per findings; stage img.conf + img_codec_png.so (extract-real) for TBT image.",
+    "gaps": [
+      "Meter-ECU page-cycle order / which switch advances mml_transition_disp.",
+      "Name of uart_recv byte +0x187.",
+      "devc-metermid fake-UART enable switch and /pps/metdebug format.",
+      "First 0x18 bytes of the MsgSend 0x408 buffer beyond two zero u16.",
+      "Per-id MET payload layouts beyond int32 accessor and id 76 path.",
+      "TBT arrow/map/text rendering in emulator (libimg codec candidate, ETC2 second).",
+      "AUDIO track/artist text and caller-name rendering.",
+      "CANMID_UART nav opcode map and CAN->MET link (from FEAT-001).",
+      "MeterCore off-table ids 1-4 handler entry points (from FEAT-001)."
+    ],
+    "verification": "Ran analyze_middraw.py on extract-image3/usr/bin/MIDDraw (exit 0; dispatch, interrupt table, naviImage=0 hits, MeterCore selector/arbiter printed) and analyze_feed.py on libdispmet.so + MeterService (exit 0; DISPLIB_Met_Send 0x17e0, devctl 0xc0080601/0xf0, /dev/MeterCom @0x32c8 in libdispmet, absent in MeterService). findings.md has Goal 3, Goal 4 and 'Ready to fold into the emulator'. No QNX binary executed; qnx-extract and Toyobaru-Open-Headunit untouched."
+  }
 }
