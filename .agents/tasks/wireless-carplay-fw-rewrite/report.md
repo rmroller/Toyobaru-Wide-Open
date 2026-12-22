@@ -134,9 +134,9 @@ paths are left intact — no stock unit is disabled, only new ones enabled.
 - `gate_sim.py … --current TG1CMM160-980` → `ALL GATES PASS` (G0–G8, exit 0). G4 version gate
   `161-980 > 160-980`; G6 every HASHLISTEX CRC (incl. new `Linux_rfs.img` CRC `0xf25d56ca`);
   G7 all 14 signed entries byte-identical to official base; G8 assy `468700478*`→`TG1CMM`.
-- `e2fsck -fn` on the edited rootfs: clean, exit 0 (`package/evidence_e2fsck.txt`).
+- `e2fsck -fn` on the edited rootfs: clean, exit 0 (`evidence/package_e2fsck.txt`).
 - Every installed path was read back from the image and hashed
-  (`package/evidence_rootfs_readback.txt`): driver `bada7570…`, client `7bcbde19…`, shim
+  (`evidence/package_rootfs_readback.txt`): driver `bada7570…`, client `7bcbde19…`, shim
   `e78380ca…`, vocoderInfo uncommented, 0x8042 record present, version string `TG1CMM161-980`,
   all five enable symlinks present.
 
