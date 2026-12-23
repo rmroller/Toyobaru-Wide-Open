@@ -57,6 +57,8 @@ ssids*.txt
 *_disasm.txt
 image_strings_*.txt
 root-ssh/build-ssh-package-v3/work/station-check/
+# Extensionless ELF built from gr86_ap_vif_bringup.c.
+.agents/tasks/wireless-carplay-fw-rewrite/driver/gr86_ap_vif_bringup
 
 # Generated/cache output, scratch build dirs and run markers.
 work/
