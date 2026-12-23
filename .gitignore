@@ -2,11 +2,91 @@
 # raw captures, or generated output). 253 GB of head-unit dumps, firmware
 # images, and captures; never meant to be tracked.
 local-files/
-
 # Python bytecode caches produced by research/analysis scripts.
 __pycache__/
 *.pyc
-
 # OS cruft.
 .DS_Store
 Thumbs.db
+
+# Firmware/update images, packages, disks and dumps.
+*.pkg
+*.img
+*.vdi
+*.vmdk
+*.qcow2
+*.iso
+*.bin
+*.dump
+*.sha
+*.meta
+*.links
+*.xbv
+*.hcf
+*.zip
+*.tgz
+*.tar
+*.tar.gz
+*.7z
+
+# Raw captures and session logs from the car or bench (may hold MACs/SSIDs).
+captures/
+/*.txt
+/*.err
+/*.log
+/*.out
+*.pcap
+*.pcapng
+*.dlt
+wifiscan*.txt
+ssids*.txt
+
+# Binaries: extracted Toyota/Denso/CSR firmware and locally built output.
+*.so
+*.so.*
+*.ko
+*.ko.*
+*.o
+*.a
+*.exe
+*.dll
+*.swf
+*.ctor
+*.syms
+*.dis
+*_disasm.txt
+image_strings_*.txt
+root-ssh/build-ssh-package-v3/work/station-check/
+
+# Generated/cache output, scratch build dirs and run markers.
+work/
+screens/
+*.pkl
+*.ppm
+*.pid
+*.done
+*.bak
+*.lnk
+.agents/tasks/*/p?-build/
+
+# Keys and SSH identities: never publish.
+*.pem
+*.key
+*.pub
+*_key
+id_rsa*
+id_ed25519*
+*authorized_keys*
+authkeys*
+# v3 SSH-package notes that record the car's debug SoftAP passphrase/PSK.
+root-ssh/build-ssh-package-v3/build-log.md
+root-ssh/build-ssh-package-v3/plan.md
+root-ssh/build-ssh-package-v3/report.md
+root-ssh/build-ssh-package-v3/verify_v3_ap_config.py
+root-ssh/build-ssh-package-v3/task-build-ssh-package-v3/
+
+# Third-party 68RG provenance snapshots (docs/research/sources.md: not added).
+docs/reference/68rg/
+.agents/tasks/build-from-68rg/reference/
+# Manufacturer bulletin PDF; vendor document kept local only.
+docs/reference/firmware/bulletins/*.pdf
