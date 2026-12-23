@@ -1,0 +1,2 @@
+groups=['NAVIHVOS', 'NAVILRFS'] offsets=['0x64', '0xbf8'] header_size=0xd74 size=3710090770
+PASS: canonical structure, contiguous data, CRCs, rootfs, and all NAVIHVOS bytes verified

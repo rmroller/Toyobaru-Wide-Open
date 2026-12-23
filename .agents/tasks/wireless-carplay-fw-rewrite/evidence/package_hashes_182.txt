@@ -1,0 +1,6 @@
+pkg=D:\Downloads\Kiro WorkSpaces\Toyobaru-Wide-Open\.agents\tasks\wireless-carplay-fw-rewrite\package\ALLUPD-NAVI-182.pkg
+pkg_size=3710090770
+pkg_sha256=ef287789caf97e9653f9ee0e02fe3cb3b86d067f7f07b5abc737597d18204733
+rfs=D:\Downloads\Kiro WorkSpaces\Toyobaru-Wide-Open\.agents\tasks\wireless-carplay-fw-rewrite\package\Linux_rfs.182.img
+rfs_size=3670016000
+rfs_sha256=530ca18490f284e61436d0f91dee38b35be0066698ce052221c845160f893a44
