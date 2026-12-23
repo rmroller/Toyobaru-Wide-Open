@@ -1,0 +1,11 @@
+--- a/etc/pfcfg/carplay.cfg
++++ b/etc/pfcfg/carplay.cfg
+@@ -53,7 +53,7 @@
+ 
+ #extended features
+ #extended-features-0                     enhancedRequestCarUI  //Not Supports
+-#extended-features-1                     vocoderInfo           //Required when accessory supports CarPlay over wireless.
++extended-features-1                      vocoderInfo
+ 
+ # audio
+ # Compati 100,101 is 1st, and 2nd Setting

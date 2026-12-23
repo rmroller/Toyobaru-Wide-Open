@@ -1,0 +1,10 @@
+
+===== CMD 0: ls /sys/class/net/; /sbin/ip link set lo up; /sbin/ip addr add 172.16.21.2/32 dev lo; /sbin/ip link set usb0 up; /sbin/ip addr add 10.0.2.15/24 dev usb0; /sbin/ip addr show lo | grep 172.16.21.2; echo NET_OK =====
+ls /sys/class/net/; /sbin/ip link set lo up; /sbin/ip addr add 172.16.21 .2/32 dev lo; /sbin/ip link set usb0 up; /sbin/ip addr add 10.0.2.15/24 dev usb0 ; /sbin/ip addr show lo | grep 172.16.21.2; echo NET_OK
+lo    sit0  usb0
+    inet 172.16.21.2/32 scope global lo
+NET_OK
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# [   36.418889] IPv6: usb0: IPv6 duplicate address fe80::5054:ff:fe12:3456 detected!
+

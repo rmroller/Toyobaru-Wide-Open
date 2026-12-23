@@ -1,0 +1,27 @@
+{
+  "id": "FEAT-001",
+  "type": "fix",
+  "status": "pending",
+  "blocked_reason": null,
+  "findings": "",
+  "description": "Minimal-VM media-probe repair: run the udevd-augmented minimal VM rehearsal (already root-caused by GR86 vm-rehearsal-v3 and investigate-media-probe-path) against the canonical v2 SSH package in a NEW worktree under Toyobaru-Open-Headunit. 68RG contributes no code to this path (its emulator contains no soft_vup/udev support); the repair comes from the local investigation. Prove the probe chain green end-to-end (udevd -> dir_name -> TAGS -> /media mount -> media is detected -> USB CB -> verchk RPC reaches media file opens), then record the remaining upstream block (service-container registration layer, dis_nti_start_ann.txt). Independent of FEAT-002 and FEAT-003; run first in feature order.",
+  "steps": [
+    "Read .agents/tasks/repair-emulator-ssh-68rg/context.json FIRST. Create .agents/tasks/repair-emulator-ssh-68rg/work/vm-rehearsal-v4/ with copies (not moves) from the READ-ONLY GR86 vm-rehearsal-v3 task: work/vm/start-vm-v3.ps1 becomes start-vm-v4.ps1 (serial 4474, monitor 4475, hostfwd udp 54352, hostfwd tcp 27701/27702, junction C:/gr86vm4); work/tools/* with vm_console.py and xfer_to_guest.py PORT=4464 changed to 4474, fake_bus.py launched with --hostfwd 54352; work/vm/{mkfatimg.py,fat_extract.py,build-sticks.py,rebuild-sticks.py,fatcheck.py}. Reference the two v2 stick images read-only by absolute path (GR86 vm-rehearsal-v3/work/vm/stickV2A.img, stickV2B.img) with snapshot=on.",
+    "Preflight: Get-Process qemu* and record every existing instance; the GR86 vm-rehearsal-v3 instance (pid 11788 at planning, ports 4464/4465) may be alive; leave any foreign QEMU untouched and confirm v4 ports 4474/4475/27701/27702/54352 are free. Record hashes of golden Linux_rfs.img (expect c65a522e3da7c5fc62e150cbec83e3f2a51ba82932a7e310a0cafcca5e4a7f78), the v2 package (expect a5f5eca5 prefix, 3,710,090,770 B), and both sticks into work/vm-rehearsal-v4/logs/hash-verify.out.",
+    "Run the rehearsal per the GR86 vm-rehearsal-v3 plan verbatim but under the new tree: launch detached with stickV2B (RunTag A); bring up basics and modules; start systemd-udevd (--daemon --children-max=11) then udevadm trigger --action=add --subsystem-match=block and udevadm settle -t 20; capture udevadm info for /dev/sda1 (dir_name and TAGS; add ephemeral /run/udev/rules.d/99-vm-tag.rules with SUBSYSTEM==\"block\", KERNEL==\"sd[a-z]*\", TAG+=\"systemd\" only if the native tag is missing); capture the /media/usb-sd* read-only mount and /tmp/usb_path; bring up network, fake_bus, service stack with production exfm args (exfm 64 18 128 4 32 5), slc_emulator.py 200100000000000000, prcm, msoc_ver TG1CMM160-770, soft_vup to Active (peek_slots bitmask 0x07); re-fire the stick while Active (udevadm trigger first, else monitor device_del/device_add stick0); run verchk tuple 1/1/1 with a 60 s window under strace -e trace=openat,read; if silent, send nti_payload once and retry once.",
+    "Repeat once with stickV2A (RunTag D) for the MSOC-only layout comparison.",
+    "Teardown: quit only on monitor 4475; confirm no v4 QEMU remains; re-hash golden rootfs, v2 package and both sticks (must match preflight).",
+    "Write .agents/tasks/repair-emulator-ssh-68rg/work/vm-rehearsal-v4/report.md with the link-by-link probe status per run, the exact furthest updater stage per layout (map to gates: detection, package analysis, version, ASSY, CRC, signature, RPRC), the reply codes, and a verdict on whether the v2 canonical package passes every VM-reachable gate. Cite the pre-existing GR86 dis_nti_start_ann.txt analysis for the upstream service-container gate; new RE is needed only if the runtime result differs."
+  ],
+  "acceptance_criteria": [
+    "runA-probe.out shows udevd running, dir_name present, TAGS containing systemd (native or via the documented ephemeral rule), /media/usb-sd* mounted ro, and sv.log contains 'media is detected' plus a 'USB CB' line with a /media/usb-sd mount path, for both layouts",
+    "runA-verchk.out and runD-verchk.out record REPLY_RECEIVED true/false, the first non-ENOENT openat paths on the stick (REPRO_MNG.csv then MSOC/TG1CMM/ALLUPD-NAVI.pkg expected), and the furthest sv.log stage marker per run",
+    "hash-verify.out final hashes match preflight for golden rootfs, v2 package and both sticks; no v4 QEMU process remains and no foreign QEMU was touched",
+    "report.md exists with the per-run stage matrix and an explicit gate verdict"
+  ],
+  "verification": [
+    "PowerShell: Get-Content .agents/tasks/repair-emulator-ssh-68rg/work/vm-rehearsal-v4/logs/runA-probe.out (all links green)",
+    "PowerShell: Get-Content .agents/tasks/repair-emulator-ssh-68rg/work/vm-rehearsal-v4/logs/hash-verify.out (MATCH lines)",
+    "PowerShell: Get-Process qemu* (no process whose command line references gr86vm4)"
+  ]
+}

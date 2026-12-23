@@ -1,0 +1,169 @@
+
+===== CMD 0: for i in 1 2 3 4 5 6; do sleep 25; echo --- poll $i ---; SVPID=$(pgrep -f /usr/bin/soft_vup | head -1); python3 /tmp/peek_slots.py $SVPID; python3 /tmp/chain_probe.py $SVPID; done =====
+for i in 1 2 3 4 5 6; do sleep 25; echo --- poll $i ---; SVPID=$(pgrep - f /usr/bin/soft_vup | head -1); python3 /tmp/peek_slots.py $SVPID; python3 /tmp/ chain_probe.py $SVPID; done
+echo R3M0""X
+--- poll 1 ---
+slots_base: 0x2cf8550
+slot0 id=0 state=1 table=0x8c42a0
+slot1 id=1 state=6 table=0x8c39f0
+slot2 id=2 state=1 table=0x8c3ec0
+slot3 id=3 state=1 table=0x8c4220
+slot4 id=4 state=1 table=0x8c3340
+slot5 id=5 state=1 table=0x8c3d90
+slot6 id=7 state=6 table=0x8c3950
+slot7 id=8 state=0 table=0x8c40f0
+slot8 id=9 state=1 table=0x8c4090
+slot9 id=10 state=0 table=0x0
+gState: 1
+active_wait_flag: 00
+bitmask aeacf6: 00000000
+initNum: 00
+svc_start_nti_flag: 00
+slot0 id=0 state=1
+slot1 id=1 state=6
+slot2 id=2 state=1
+slot3 id=3 state=1
+slot4 id=4 state=1
+slot5 id=5 state=1
+slot6 id=7 state=6
+slot7 id=8 state=0
+slot8 id=9 state=1
+slot9 id=10 state=0
+--- poll 2 ---
+slots_base: 0x2cf8550
+slot0 id=0 state=2 table=0x8c42a0
+slot1 id=1 state=8 table=0x8c39f0
+slot2 id=2 state=2 table=0x8c3ec0
+slot3 id=3 state=1 table=0x8c4220
+slot4 id=4 state=1 table=0x8c3340
+slot5 id=5 state=1 table=0x8c3d90
+slot6 id=7 state=6 table=0x8c3950
+slot7 id=8 state=0 table=0x8c40f0
+slot8 id=9 state=1 table=0x8c4090
+slot9 id=10 state=0 table=0x0
+gState: 1
+active_wait_flag: 00
+bitmask aeacf6: 07000000
+initNum: 00
+svc_start_nti_flag: 00
+slot0 id=0 state=2
+slot1 id=1 state=8
+slot2 id=2 state=2
+slot3 id=3 state=1
+slot4 id=4 state=1
+slot5 id=5 state=1
+slot6 id=7 state=6
+slot7 id=8 state=0
+slot8 id=9 state=1
+slot9 id=10 state=0
+--- poll 3 ---
+slots_base: 0x2cf8550
+slot0 id=0 state=2 table=0x8c42a0
+slot1 id=1 state=8 table=0x8c39f0
+slot2 id=2 state=2 table=0x8c3ec0
+slot3 id=3 state=1 table=0x8c4220
+slot4 id=4 state=1 table=0x8c3340
+slot5 id=5 state=1 table=0x8c3d90
+slot6 id=7 state=6 table=0x8c3950
+slot7 id=8 state=0 table=0x8c40f0
+slot8 id=9 state=1 table=0x8c4090
+slot9 id=10 state=0 table=0x0
+gState: 1
+active_wait_flag: 00
+bitmask aeacf6: 07000000
+initNum: 00
+svc_start_nti_flag: 00
+slot0 id=0 state=2
+slot1 id=1 state=8
+slot2 id=2 state=2
+slot3 id=3 state=1
+slot4 id=4 state=1
+slot5 id=5 state=1
+slot6 id=7 state=6
+slot7 id=8 state=0
+slot8 id=9 state=1
+slot9 id=10 state=0
+--- poll 4 ---
+slots_base: 0x2cf8550
+slot0 id=0 state=2 table=0x8c42a0
+slot1 id=1 state=8 table=0x8c39f0
+slot2 id=2 state=2 table=0x8c3ec0
+slot3 id=3 state=1 table=0x8c4220
+slot4 id=4 state=1 table=0x8c3340
+slot5 id=5 state=1 table=0x8c3d90
+slot6 id=7 state=6 table=0x8c3950
+slot7 id=8 state=0 table=0x8c40f0
+slot8 id=9 state=1 table=0x8c4090
+slot9 id=10 state=0 table=0x0
+gState: 1
+active_wait_flag: 00
+bitmask aeacf6: 07000000
+initNum: 00
+svc_start_nti_flag: 00
+slot0 id=0 state=2
+slot1 id=1 state=8
+slot2 id=2 state=2
+slot3 id=3 state=1
+slot4 id=4 state=1
+slot5 id=5 state=1
+slot6 id=7 state=6
+slot7 id=8 state=0
+slot8 id=9 state=1
+slot9 id=10 state=0
+--- poll 5 ---
+slots_base: 0x2cf8550
+slot0 id=0 state=2 table=0x8c42a0
+slot1 id=1 state=8 table=0x8c39f0
+slot2 id=2 state=2 table=0x8c3ec0
+slot3 id=3 state=1 table=0x8c4220
+slot4 id=4 state=1 table=0x8c3340
+slot5 id=5 state=1 table=0x8c3d90
+slot6 id=7 state=6 table=0x8c3950
+slot7 id=8 state=0 table=0x8c40f0
+slot8 id=9 state=1 table=0x8c4090
+slot9 id=10 state=0 table=0x0
+gState: 1
+active_wait_flag: 00
+bitmask aeacf6: 07000000
+initNum: 00
+svc_start_nti_flag: 00
+slot0 id=0 state=2
+slot1 id=1 state=8
+slot2 id=2 state=2
+slot3 id=3 state=1
+slot4 id=4 state=1
+slot5 id=5 state=1
+slot6 id=7 state=6
+slot7 id=8 state=0
+slot8 id=9 state=1
+slot9 id=10 state=0
+--- poll 6 ---
+slots_base: 0x2cf8550
+slot0 id=0 state=2 table=0x8c42a0
+slot1 id=1 state=8 table=0x8c39f0
+slot2 id=2 state=2 table=0x8c3ec0
+slot3 id=3 state=1 table=0x8c4220
+slot4 id=4 state=1 table=0x8c3340
+slot5 id=5 state=1 table=0x8c3d90
+slot6 id=7 state=6 table=0x8c3950
+slot7 id=8 state=0 table=0x8c40f0
+slot8 id=9 state=1 table=0x8c4090
+slot9 id=10 state=0 table=0x0
+gState: 1
+active_wait_flag: 00
+bitmask aeacf6: 07000000
+initNum: 00
+svc_start_nti_flag: 00
+slot0 id=0 state=2
+slot1 id=1 state=8
+slot2 id=2 state=2
+slot3 id=3 state=1
+slot4 id=4 state=1
+slot5 id=5 state=1
+slot6 id=7 state=6
+slot7 id=8 state=0
+slot8 id=9 state=1
+slot9 id=10 state=0
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# 

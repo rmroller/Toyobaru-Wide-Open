@@ -1,0 +1,9 @@
+Invoke-A14SetupSlot : Exception calling "Open" with "4" argument(s): "The file 'D:\Downloads\Kiro 
+WorkSpaces\Toyobaru-Wide-Open\local-files\local-data\emulation\paired-a14\runtime\tmp\qemu_slot.lock' already exists."
+At D:\Downloads\Kiro WorkSpaces\Toyobaru-Wide-Open\local-files\local-data\emulation\paired-a14\runtime\tools\graphics\s
+tart_a14_home.ps1:328 char:1
++ Invoke-A14SetupSlot -Workspace $root -Owner $token -Role Home -Paired ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Invoke-A14SetupSlot], MethodInvocationException
+    + FullyQualifiedErrorId : IOException,Invoke-A14SetupSlot
+ 

@@ -78,6 +78,9 @@ id_rsa*
 id_ed25519*
 *authorized_keys*
 authkeys*
+# Package read-backs that print the unit's installed authorized_keys.
+*rootfs_readback*
+installed_*authorized_keys
 # v3 SSH-package notes that record the car's debug SoftAP passphrase/PSK.
 root-ssh/build-ssh-package-v3/build-log.md
 root-ssh/build-ssh-package-v3/plan.md

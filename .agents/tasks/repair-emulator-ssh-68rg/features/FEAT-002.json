@@ -1,0 +1,27 @@
+{
+  "id": "FEAT-002",
+  "type": "fix",
+  "status": "pending",
+  "blocked_reason": null,
+  "findings": "",
+  "description": "Paired A14 update rehearsal repair: bring the local paired-a14 update path to a clean verified state in the staged runtime and rehearse Software Update against the official stock media and the canonical SSH package. 68RG adds isolated HV-lab flags (hv_storage, hv_backup, update_gdb, restart_digest, DSP flash model) but omits the helper modules they require (prepare_qnx_hv_config.py, a14_update_checkpoint.py, a14_update_restart.py); those flags are NOT applicable and must be documented in FEAT-004, not copied. The repair uses the local kit: the prepared profile is panel.json (projection.json is absent), the stock update qcow2 media has never been built in this workspace, and no update rehearsal has been run from this workspace. Independent of FEAT-001; for the SSH media, use the package built/refreshed by FEAT-003 if that feature has completed (feature order says it has), otherwise the existing build-ssh-package-v3 package.",
+  "steps": [
+    "Read .agents/tasks/repair-emulator-ssh-68rg/context.json FIRST. Work from the staged runtime root local-data/emulation/paired-a14/runtime (its AGENTS.md applies). Verify integrity in WSL: python3 -B verify.py --test. Use WSL for POSIX steps; gcc exists there. The Windows planning run had 441 tests with 1 environment error from missing gcc, so WSL is the required environment.",
+    "Confirm the profile chain in tmp/a14-home/panel.json (board TG1CMM-A14-FHI-VMware; linux root tmp/stock-linux-pair.783d6e3c/root-air-transmitter.img sha256 724bf789...). If -ProjectionLink strictly requires a projection profile, rebuild only through images/prepare.py in WSL per the README with the owner zip at GR86/gr86-headunit-firmware/rb_update_2025_GR86_HU_A_14.zip (read-only) and record each stage; do not overwrite existing stage records that hash-verify. Podman runtime is already loaded (localhost/gr86-vmvga-emmc-probe:local from local-data/emulation/paired-a14/gr86-vmvga-emmc-probe.oci.tar).",
+    "Build the official stock update media in WSL per README section 6: bash tools/graphics/stock_systemd_adapter/stage_telephone.sh; bash tools/graphics/stock_systemd_adapter/stage_receiver.sh; python3 -B tools/graphics/portable/usb_observer.py; python3 -B tools/graphics/prepare_qnx_update_card.py --check; gcc -O2 -Wall -Wextra tools/graphics/a14_ntfs_stream.c -o tmp/usb-stock-tools/stream -lntfs-3g; python3 -B tools/graphics/build_a14_stock_usb.py --zip <owner zip>. Then create the SSH-package variant media a14-ssh-update.qcow2 the same way but sourcing MSOC/TG1CMM/ALLUPD-NAVI.pkg from the SSH package under the stock filename, keeping REPRO_MNG.csv and AUDIO/02 members byte-identical to the official zip. Record SHA-256 of both qcow2 outputs and run their readback verification.",
+    "Rehearse: from PowerShell in the runtime root, & tools/graphics/start_a14_home.ps1 -ProjectionLink -TestUsbMedia -StockUpdateUsb -CheckOnly, then bounded headless runs (-Headless -SessionSec 1500) first against the official media and then the SSH media. Use the panel/tablet path to open Dealer -> Software Update; record enumeration, mount, manifest read, assembly match, mirror finish and update eligibility as separate facts per the kit AGENTS.md. Stop before confirming any installation.",
+    "After each stopped run, analyze the Linux log volume in WSL: python3 -B tools/graphics/a14_usb_update_report.py --journal-only tmp/stock-linux-pair.XXXXXXXX/vdf.img and save the aggregate JSON for both runs.",
+    "Write .agents/tasks/repair-emulator-ssh-68rg/work/paired-a14-update/report.md (no binaries) with a per-media stage matrix, the update-report JSON outputs, and the first blocker if any stage fails. State that the emulated board supplies zero or model-fixture assembly data only; an assembly mismatch on the stock flow is an environment limit, not a package verdict."
+  ],
+  "acceptance_criteria": [
+    "verify.py --test passes in WSL with 0 errors/failures (skips allowed)",
+    "Both qcow2 media build and pass readback verification with recorded SHA-256; official companion members byte-identical",
+    "Both bounded rehearsals complete with logs, and a14_usb_update_report produces aggregate JSON for each run",
+    "report.md states per media the furthest verified stage with log citations and does not infer installation from the initialization page"
+  ],
+  "verification": [
+    "WSL: cd '/mnt/d/Downloads/Kiro WorkSpaces/Toyobaru-Open-Headunit/local-data/emulation/paired-a14/runtime' && python3 -B verify.py --test",
+    "WSL: python3 -B tools/graphics/a14_usb_update_report.py --journal-only <stopped-run vdf.img> (JSON with ok=true)",
+    "PowerShell: & tools/graphics/start_a14_home.ps1 -ProjectionLink -TestUsbMedia -StockUpdateUsb -CheckOnly (exit 0)"
+  ]
+}

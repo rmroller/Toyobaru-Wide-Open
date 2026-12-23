@@ -1,0 +1,12 @@
+{
+  "task_id": "task-repair-emulator-ssh-68rg",
+  "task_description": "Repair the GR86 emulator/update-rehearsal tooling and rebuild the SSH-enable update package using hp3721/68RG as a read-only reference, under the local-only, no-commit, no-hardware constraints. FEAT-001 repairs the minimal VM media probe and re-runs the v2-package rehearsal; FEAT-002 repairs the paired A14 update rehearsal; FEAT-003 completes the station-mode SSH package and stages the authorized E: media; FEAT-004 records 68RG applicability and remaining hardware-only unknowns.",
+  "status": "pending",
+  "feature_order": [
+    "FEAT-001",
+    "FEAT-002",
+    "FEAT-003",
+    "FEAT-004"
+  ],
+  "blocked_reason": null
+}

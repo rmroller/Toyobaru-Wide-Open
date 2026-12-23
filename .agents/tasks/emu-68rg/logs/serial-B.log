@@ -1,0 +1,618 @@
+[    0.000000] Linux version 4.9.52-i915-gvt_qnx-gbee1507 (ivilinux@hcuuser-VirtualBox) (gcc version 6.2.0 (Sourcery CodeBench 2016.11-25) ) #1 SMP PREEMPT Mon Jun 26 21:41:18 JST 2023
+[    0.000000] Command line: root=/dev/vda rw console=ttyS0 panic=-1 init=/bin/sh
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x008: 'MPX bounds registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x010: 'MPX CSR'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    0.000000] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.000000] x86/fpu: xstate_offset[3]:  960, xstate_sizes[3]:   64
+[    0.000000] x86/fpu: xstate_offset[4]: 1024, xstate_sizes[4]:   64
+[    0.000000] x86/fpu: xstate_offset[9]: 2688, xstate_sizes[9]:    8
+[    0.000000] x86/fpu: Enabled xstate features 0x21f, context size is 2696 bytes, using 'standard' format.
+[    0.000000] x86/fpu: Using 'eager' FPU context switches.
+[    0.000000] e820: BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000007ffdbfff] usable
+[    0.000000] BIOS-e820: [mem 0x000000007ffdc000-0x000000007fffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000b0000000-0x00000000bfffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fed1c000-0x00000000fed1ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000100000000-0x000000013fffffff] usable
+[    0.000000] BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff] reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] SMBIOS 2.8 present.
+[    0.000000] e820: last_pfn = 0x140000 max_arch_pfn = 0x400000000
+[    0.000000] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WC  UC- WT  
+[    0.000000] e820: last_pfn = 0x7ffdc max_arch_pfn = 0x400000000
+[    0.000000] found SMP MP-table at [mem 0x000f54b0-0x000f54bf] mapped at [ffff8d09800f54b0]
+[    0.000000] Using GB pages for direct mapping
+[    0.000000] ACPI: Early table checksum verification disabled
+[    0.000000] ACPI: RSDP 0x00000000000F52B0 000014 (v00 BOCHS )
+[    0.000000] ACPI: RSDT 0x000000007FFE2356 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: FACP 0x000000007FFE214E 0000F4 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: DSDT 0x000000007FFE0040 00210E (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: FACS 0x000000007FFE0000 000040
+[    0.000000] ACPI: APIC 0x000000007FFE2242 000078 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: HPET 0x000000007FFE22BA 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: MCFG 0x000000007FFE22F2 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: WAET 0x000000007FFE232E 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.000000]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+[    0.000000]   Normal   [mem 0x0000000100000000-0x000000013fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.000000]   node   0: [mem 0x0000000000100000-0x000000007ffdbfff]
+[    0.000000]   node   0: [mem 0x0000000100000000-0x000000013fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000001000-0x000000013fffffff]
+[    0.000000] ACPI: PM-Timer IO Port: 0x608
+[    0.000000] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.000000] IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.000000] Using ACPI (MADT) for SMP configuration information
+[    0.000000] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.000000] smpboot: Allowing 1 CPUs, 0 hotplug CPUs
+[    0.000000] e820: [mem 0xc0000000-0xfed1bfff] available for PCI devices
+[    0.000000] setup_percpu: NR_CPUS:64 nr_cpumask_bits:64 nr_cpu_ids:1 nr_node_ids:1
+[    0.000000] percpu: Embedded 33 pages/cpu @ffff8d0abfc00000 s96152 r8192 d30824 u2097152
+[    0.000000] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 773989
+[    0.000000] Kernel command line: root=/dev/vda rw console=ttyS0 panic=-1 init=/bin/sh
+[    0.000000] PID hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes)
+[    0.000000] Memory: 3010348K/3145192K available (5849K kernel code, 1194K rwdata, 2924K rodata, 1092K init, 712K bss, 134844K reserved, 0K cma-reserved)
+[    0.000000] start_kernel: rdtsc=B399CD59 
+[    0.000000] Preemptible hierarchical RCU implementation.
+[    0.000000] 	Build-time adjustment of leaf fanout to 64.
+[    0.000000] 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=1.
+[    0.000000] RCU: Adjusting geometry for rcu_fanout_leaf=64, nr_cpu_ids=1
+[    0.000000] NR_IRQS:4352 nr_irqs:256 16
+[    0.000000] Console: colour dummy device 80x25
+[    0.000000] console [ttyS0] enabled
+[    0.000000] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.000000] tsc: Fast TSC calibration using PIT
+[    0.000000] tsc: Detected 3686.121 MHz processor
+[    0.024000] Calibrating delay loop (skipped), value calculated using timer frequency.. 7372.24 BogoMIPS (lpj=14744484)
+[    0.028197] pid_max: default: 32768 minimum: 301
+[    0.036287] ACPI: Core revision 20160831
+[    0.069133] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.082603] Security Framework initialized
+[    0.084703] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes)
+[    0.088097] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes)
+[    0.120000] mce: CPU supports 10 MCE banks
+[    0.134012] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.136155] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.208883] Freeing SMP alternatives memory: 16K
+[    0.216750] ftrace: allocating 27334 entries in 107 pages
+[    0.282005] smpboot: Max logical packages: 1
+[    0.291521] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.332000] smpboot: CPU0: AMD QEMU TCG CPU version 2.5+ (family: 0x6, model: 0x6, stepping: 0x3)
+[    0.352163] Performance Events: PMU not available due to virtualization, using software events only.
+[    0.399329] NMI watchdog: disabled (cpu0): hardware events not enabled
+[    0.400188] NMI watchdog: Shutting down hard lockup detector on all cpus
+[    0.408373] x86: Booted up 1 node, 1 CPUs
+[    0.412462] smpboot: Total of 1 processors activated (7372.24 BogoMIPS)
+[    0.434592] devtmpfs: initialized
+[    0.452089] futex hash table entries: 256 (order: 2, 16384 bytes)
+[    0.466381] pinctrl core: initialized pinctrl subsystem
+[    0.497206] NET: Registered protocol family 16
+[    0.513812] subaru_board_init bus0 (sc16is752(0x90) ) ret=0
+[    0.528240] subaru_board_init bus1 () ret=0
+[    0.540377] subaru_board_init bus2 () ret=0
+[    0.547470] subaru_board_init bus3 () ret=0
+[    0.555767] ACPI: bus type PCI registered
+[    0.561118] PCI: Using configuration type 1 for base access
+[    0.706551] ACPI: Added _OSI(Module Device)
+[    0.708310] ACPI: Added _OSI(Processor Device)
+[    0.712000] ACPI: Added _OSI(3.0 _SCP Extensions)
+[    0.716248] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.764213] ACPI: Interpreter enabled
+[    0.768686] ACPI: (supports S0 S5)
+[    0.772159] ACPI: Using IOAPIC for interrupt routing
+[    0.782923] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.845110] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.852906] acpi PNP0A08:00: _OSC: OS supports [ASPM ClockPM Segments MSI]
+[    0.861776] acpi PNP0A08:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    0.868151] PCI host bridge to bus 0000:00
+[    0.876217] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.880246] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.888375] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.892237] pci_bus 0000:00: root bus resource [mem 0x80000000-0xafffffff window]
+[    0.896000] pci_bus 0000:00: root bus resource [mem 0xc0000000-0xfebfffff window]
+[    0.904125] pci_bus 0000:00: root bus resource [mem 0xc000000000-0xc7ffffffff window]
+[    0.908282] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.949181] pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
+[    0.970046] ACPI: PCI Interrupt Link [LNKA] (IRQs 5 *10 11)
+[    0.980880] ACPI: PCI Interrupt Link [LNKB] (IRQs 5 *10 11)
+[    0.990294] ACPI: PCI Interrupt Link [LNKC] (IRQs 5 10 *11)
+[    1.000795] ACPI: PCI Interrupt Link [LNKD] (IRQs 5 10 *11)
+[    1.008988] ACPI: PCI Interrupt Link [LNKE] (IRQs 5 *10 11)
+[    1.021406] ACPI: PCI Interrupt Link [LNKF] (IRQs 5 *10 11)
+[    1.035040] ACPI: PCI Interrupt Link [LNKG] (IRQs 5 10 *11)
+[    1.044689] ACPI: PCI Interrupt Link [LNKH] (IRQs 5 10 *11)
+[    1.053538] ACPI: PCI Interrupt Link [GSIA] (IRQs *16)
+[    1.061570] ACPI: PCI Interrupt Link [GSIB] (IRQs *17)
+[    1.068259] ACPI: PCI Interrupt Link [GSIC] (IRQs *18)
+[    1.076952] ACPI: PCI Interrupt Link [GSID] (IRQs *19)
+[    1.083373] ACPI: PCI Interrupt Link [GSIE] (IRQs *20)
+[    1.096309] ACPI: PCI Interrupt Link [GSIF] (IRQs *21)
+[    1.105417] ACPI: PCI Interrupt Link [GSIG] (IRQs *22)
+[    1.113021] ACPI: PCI Interrupt Link [GSIH] (IRQs *23)
+[    1.127222] ACPI: Enabled 2 GPEs in block 00 to 3F
+[    1.133574] errmem: kmalloc address=0xffff8d0abc370018 size=0xa000
+[    1.146294] errmem: version 3.02, console log level filter 2
+[    1.148535] printk: continuation disabled due to ext consoles, expect more fragments in /dev/kmsg
+[    1.156509] console [errmem0] enabled
+[    1.162012] pps_core: LinuxPPS API ver. 1 registered
+[    1.164694] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.168571] PTP clock support registered
+[    1.174016] Advanced Linux Sound Architecture Driver Initialized.
+[    1.176642] PCI: Using ACPI for IRQ routing
+[    1.198249] clocksource: Switched to clocksource hpet
+[    1.347539] pnp: PnP ACPI init
+[    1.369819] ACPI: IRQ 4 override to edge, high
+[    1.403405] system 00:05: [mem 0xb0000000-0xbfffffff window] has been reserved
+[    1.449912] pnp: PnP ACPI: found 6 devices
+[    1.473532] tsc: Refined TSC clocksource calibration: 3686.157 MHz
+[    1.556560] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    1.605694] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x6a44813701a, max_idle_ns: 881590921873 ns
+[    1.669234] NET: Registered protocol family 2
+[    1.675854] TCP established hash table entries: 32768 (order: 6, 262144 bytes)
+[    1.676314] TCP bind hash table entries: 32768 (order: 7, 524288 bytes)
+[    1.676609] TCP: Hash tables configured (established 32768 bind 32768)
+[    1.677547] UDP hash table entries: 2048 (order: 4, 65536 bytes)
+[    1.677686] UDP-Lite hash table entries: 2048 (order: 4, 65536 bytes)
+[    1.679061] NET: Registered protocol family 1
+[    1.783559] RPC: Registered named UNIX socket transport module.
+[    1.783608] RPC: Registered udp transport module.
+[    1.783616] RPC: Registered tcp transport module.
+[    1.783623] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    1.784042] pci 0000:00:01.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    1.868619] ACPI: PCI Interrupt Link [GSIG] enabled at IRQ 22
+[    1.880723] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[    1.880767] software IO TLB [mem 0x7a600000-0x7e600000] (64MB) mapped at [ffff8d09fa600000-ffff8d09fe5fffff]
+[    1.884788] abl_param: Expose ABL parameters to sysfs (/sys/kernel/abl)
+[    1.925921] workingset: timestamp_bits=46 max_order=20 bucket_order=0
+[    2.034536] NFS: Registering the id_resolver key type
+[    2.035528] Key type id_resolver registered
+[    2.035556] Key type id_legacy registered
+[    2.099563] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    2.099783] io scheduler noop registered (default)
+[    2.099818] io scheduler deadline registered
+[    2.099905] io scheduler cfq registered
+[    2.104036] input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+[    2.104759] ACPI: Power Button [PWRF]
+[    2.111371] ACPI: PCI Interrupt Link [GSIH] enabled at IRQ 23
+[    2.115346] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    2.138912] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    2.147361] i915_cpumask_init drm_cpu=1
+[    2.434979] brd: module loaded
+[    2.659895] exchnd: Version 3.02
+[    2.662333] lpc_ich 0000:00:1f.0: I/O space for GPIO uninitialized
+[    2.664049] hidraw: raw HID events driver (C) Jiri Kosina
+[    2.665413] nf_conntrack version 0.5.0 (16384 buckets, 65536 max)
+[    2.671041] ip_tables: (C) 2000-2006 Netfilter Core Team
+[    2.674302] NET: Registered protocol family 10
+[    2.749238] ip6_tables: (C) 2000-2006 Netfilter Core Team
+[    2.751553] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    2.821699] NET: Registered protocol family 17
+[    2.822593] Key type dns_resolver registered
+[    2.827338] registered taskstats version 1
+[    3.318389] hctosys: unable to open rtc device (rtc0)
+[    3.346808] ALSA device list:
+[    3.363715]   No soundcards found.
+[    3.397406] EXT4-fs (vda): couldn't mount as ext3 due to feature incompatibilities
+[    3.431931] EXT4-fs (vda): couldn't mount as ext2 due to feature incompatibilities
+[    3.500043] EXT4-fs (vda): mounted filesystem with ordered data mode. Opts: (null)
+[    3.540988] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    3.579676] devtmpfs: mounted
+[    3.844466] Freeing unused kernel memory: 1092K
+[    3.870823] Write protecting the kernel read-only data: 10240k
+[    3.903776] Freeing unused kernel memory: 284K
+[    3.963236] Freeing unused kernel memory: 1172K
+[    4.282572] random: fast init done
+[    4.324866] clocksource: Switched to clocksource tsc
+sh-3.2# 
+sh-3.2# set +H
+sh-3.2# echo R3BOOT""X
+R3BOOTX
+sh-3.2# mount -t proc proc /proc; mount -t sysfs sysfs /sys; echo 100 > /proc/sy s/fs/mqueue/msg_max; mkdir -p /var/volatile/tmp /var/volatile/log; chmod 1777 /v ar/volatile/tmp; mkdir -p /tmp/shared/dlt /dev/shm /dev/mqueue; mount -t tmpfs t mpfs /dev/shm; mount -t mqueue none /dev/mqueue; mkdir -p /run/udev /media; moun t -t tmpfs tmpfs /run/udev; mkdir -p /run/udev/rules.d; echo BASICS_OK
+echo R3M0""X
+BASICS_OK
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# /sbin/insmod /lib/modules/denso/service_bus.ko; /sbin/modprobe xhci-hcd;  /sbin/modprobe xhci-pci; /sbin/modprobe usb-storage; /sbin/modprobe sd_mod; /sb in/modprobe cdc_ether; sleep 3; ls /dev/sd* /dev/service_bus 2>/dev/null; ls /sy s/class/net/; dmesg | grep -E sda | tail -5
+[   13.021588] service_bus: loading out-of-tree module taints kernel.
+[   13.065825] _init_service_bus version="20151110_SCALEOUT"
+echo R3M0""X
+[   13.168948] ACPI: bus type USB registered
+[   13.195492] usbcore: registered new interface driver usbfs
+[   13.227680] usbcore: registered new interface driver hub
+[   13.262173] usbcore: registered new device driver usb
+[   13.337658] xhci_hcd 0000:00:02.0: enabling bus mastering
+[   13.367466] xhci_hcd 0000:00:02.0: xHCI Host Controller
+[   13.394766] xhci_hcd 0000:00:02.0: new USB bus registered, assigned bus number 1
+[   13.443618] xhci_hcd 0000:00:02.0: hcc params 0x00087001 hci version 0x100 quirks 0x00000010
+[   13.493251] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002
+[   13.529524] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   13.572650] usb usb1: Product: xHCI Host Controller
+[   13.608132] usb usb1: Manufacturer: Linux 4.9.52-i915-gvt_qnx-gbee1507 xhci-hcd
+[   13.656673] usb usb1: SerialNumber: 0000:00:02.0
+[   13.690996] hub 1-0:1.0: USB hub found
+[   13.715529] hub 1-0:1.0: 4 ports detected
+[   13.748322] xhci_hcd 0000:00:02.0: xHCI Host Controller
+[   13.775795] xhci_hcd 0000:00:02.0: new USB bus registered, assigned bus number 2
+[   13.829200] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[   13.877693] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003
+[   13.880094] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   13.951413] usb usb2: Product: xHCI Host Controller
+[   13.979229] usb usb2: Manufacturer: Linux 4.9.52-i915-gvt_qnx-gbee1507 xhci-hcd
+[   14.031683] usb usb2: SerialNumber: 0000:00:02.0
+[   14.067543] hub 2-0:1.0: USB hub found
+[   14.104050] hub 2-0:1.0: 4 ports detected
+[   14.194589] SCSI subsystem initialized
+[   14.239755] usbcore: registered new interface driver usb-storage
+[   14.354813] usbcore: registered new interface driver cdc_ether
+[   14.522273] usb 2-1: new SuperSpeed USB device number 2 using xhci_hcd
+[   14.592697] usb 2-1: New USB device found, idVendor=46f4, idProduct=0001
+[   14.636336] usb 2-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[   14.677484] usb 2-1: Product: QEMU USB HARDDRIVE
+[   14.704211] usb 2-1: Manufacturer: QEMU
+[   14.725622] usb 2-1: SerialNumber: 1-0000:00:02.0-1
+[   14.757907] usb-storage 2-1:1.0: USB Mass Storage device detected
+[   14.799409] scsi host0: usb-storage 2-1:1.0
+[   14.855348] scsi 0:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+[   14.914526] sd 0:0:0:0: [sda] 12582912 512-byte logical blocks: (6.44 GB/6.00 GiB)
+[   14.964752] sd 0:0:0:0: [sda] Write Protect is off
+[   14.997193] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   15.062024]  sda: sda1
+[   15.094153] sd 0:0:0:0: [sda] Attached SCSI disk
+/dev/sda          /dev/sda1         /dev/service_bus
+lo    sit0
+[   14.964752] sd 0:0:0:0: [sda] Write Protect is off
+[   14.993836] sd 0:0:0:0: [sda] Mode Sense: 63 00 10 08
+[   14.997193] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   15.062024]  sda: sda1
+[   15.094153] sd 0:0:0:0: [sda] Attached SCSI disk
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# /lib/systemd/systemd-udevd --daemon --children-max=11; sleep 2; udevadm  trigger --action=add --subsystem-match=block; udevadm settle -t 20; echo UDEV_ST ART_OK
+starting version 230
+echo R3M0""X
+UDEV_START_OK
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# [   30.684789] usb 1-2: new full-speed USB device number 2 using xhci_hcd
+[   30.854560] usb 1-2: New USB device found, idVendor=0525, idProduct=a4a2
+[   30.886235] usb 1-2: New USB device strings: Mfr=1, Product=2, SerialNumber=10
+[   30.924901] usb 1-2: Product: RNDIS/QEMU USB Network Device
+[   30.955134] usb 1-2: Manufacturer: QEMU
+[   30.971667] usb 1-2: SerialNumber: 1-0000:00:02.0-2
+[   31.009432] cdc_ether 1-2:1.0 usb0: register 'cdc_ether' at usb-0000:00:02.0-2, CDC Ethernet Device, 52:54:00:12:34:56
+[   31.093939] random: crng init done
+[   31.174694] usbcore: registered new interface driver cdc_subset
+ls /sys/class/net/; /sbin/ip link set lo up; /sbin/ip addr add 172.16.21 .2/32 dev lo; /sbin/ip link set usb0 up; /sbin/ip addr add 10.0.2.15/24 dev usb0 ; /sbin/ip addr show lo | grep 172.16.21.2; echo NET_OK
+lo    sit0  usb0
+    inet 172.16.21.2/32 scope global lo
+NET_OK
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# [   36.418889] IPv6: usb0: IPv6 duplicate address fe80::5054:ff:fe12:3456 detected!
+rm -f /tmp/slc_emulator.py.b64 /tmp/slc_emulator.py; echo XFER_START
+XFER_START
+sh-3.2# echo IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJTbGF2ZUNvbnRyb2xsZXIgZW11bGF0b3I gZm9yIGV4Zm0gVUFSVC1vdmVyLVRDUCAoMTcyLjE2LjIxLjI6NTQ1MzQpLgoKV2lyZSBwcm90b2NvbCA oUkUnZCBmcm9tIGV4Zm0gMjAyNi0xMi0xOCk6CiAgLSBleGZtIGNvbm5lY3RzIHRvIHVzIGFuZCB3YWl 0cyAoc2VydmVyIHNwZWFrcyBmaXJzdCkuCiAgLSBGcmFtZSA9IDkgYnl0ZXM6IFtoLCBkMC4uZDddCiA gICAgIGg9MHgyMCAtPiB1YXJ0X3JlY3ZfRXZlbnRfQ2hhbmdlX1Bvd2VyX1N0YXRlX1JlcQogICAgICA gIGogPSAoZDc8PDI0KXwoZDY8PDE2KXwoZDM8PDgpfGQxICAgKGQwLGQyLGQ0LGQ1IHVudXNlZCkKICA gICAgICAtPiBleGZtOiBzaG1fd3JpdGVfcG93ZXJfc3RhdGUoaikgKyBpb2NfTm90aWZ5X3Bvd2VyX3N 0YXRlKGopICsgdWFydCBhY2sKICAgICAgaD0weDIxIC0+IHNwZWNpYWwgKFJlc3BvbnNlV2FpdEV2ZW5 0IHBhdGgpCiAgICAgIGg9MHgyMyAtPiBCb290X0FjaywgaD0weDI0IC0+IFNodXRkb3duX1JlcSwKICA gICAgaD0weDJBIC0+IFJlYm9vdF9BY2ssIGg9MHgyRSAtPiBTaHV0ZG93bl9BY2sKICAtIFJvbGxpbmc gOS1ieXRlIG1lbWNtcCB2cyBsYXN0IHBhdHRlcm46IGlkZW50aWNhbCBmcmFtZSA9IGR1cGxpY2F0ZS4 KClVzYWdlOiBweXRob24zIHNsY19lbXVsYXRvci5weSBbZnJhbWVfaGV4XSBbaW50ZXJ2YWxfc10KICB mcmFtZV9oZXggZGVmYXVsdCAiMjAwMTAwMDAwMDAwMDAwMDAwIiAoaD0weDIwLCBqPTEpClNlbmRzIHR oZSBmcmFtZSBhZnRlciBjb25uZWN0LCB0aGVuIGV2ZXJ5IGludGVydmFsX3Mgc2Vjb25kcyAodmFyaWV zIGEKc2NyYXRjaCBieXRlIGQ0IHRvIGRlZmVhdCB0aGUgZHVwbGljYXRlLW1lbWNtcCB3aGVuIHJlLXN lbmRpbmcpLgpMb2dzIGV2ZXJ5dGhpbmcgdG8gL3RtcC9zbGNfbG9nLnR4dCBhbmQgc3Rkb3V0LgoiIiI KaW1wb3J0IHNvY2tldCwgc3lzLCB0aW1lLCB0aHJlYWRpbmcKCkxPRyA9ICIvdG1wL3NsY19sb2cudHh 0IgpIT1NULCBQT1JUID0gIjAuMC4wLjAiLCA1NDUzNAoKZGVmIGxv >> /tmp/slc_emulator.py.b6 4
+sh-3.2# echo Zyhtc2cpOgogICAgbGluZSA9ICJbJXNdICVzIiAlICh0aW1lLnN0cmZ0aW1lKCIlSDo lTTolUyIpLCBtc2cpCiAgICBwcmludChsaW5lLCBmbHVzaD1UcnVlKQogICAgd2l0aCBvcGVuKExPRyw gImEiKSBhcyBmOgogICAgICAgIGYud3JpdGUobGluZSArICJcbiIpCgpkZWYgbWFrZV9mcmFtZShiYXN lLCBzZXEpOgogICAgYiA9IGJ5dGVhcnJheS5mcm9taGV4KGJhc2UpCiAgICBpZiBsZW4oYikgIT0gOTo KICAgICAgICByYWlzZSBTeXN0ZW1FeGl0KCJmcmFtZSBtdXN0IGJlIDkgYnl0ZXMgKDE4IGhleCBjaGF ycykiKQogICAgaWYgc2VxID4gMDoKICAgICAgICBiWzRdID0gKGJbNF0gKyBzZXEpICYgMHhGRiAgIyB 2YXJ5IHVudXNlZCBieXRlIGQ0IHZzIGR1cGxpY2F0ZS1tZW1jbXAKICAgIHJldHVybiBieXRlcyhiKQo KZGVmIGhhbmRsZShjb25uLCBhZGRyLCBiYXNlLCBpbnRlcnZhbCk6CiAgICBsb2coIkNPTk4gZnJvbSA lciIgJSAoYWRkciwpKQogICAgY29ubi5zZXR0aW1lb3V0KDIuMCkKICAgIHNlcSA9IDAKICAgIHRyeTo KICAgICAgICB3aGlsZSBUcnVlOgogICAgICAgICAgICAjIHNlcnZlciBzcGVha3MgZmlyc3Q6IHNlbmQ gcG93ZXIgZnJhbWUKICAgICAgICAgICAgZnIgPSBtYWtlX2ZyYW1lKGJhc2UsIHNlcSkKICAgICAgICA gICAgdHJ5OgogICAgICAgICAgICAgICAgY29ubi5zZW5kYWxsKGZyKQogICAgICAgICAgICAgICAgbG9 nKCJTRU5UIGZyYW1lICMlZDogJXMiICUgKHNlcSwgZnIuaGV4KCkpKQogICAgICAgICAgICBleGNlcHQ gT1NFcnJvciBhcyBlOgogICAgICAgICAgICAgICAgbG9nKCJzZW5kIGVycjogJXIiICUgKGUsKSkKICA gICAgICAgICAgICAgIHJldHVybgogICAgICAgICAgICAjIGxpc3RlbiBmb3IgZXhmbSBhY2sgLyBhbnl 0aGluZwogICAgICAgICAgICB0MCA9IHRpbWUudGltZSgpCiAgICAgICAgICAgIGJ1ZiA9IGIiIgogICA gICAgICAgICB3aGlsZSB0aW1lLnRpbWUoKSAtIHQwIDwgaW50ZXJ2YWw6CiAgICAgICAgICAgICAgICB 0cnk6CiAgICAgICAgICAgICAgICAgICAgZCA9IGNvbm4ucmVjdig0 >> /tmp/slc_emulator.py.b6 4
+sh-3.2# echo MDk2KQogICAgICAgICAgICAgICAgICAgIGlmIG5vdCBkOgogICAgICAgICAgICAgICA gICAgICAgICBsb2coInBlZXIgY2xvc2VkIikKICAgICAgICAgICAgICAgICAgICAgICAgcmV0dXJuCiA gICAgICAgICAgICAgICAgICAgYnVmICs9IGQKICAgICAgICAgICAgICAgICAgICBsb2coIlJFQ1YgJWQ gYnl0ZXM6ICVzIiAlIChsZW4oZCksIGQuaGV4KCkpKQogICAgICAgICAgICAgICAgZXhjZXB0IHNvY2t ldC50aW1lb3V0OgogICAgICAgICAgICAgICAgICAgIGNvbnRpbnVlICAjIG5vIGRhdGEgeWV0OiBrZWV wIHdhaXRpbmcgdW50aWwgaW50ZXJ2YWwgZWxhcHNlcwogICAgICAgICAgICAgICAgZXhjZXB0IE9TRXJ yb3IgYXMgZToKICAgICAgICAgICAgICAgICAgICBsb2coInJlY3YgZXJyOiAlciIgJSAoZSwpKQogICA gICAgICAgICAgICAgICAgIHJldHVybgogICAgICAgICAgICBzZXEgKz0gMQogICAgZmluYWxseToKICA gICAgICB0cnk6CiAgICAgICAgICAgIGNvbm4uY2xvc2UoKQogICAgICAgIGV4Y2VwdCBPU0Vycm9yOgo gICAgICAgICAgICBwYXNzCiAgICAgICAgbG9nKCJDT05OIGNsb3NlZCIpCgpkZWYgbWFpbigpOgogICA gYmFzZSA9IHN5cy5hcmd2WzFdIGlmIGxlbihzeXMuYXJndikgPiAxIGVsc2UgIjIwMDEwMDAwMDAwMDA wMDAwMCIKICAgIGludGVydmFsID0gZmxvYXQoc3lzLmFyZ3ZbMl0pIGlmIGxlbihzeXMuYXJndikgPiA yIGVsc2UgNS4wCiAgICBzID0gc29ja2V0LnNvY2tldChzb2NrZXQuQUZfSU5FVCwgc29ja2V0LlNPQ0t fU1RSRUFNKQogICAgcy5zZXRzb2Nrb3B0KHNvY2tldC5TT0xfU09DS0VULCBzb2NrZXQuU09fUkVVU0V BRERSLCAxKQogICAgcy5iaW5kKChIT1NULCBQT1JUKSkKICAgIHMubGlzdGVuKDMpCiAgICBsb2coIlN MQyBlbXVsYXRvciBsaXN0ZW5pbmcgb24gJXM6JWQgZnJhbWU9JXMgaW50ZXJ2YWw9JXNzIiAlIChIT1N ULCBQT1JULCBiYXNlLCBpbnRlcnZhbCkpCiAgICB3aGlsZSBUcnVlOgogICAgICAgIGNvbm4sIGFkZHI gPSBzLmFjY2VwdCgpCiAgICAgICAgaGFuZGxlKGNvbm4sIGFkZHIs >> /tmp/slc_emulator.py.b6 4
+sh-3.2# echo IGJhc2UsIGludGVydmFsKQoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIG1 haW4oKQo= >> /tmp/slc_emulator.py.b64
+sh-3.2# base64 -d /tmp/slc_emulator.py.b64 > /tmp/slc_emulator.py 2>/dev/null ||  python3 -c "import base64;open('/tmp/slc_emulator.py','wb').write(base64.b64dec ode(open('/tmp/slc_emulator.py.b64').read()))"
+sh-3.2# md5sum /tmp/slc_emulator.py; wc -c /tmp/slc_emulator.py
+f116f6aaa330b1abe0b4f5c01e3a5cdd  /tmp/slc_emulator.py
+3206 /tmp/slc_emulator.py
+sh-3.2# rm -f /tmp/peek_slots.py.b64 /tmp/peek_slots.py; echo XFER_START
+XFER_START
+sh-3.2# echo aW1wb3J0IHN0cnVjdCwgc3lzDQpwaWQ9aW50KHN5cy5hcmd2WzFdKSBpZiBsZW4oc3l zLmFyZ3YpPjEgZWxzZSAwICAjIHNvZnRfdnVwIHBpZA0KZj1vcGVuKCIvcHJvYy8lZC9tZW0iJXBpZCw icmIiLDApDQpkZWYgcmQoYSxuKTogZi5zZWVrKGEpOyByZXR1cm4gZi5yZWFkKG4pDQpiYXNlPXN0cnV jdC51bnBhY2soIjxRIixyZCgweDhkNDdjMCw4KSlbMF0NCnByaW50KCJzbG90c19iYXNlOiIsaGV4KGJ hc2UpKQ0KZD1yZChiYXNlLDE2MCkNCm5hbWVzPXswOiJjb250cm9sIiwxOiJzdGFydCIsMjoidmVyY2h rIiwzOiJyZW1vdGVfY2hrIiw0OiJtZWRpYSIsNToiaW5zdGFsbCIsNjoicGlpIiw3OiJleGNsIiw4OiJ kb3dubG9hZCIsOToiPyJ9DQpmb3IgaSBpbiByYW5nZSgxMCk6DQogICAgZT1kW2kqMTY6KGkrMSkqMTZ dDQogICAgbWlkLHN0PXN0cnVjdC51bnBhY2soIjxISCIsZVswOjRdKQ0KICAgIHRibD1zdHJ1Y3QudW5 wYWNrKCI8USIsZVs4OjE2XSlbMF0NCiAgICBwcmludCgic2xvdCVkIGlkPSVkIHN0YXRlPSVkIHRhYmx lPSVzIiUoaSxtaWQsc3QsaGV4KHRibCkpKQ0K >> /tmp/peek_slots.py.b64
+sh-3.2# base64 -d /tmp/peek_slots.py.b64 > /tmp/peek_slots.py 2>/dev/null || pyt hon3 -c "import base64;open('/tmp/peek_slots.py','wb').write(base64.b64decode(op en('/tmp/peek_slots.py.b64').read()))"
+sh-3.2# md5sum /tmp/peek_slots.py; wc -c /tmp/peek_slots.py
+5659aca394bb5a24ff8847d509934b61  /tmp/peek_slots.py
+558 /tmp/peek_slots.py
+sh-3.2# rm -f /tmp/chain_probe.py.b64 /tmp/chain_probe.py; echo XFER_START
+XFER_START
+sh-3.2# echo aW1wb3J0IHN0cnVjdApwaWQ9aW50KF9faW1wb3J0X18oJ3N5cycpLmFyZ3ZbMV0pCmY 9b3BlbignL3Byb2MvJWQvbWVtJyVwaWQsJ3JiJywwKQpkZWYgcmQoYSxuKTogZi5zZWVrKGEpOyByZXR 1cm4gZi5yZWFkKG4pCnByaW50KCdnU3RhdGU6Jywgc3RydWN0LnVucGFjaygnPGknLCByZCgweGI3YjU yOCw0KSlbMF0pCnByaW50KCdhY3RpdmVfd2FpdF9mbGFnOicsIHJkKDB4YWVhY2U5LDEpLmhleCgpKQp wcmludCgnYml0bWFzayBhZWFjZjY6JywgcmQoMHhhZWFjZjYsNCkuaGV4KCkpCnByaW50KCdpbml0TnV tOicsIHJkKDB4YWVhMzdlLDEpLmhleCgpKQpwcmludCgnc3ZjX3N0YXJ0X250aV9mbGFnOicsIHJkKDB 4YWVhY2ViLDEpLmhleCgpKQpiYXNlPXN0cnVjdC51bnBhY2soJzxRJywgcmQoMHg4ZDQ3YzAsOCkpWzB dCmQ9cmQoYmFzZSwxNjApCmZvciBpIGluIHJhbmdlKDEwKToKICAgIGU9ZFtpKjE2OihpKzEpKjE2XQo gICAgbWlkLHN0PXN0cnVjdC51bnBhY2soJzxISCcsIGVbMDo0XSkKICAgIHByaW50KCdzbG90JWQgaWQ 9JWQgc3RhdGU9JWQnJShpLG1pZCxzdCkpCg== >> /tmp/chain_probe.py.b64
+sh-3.2# base64 -d /tmp/chain_probe.py.b64 > /tmp/chain_probe.py 2>/dev/null || p ython3 -c "import base64;open('/tmp/chain_probe.py','wb').write(base64.b64decode (open('/tmp/chain_probe.py.b64').read()))"
+sh-3.2# md5sum /tmp/chain_probe.py; wc -c /tmp/chain_probe.py
+db73e65bf35cf15d06426610746d8957  /tmp/chain_probe.py
+556 /tmp/chain_probe.py
+sh-3.2# rm -f /tmp/rpc_probe_from.py.b64 /tmp/rpc_probe_from.py; echo XFER_START [Ash-3.2# rm -f /tmp/rpc_probe_from.py.b64 /tmp/rpc_probe_from.py; echo XFER_STAR[KT
+XFER_START
+sh-3.2# echo IyBycGNfcHJvYmUgdmFyaWFudDogc2VuZHMgdGhlIHBheWxvYWQncyAnZnJvbScgdmV yYmF0aW0gKG5vIHJld3JpdGUpIHNvIHRoZQojIHJlcXVlc3QgY2FuIGNhcnJ5IHRoZSBRTlggcGVlciB lbmRwb2ludCBuYW1lIFJQVkNVUEBRTVZVUFNlcnZpY2UsIG1hdGNoaW5nCiMgdGhlIHJvbmRhM2cvZXJ hLTExIHRlbXBsYXRlIHRoYXQgZ290IHJlcGxpZXMuCmltcG9ydCBjdHlwZXMgYXMgQyxvcyxzdHJ1Y3Q sdGltZSxzeXMKTD1DLkNETEwoJ2xpYmMuc28uNicsdXNlX2Vycm5vPVRydWUpO0wuaW9jdGwucmVzdHl wZT1DLmNfbG9uZwpmZD1vcy5vcGVuKCcvZGV2L3NlcnZpY2VfYnVzJyxvcy5PX1JEV1IpCm5hbWU9Qy5 jcmVhdGVfc3RyaW5nX2J1ZmZlcigoJ1IzRiVkQFByb2JlJyVvcy5nZXRwaWQoKSkuZW5jb2RlKCkpOyB zaWQ9Qy5jX2ludCgtMSkKZGVmIGlvKG4sZGF0YSk6CiBiPUMuY3JlYXRlX3N0cmluZ19idWZmZXIoZGF 0YSk7IEMuc2V0X2Vycm5vKDApCiByPUwuaW9jdGwoZmQsQy5jX3Vsb25nKG4pLGIpO3JldHVybiByLEM uZ2V0X2Vycm5vKCkKdHJ5OgogcHJpbnQoJ1JFRycsbmFtZS52YWx1ZSxpbygweGMwMTg2MjAxLHN0cnV jdC5wYWNrKCc8UWk0eFEnLEMuYWRkcmVzc29mKG5hbWUpLDAsQy5hZGRyZXNzb2Yoc2lkKSkpLGZsdXN oPVRydWUpCiBwYXlsb2FkPW9wZW4oc3lzLmFyZ3ZbMV0sJ3JiJykucmVhZCgpCiBkc3Q9Qy5jcmVhdGV fc3RyaW5nX2J1ZmZlcihiJ01WVVBTZXJ2aWNlQE1WVVBTZXJ2aWNlJyk7IGI9Qy5jcmVhdGVfc3RyaW5 nX2J1ZmZlcihwYXlsb2FkKQogcHJpbnQoJ1RYIGxlbj0lZCBieXRlcz0lciclKGxlbihwYXlsb2FkKSx wYXlsb2FkKSxmbHVzaD1UcnVlKQogcHJpbnQoJ1NFTkQnLGlvKDB4YzAxODYyMDMsc3RydWN0LnBhY2s oJzxRUWk0eCcsQy5hZGRyZXNzb2YoZHN0KSxDLmFkZHJlc3NvZihiKSxsZW4ocGF5bG9hZCkpKSxmbHV zaD1UcnVlKQogZGVhZGxpbmU9dGltZS50aW1lKCkrZmxvYXQoc3lzLmFyZ3ZbMl0pIGlmIGxlbihzeXM uYXJndik+MiBlbHNlIHRpbWUudGltZSgpKzYKIHJlY2VpdmVkPUZh >> /tmp/rpc_probe_from.py. b64
+sh-3.2# echo bHNlCiB3aGlsZSB0aW1lLnRpbWUoKTxkZWFkbGluZToKICBidWY9Qy5jcmVhdGVfc3R yaW5nX2J1ZmZlcig4MTkyKTsgbj1DLmNfaW50KC05OSkKICByLGU9aW8oMHhjMDIwNjIwNixzdHJ1Y3Q ucGFjaygnPFFRaTR4UScsQy5hZGRyZXNzb2YobmFtZSksQy5hZGRyZXNzb2YoYnVmKSw4MTkyLEMuYWR kcmVzc29mKG4pKSkKICBpZiBuLnZhbHVlPjA6CiAgIGRhdGE9YnVmLnJhd1s6bi52YWx1ZV07cHJpbnQ oJ1JYIHJjPSVkIGVycm5vPSVkIG91dGxlbj0lZCBieXRlcz0lciclKHIsZSxuLnZhbHVlLGRhdGEpLGZ sdXNoPVRydWUpO3JlY2VpdmVkPVRydWU7YnJlYWsKICB0aW1lLnNsZWVwKC4wNSkKIHByaW50KCdSRVB MWV9SRUNFSVZFRCcscmVjZWl2ZWQsZmx1c2g9VHJ1ZSkKZmluYWxseToKIHByaW50KCdVTlJFRycsaW8 oMHhjMDA4NjIwMixzdHJ1Y3QucGFjaygnPFEnLEMuYWRkcmVzc29mKG5hbWUpKSksZmx1c2g9VHJ1ZSk 7b3MuY2xvc2UoZmQpCg== >> /tmp/rpc_probe_from.py.b64
+sh-3.2# base64 -d /tmp/rpc_probe_from.py.b64 > /tmp/rpc_probe_from.py 2>/dev/nul l || python3 -c "import base64;open('/tmp/rpc_probe_from.py','wb').write(base64. b64decode(open('/tmp/rpc_probe_from.py.b64').read()))"
+sh-3.2# md5sum /tmp/rpc_probe_from.py; wc -c /tmp/rpc_probe_from.py
+175245810d4f498b67a5d99097a884eb  /tmp/rpc_probe_from.py
+1534 /tmp/rpc_probe_from.py
+sh-3.2# rm -f /tmp/verchk_payload.json.b64 /tmp/verchk_payload.json; echo XFER_S TART
+XFER_START
+sh-3.2# echo eyJtc2ciOnsicm91dGUiOnsidHlwZSI6IlJlcXVlc3QiLCJmcm9tIjoiUlBWQ1VQQFF NVlVQU2VydmljZSIsInRvIjoiTVZVUFNlcnZpY2VATVZVUFNlcnZpY2UiLCJpZCI6IjMwMiJ9LCJhcGk iOnsibmFtZSI6Ik12dXBfcmVxX3NvZnRfdmVyX2Noa09wcyIsInR5cGUiOiJDYWxsIiwidmVyIjoxLCJ taW5vcl92ZXIiOjEsInBhcmFtIjp7InJlcV9jaGsiOnsiZnVuY2tpbmQiOjEsIm1lZGlhIjp7Im1lZGl ha2luZCI6MSwic2xvdF9udW0iOjF9fX19fX0K >> /tmp/verchk_payload.json.b64
+sh-3.2# base64 -d /tmp/verchk_payload.json.b64 > /tmp/verchk_payload.json 2>/dev /null || python3 -c "import base64;open('/tmp/verchk_payload.json','wb').write(b ase64.b64decode(open('/tmp/verchk_payload.json.b64').read()))"
+sh-3.2# md5sum /tmp/verchk_payload.json; wc -c /tmp/verchk_payload.json
+27fe3265b1b4d3428955d899f06abeea  /tmp/verchk_payload.json
+258 /tmp/verchk_payload.json
+sh-3.2# rm -f /tmp/verchk3_payload.json.b64 /tmp/verchk3_payload.json; echo XFER _START
+XFER_START
+sh-3.2# echo eyJtc2ciOnsicm91dGUiOnsidHlwZSI6IlJlcXVlc3QiLCJmcm9tIjoiUlBWQ1VQQFF NVlVQU2VydmljZSIsInRvIjoiTVZVUFNlcnZpY2VATVZVUFNlcnZpY2UiLCJpZCI6IjMxMSJ9LCJhcGk iOnsibmFtZSI6Ik12dXBfcmVxX3NvZnRfdmVyX2Noa09wcyIsInR5cGUiOiJDYWxsIiwidmVyIjoxLCJ taW5vcl92ZXIiOjEsInBhcmFtIjp7InJlcV9jaGsiOnsiZnVuY2tpbmQiOjMsIm1lZGlhIjp7Im1lZGl ha2luZCI6MSwic2xvdF9udW0iOjF9fX19fX0K >> /tmp/verchk3_payload.json.b64
+sh-3.2# base64 -d /tmp/verchk3_payload.json.b64 > /tmp/verchk3_payload.json 2>/d ev/null || python3 -c "import base64;open('/tmp/verchk3_payload.json','wb').writ e(base64.b64decode(open('/tmp/verchk3_payload.json.b64').read()))"
+sh-3.2# md5sum /tmp/verchk3_payload.json; wc -c /tmp/verchk3_payload.json
+c7553e2d0265f5fb07ff1092cf81b1d5  /tmp/verchk3_payload.json
+258 /tmp/verchk3_payload.json
+sh-3.2# rm -f /tmp/nti_payload.json.b64 /tmp/nti_payload.json; echo XFER_START
+XFER_START
+sh-3.2# echo eyJtc2ciOnsicm91dGUiOnsidHlwZSI6IlJlcXVlc3QiLCJmcm9tIjoiUlBWQ1VQQFF NVlVQU2VydmljZSIsInRvIjoiTVZVUFNlcnZpY2VATVZVUFNlcnZpY2UiLCJpZCI6IjMxMCJ9LCJhcGk iOnsibmFtZSI6Ik12dXBfcmVnaXN0X3NlcnZpY2Vfc3RhcnRfbnRpT3BzIiwidHlwZSI6IkNhbGwiLCJ 2ZXIiOjEsIm1pbm9yX3ZlciI6MSwicGFyYW0iOjB9fX0K >> /tmp/nti_payload.json.b64
+sh-3.2# base64 -d /tmp/nti_payload.json.b64 > /tmp/nti_payload.json 2>/dev/null  || python3 -c "import base64;open('/tmp/nti_payload.json','wb').write(base64.b64 decode(open('/tmp/nti_payload.json.b64').read()))"
+sh-3.2# md5sum /tmp/nti_payload.json; wc -c /tmp/nti_payload.json
+b1b9f5c2489702e4633d343945aeca31  /tmp/nti_payload.json
+204 /tmp/nti_payload.json
+sh-3.2# nohup python3 /tmp/slc_emulator.py 200100000000000000 3600 > /tmp/slc.ou t 2>&1 &
+[1] 723
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# LD_LIBRARY_PATH=/usr/lib64:/usr/lib nohup /usr/bin/bus_proxy --timeout=- 2 --nic=usb0 --ip=10.0.2.2 --buscomport=65432 --dscvrtxport=54321 --dscvrrxport= 54321 --debugout=stdout > /tmp/busproxy.log 2>&1 &
+[2] 724
+sh-3.2# echo R3M1""X
+R3M1X
+sh-3.2# LD_LIBRARY_PATH=/usr/lib64:/usr/lib nohup su ivilinux -c '/usr/bin/servi ce_manager' > /tmp/sm.log 2>&1 &
+[3] 736
+sh-3.2# echo R3M2""X
+R3M2X
+sh-3.2# LD_LIBRARY_PATH=/usr/lib64:/usr/lib nohup /usr/bin/connectmanager_ps > / tmp/cm.log 2>&1 &
+[4] 738
+sh-3.2# echo R3M3""X
+R3M3X
+sh-3.2# LD_LIBRARY_PATH=/usr/lib64:/usr/lib nohup /usr/bin/exfm 64 18 128 4 32 5  > /tmp/exfm.log 2>&1 &
+[5] 748
+sh-3.2# echo R3M4""X
+R3M4X
+sh-3.2# sleep 10; cat /tmp/slc.out; echo STACK_OK
+echo R3M5""X
+[08:34:05] SLC emulator listening on 0.0.0.0:54534 frame=200100000000000000 interval=3600.0s
+[08:34:07] CONN from ('172.16.21.2', 49184)
+[08:34:07] SENT frame #0: 200100000000000000
+[08:34:07] RECV 11 bytes: 0000000000000000004012
+STACK_OK
+sh-3.2# echo R3M5""X
+R3M5X
+sh-3.2# rm -rf /tmp/prcm; LD_LIBRARY_PATH=/usr/lib64:/usr/lib nohup /usr/bin/prc m > /tmp/prcm.log 2>&1 &
+[6] 756
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# sleep 20; ls /tmp/prcm/ /tmp/prcm/current_phase/ 2>/dev/null; echo PRCM_ OK
+echo R3M1""X
+/tmp/prcm/:
+componentPhaseInfo  current_phase
+
+/tmp/prcm/current_phase/:
+1
+PRCM_OK
+sh-3.2# echo R3M1""X
+R3M1X
+sh-3.2# printf 'TG1CMM160-770' > /usr/etc/version/linux/msoc_ver; LD_LIBRARY_PAT H=/usr/lib64:/usr/lib HOME=/home/ivilinux nohup su ivilinux -c '/usr/bin/soft_vu p' > /tmp/sv.log 2>&1 &
+[7] 772
+sh-3.2# echo R3M2""X
+R3M2X
+sh-3.2# sleep 8; SVPID=$(pgrep -f /usr/bin/soft_vup | head -1); echo SVPID=$SVPI D; ps aux | grep soft_vup | grep -v grep
+echo R3M3""X
+SVPID=772
+ivilinux   772 77.5  1.2 881872 36352 ?        Sl   08:34   0:07 /usr/bin/soft_vup
+sh-3.2# echo R3M3""X
+R3M3X
+sh-3.2# for i in 1 2 3 4 5 6; do sleep 25; echo --- poll $i ---; SVPID=$(pgrep - f /usr/bin/soft_vup | head -1); python3 /tmp/peek_slots.py $SVPID; python3 /tmp/ chain_probe.py $SVPID; done
+echo R3M0""X
+--- poll 1 ---
+slots_base: 0x2cf8550
+slot0 id=0 state=1 table=0x8c42a0
+slot1 id=1 state=6 table=0x8c39f0
+slot2 id=2 state=1 table=0x8c3ec0
+slot3 id=3 state=1 table=0x8c4220
+slot4 id=4 state=1 table=0x8c3340
+slot5 id=5 state=1 table=0x8c3d90
+slot6 id=7 state=6 table=0x8c3950
+slot7 id=8 state=0 table=0x8c40f0
+slot8 id=9 state=1 table=0x8c4090
+slot9 id=10 state=0 table=0x0
+gState: 1
+active_wait_flag: 00
+bitmask aeacf6: 00000000
+initNum: 00
+svc_start_nti_flag: 00
+slot0 id=0 state=1
+slot1 id=1 state=6
+slot2 id=2 state=1
+slot3 id=3 state=1
+slot4 id=4 state=1
+slot5 id=5 state=1
+slot6 id=7 state=6
+slot7 id=8 state=0
+slot8 id=9 state=1
+slot9 id=10 state=0
+--- poll 2 ---
+slots_base: 0x2cf8550
+slot0 id=0 state=2 table=0x8c42a0
+slot1 id=1 state=8 table=0x8c39f0
+slot2 id=2 state=2 table=0x8c3ec0
+slot3 id=3 state=1 table=0x8c4220
+slot4 id=4 state=1 table=0x8c3340
+slot5 id=5 state=1 table=0x8c3d90
+slot6 id=7 state=6 table=0x8c3950
+slot7 id=8 state=0 table=0x8c40f0
+slot8 id=9 state=1 table=0x8c4090
+slot9 id=10 state=0 table=0x0
+gState: 1
+active_wait_flag: 00
+bitmask aeacf6: 07000000
+initNum: 00
+svc_start_nti_flag: 00
+slot0 id=0 state=2
+slot1 id=1 state=8
+slot2 id=2 state=2
+slot3 id=3 state=1
+slot4 id=4 state=1
+slot5 id=5 state=1
+slot6 id=7 state=6
+slot7 id=8 state=0
+slot8 id=9 state=1
+slot9 id=10 state=0
+--- poll 3 ---
+slots_base: 0x2cf8550
+slot0 id=0 state=2 table=0x8c42a0
+slot1 id=1 state=8 table=0x8c39f0
+slot2 id=2 state=2 table=0x8c3ec0
+slot3 id=3 state=1 table=0x8c4220
+slot4 id=4 state=1 table=0x8c3340
+slot5 id=5 state=1 table=0x8c3d90
+slot6 id=7 state=6 table=0x8c3950
+slot7 id=8 state=0 table=0x8c40f0
+slot8 id=9 state=1 table=0x8c4090
+slot9 id=10 state=0 table=0x0
+gState: 1
+active_wait_flag: 00
+bitmask aeacf6: 07000000
+initNum: 00
+svc_start_nti_flag: 00
+slot0 id=0 state=2
+slot1 id=1 state=8
+slot2 id=2 state=2
+slot3 id=3 state=1
+slot4 id=4 state=1
+slot5 id=5 state=1
+slot6 id=7 state=6
+slot7 id=8 state=0
+slot8 id=9 state=1
+slot9 id=10 state=0
+--- poll 4 ---
+slots_base: 0x2cf8550
+slot0 id=0 state=2 table=0x8c42a0
+slot1 id=1 state=8 table=0x8c39f0
+slot2 id=2 state=2 table=0x8c3ec0
+slot3 id=3 state=1 table=0x8c4220
+slot4 id=4 state=1 table=0x8c3340
+slot5 id=5 state=1 table=0x8c3d90
+slot6 id=7 state=6 table=0x8c3950
+slot7 id=8 state=0 table=0x8c40f0
+slot8 id=9 state=1 table=0x8c4090
+slot9 id=10 state=0 table=0x0
+gState: 1
+active_wait_flag: 00
+bitmask aeacf6: 07000000
+initNum: 00
+svc_start_nti_flag: 00
+slot0 id=0 state=2
+slot1 id=1 state=8
+slot2 id=2 state=2
+slot3 id=3 state=1
+slot4 id=4 state=1
+slot5 id=5 state=1
+slot6 id=7 state=6
+slot7 id=8 state=0
+slot8 id=9 state=1
+slot9 id=10 state=0
+--- poll 5 ---
+slots_base: 0x2cf8550
+slot0 id=0 state=2 table=0x8c42a0
+slot1 id=1 state=8 table=0x8c39f0
+slot2 id=2 state=2 table=0x8c3ec0
+slot3 id=3 state=1 table=0x8c4220
+slot4 id=4 state=1 table=0x8c3340
+slot5 id=5 state=1 table=0x8c3d90
+slot6 id=7 state=6 table=0x8c3950
+slot7 id=8 state=0 table=0x8c40f0
+slot8 id=9 state=1 table=0x8c4090
+slot9 id=10 state=0 table=0x0
+gState: 1
+active_wait_flag: 00
+bitmask aeacf6: 07000000
+initNum: 00
+svc_start_nti_flag: 00
+slot0 id=0 state=2
+slot1 id=1 state=8
+slot2 id=2 state=2
+slot3 id=3 state=1
+slot4 id=4 state=1
+slot5 id=5 state=1
+slot6 id=7 state=6
+slot7 id=8 state=0
+slot8 id=9 state=1
+slot9 id=10 state=0
+--- poll 6 ---
+slots_base: 0x2cf8550
+slot0 id=0 state=2 table=0x8c42a0
+slot1 id=1 state=8 table=0x8c39f0
+slot2 id=2 state=2 table=0x8c3ec0
+slot3 id=3 state=1 table=0x8c4220
+slot4 id=4 state=1 table=0x8c3340
+slot5 id=5 state=1 table=0x8c3d90
+slot6 id=7 state=6 table=0x8c3950
+slot7 id=8 state=0 table=0x8c40f0
+slot8 id=9 state=1 table=0x8c4090
+slot9 id=10 state=0 table=0x0
+gState: 1
+active_wait_flag: 00
+bitmask aeacf6: 07000000
+initNum: 00
+svc_start_nti_flag: 00
+slot0 id=0 state=2
+slot1 id=1 state=8
+slot2 id=2 state=2
+slot3 id=3 state=1
+slot4 id=4 state=1
+slot5 id=5 state=1
+slot6 id=7 state=6
+slot7 id=8 state=0
+slot8 id=9 state=1
+slot9 id=10 state=0
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# pgrep -a systemd-udevd; echo UDEVD_RUNNING
+620 /lib/systemd/systemd-udevd --daemon --children-max=11
+UDEVD_RUNNING
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# udevadm info --query=property --name=/dev/sda1 | grep -E 'dir_name|TAGS| DEVNAME'; echo INFO_DONE
+DEVNAME=/dev/sda1
+TAGS=:systemd:
+dir_name=usb-sda1-2-2-1
+INFO_DONE
+sh-3.2# echo R3M1""X
+R3M1X
+sh-3.2# mount | grep /media; cat /tmp/usb_path 2>/dev/null; echo MOUNT_DONE
+/dev/sda1 on /media/usb-sda1-2-2-1 type vfat (ro,relatime,gid=7000,fmask=0000,dmask=0000,allow_utime=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro)
+/media/usb-sda1-2-2-1
+MOUNT_DONEecho R3M
+sh-3.2# echo R3M2""X
+R3M2X
+sh-3.2# python3 /tmp/rpc_probe_from.py /tmp/verchk_payload.json 20
+echo R3M0""X
+REG b'R3F861@Probe' (0, 0)
+TX len=258 bytes=b'{"msg":{"route":{"type":"Request","from":"RPVCUP@QMVUPService","to":"MVUPService@MVUPService","id":"302"},"api":{"name":"Mvup_req_soft_ver_chkOps","type":"Call","ver":1,"minor_ver":1,"param":{"req_chk":{"funckind":1,"media":{"mediakind":1,"slot_num":1}}}}}}\n'
+SEND (0, 0)
+REPLY_RECEIVED False
+UNREG (0, 0)
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# python3 /tmp/rpc_probe_from.py /tmp/verchk3_payload.json 20
+echo R3M0""X
+REG b'R3F862@Probe' (0, 0)
+TX len=258 bytes=b'{"msg":{"route":{"type":"Request","from":"RPVCUP@QMVUPService","to":"MVUPService@MVUPService","id":"311"},"api":{"name":"Mvup_req_soft_ver_chkOps","type":"Call","ver":1,"minor_ver":1,"param":{"req_chk":{"funckind":3,"media":{"mediakind":1,"slot_num":1}}}}}}\n'
+SEND (0, 0)
+REPLY_RECEIVED False
+UNREG (0, 0)
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# 

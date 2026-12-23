@@ -1,0 +1,11 @@
+﻿{
+    "task_id":  "task-cluster-1to1",
+    "task_description":  "Stage 1 of GR86 emulator 1:1: bring the paired-A14 emulator\u0027s 272x480 digital cluster (MIDDraw via /pps/pps_meter) to visible parity with the real unit, using realistic mocks for hardware-bound data, with a provenance-tagged master table, a screenshot per page, switch/MID-navigation findings, a car-capture comparison, a hardware [GAP] list, a superseding page switcher and regression. Local-only, no git commits.",
+    "status":  "completed",
+    "feature_order":  [
+                          "FEAT-001",
+                          "FEAT-002",
+                          "FEAT-003"
+                      ],
+    "blocked_reason":  null
+}

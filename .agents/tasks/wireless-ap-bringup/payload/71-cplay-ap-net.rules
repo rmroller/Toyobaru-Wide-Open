@@ -1,0 +1,16 @@
+# UDEV rule for the wireless-CarPlay SoftAP interface, paralleling the stock
+# 70-wifi-net.rules (which names the primary UniFi virtual device eth_wifi).
+#
+# If the UniFi driver creates a distinct interface at sapstart, name it wlan0 so
+# it matches mdnsd.conf (allowed cplay* wlan*) and the wlan+ firewall block.
+# The name must be assigned before mdnsd registers the interface: this mdnsd
+# build does not re-run its allowlist on rename (risk4). The same-device case
+# (AP runs on eth_wifi directly) is covered by the rename in ap-bringup.sh.
+#
+# The gate does not exclude the primary device: its sysfs entry already exists
+# during its own add event. What keeps the primary named eth_wifi is that udev
+# honors only the first NAME= assignment and 70- sorts before 71- [I: standard
+# udev semantics, not verified against the target's udev build]. The gate still
+# narrows the rule to interfaces added after the primary is up.
+
+SUBSYSTEM=="net", ACTION=="add", DRIVER=="", DEVPATH=="*/virtual*/*", ATTR{type}=="1", ATTR{dev_id}=="0x0", KERNEL=="eth*", PROGRAM=="/bin/sh -c 'test -d /sys/class/net/eth_wifi'", NAME="wlan0"

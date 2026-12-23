@@ -1,0 +1,12 @@
+[Unit]
+Description=Wireless CarPlay SoftAP on the CSR UniFi driver
+After=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/ap-bringup.sh /var/ADIT/persistent/carplay/ap-cfg.txt
+ExecStop=/usr/bin/ap-bringup.sh stop
+
+[Install]
+WantedBy=multi-user.target

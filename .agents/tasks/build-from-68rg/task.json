@@ -1,0 +1,7 @@
+{
+  "task_id": "task-build-from-68rg",
+  "task_description": "From the 68RG reference snapshot (read-only, no git remote): (1) build the GR86 paired A14 emulator (QNX-host QEMU in WSL, Windows WHPX-host QEMU in MSYS2, guest inputs from the user's rb_update_2025_GR86_HU_A_14.zip) and demonstrate it running against the local firmware; (2) build the SSH-enable firmware update package with 68RG-based tooling adapted to the hard US TG1CMM requirements (two-group NAVIHVOS+NAVILRFS, version TG1CMM161-980, byte-identical signed NAVIHVOS members, station-mode WiFi only, key-only SSH), validate it offline, and report artifacts+hashes. Podman only, no Docker. No git commits; GR86 folder read-only; no hardware actions. E: media staging is a separate existing workflow step after these features.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}

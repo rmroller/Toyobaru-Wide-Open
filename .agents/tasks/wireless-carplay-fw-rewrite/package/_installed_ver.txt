@@ -1,0 +1,6 @@
+scan start
+./usr/etc/version/linux/pver  [file] (14 B): 'TG1CMP160-980'
+./usr/etc/version/linux/.linux_ver_factory  [file] (14 B): 'TG1CML160-801'
+./usr/etc/version/linux/linux_ver  [file] (14 B): 'TG1CML160-801'
+./usr/etc/version/linux/msoc_ver  [file] (13 B): 'TG1CMM161-980'
+scan complete

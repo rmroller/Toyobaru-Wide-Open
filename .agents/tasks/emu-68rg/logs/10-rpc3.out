@@ -1,0 +1,12 @@
+
+===== CMD 0: python3 /tmp/rpc_probe_from.py /tmp/verchk3_payload.json 20 =====
+python3 /tmp/rpc_probe_from.py /tmp/verchk3_payload.json 20
+echo R3M0""X
+REG b'R3F862@Probe' (0, 0)
+TX len=258 bytes=b'{"msg":{"route":{"type":"Request","from":"RPVCUP@QMVUPService","to":"MVUPService@MVUPService","id":"311"},"api":{"name":"Mvup_req_soft_ver_chkOps","type":"Call","ver":1,"minor_ver":1,"param":{"req_chk":{"funckind":3,"media":{"mediakind":1,"slot_num":1}}}}}}\n'
+SEND (0, 0)
+REPLY_RECEIVED False
+UNREG (0, 0)
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# 

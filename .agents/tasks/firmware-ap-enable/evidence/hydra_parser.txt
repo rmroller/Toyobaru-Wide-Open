@@ -1,0 +1,613 @@
+== all .text symbols ==
+0x000000 hydra_chip_driver_setup
+0x0000d8 hydra_chip_driver_shutdown
+0x0000fc complete_thread
+0x000201 hydra_complete_start
+0x00024a hydra_complete_stop
+0x000262 hydra_complete_enqueue
+0x000289 match_id
+0x00029d hydra_hif_free
+0x0002be hydra_hif_map_q
+0x000328 hydra_hif_unmap_q
+0x00036b hydra_hif_module_init
+0x00039c hydra_hif_module_cleanup
+0x0003a7 hydra_hif_create
+0x000411 hydra_hif_ref
+0x000425 hydra_hif_unref
+0x00043e hydra_hif_get_newid
+0x00049c hydra_hif_del_secondary
+0x0004f3 hydra_hif_del
+0x0005d5 hydra_hif_add_secondary
+0x00067a hydra_hif_dequeue
+0x00068d hydra_hif_complete
+0x0006a7 hydra_hif_setup
+0x000715 hydra_hif_add
+0x000886 hydra_hif_shutdown
+0x0008d7 hydra_hif_map_q_pair
+0x000938 hydra_hif_unmap_q_pair
+0x000979 hydra_hif_for_each
+0x0009ba hydra_hif_get_by_id
+0x000a3b hydra_hif_watchdog_reset_event_notification
+0x000a4b hydra_hif_sleep_forbid
+0x000a69 hydra_hif_sleep_allow
+0x000a87 hydra_hif_get_state
+0x000aaa hydra_chip_free
+0x000ad8 hydra_chip_module_init
+0x000b09 hydra_chip_module_cleanup
+0x000b14 hydra_chip_create
+0x000bc9 hydra_q_free
+0x000bea complete_immediately
+0x000c01 __hydra_q_cancel
+0x000ccd kzalloc.constprop.4
+0x000ce9 hydra_q_create
+0x000d5d hydra_q_create_completer
+0x000dca hydra_q_ref
+0x000dde hydra_q_unref
+0x000df7 __hydra_q_enqueue
+0x000e70 hydra_q_enqueue
+0x000eb6 hydra_q_dequeue
+0x000ef0 hydra_q_cancel
+0x000f40 hydra_q_cancel_all
+0x000f9b hydra_q_flush
+0x001024 hydra_q_completed_one_mbuf
+0x001061 hydra_q_dir_string
+0x00108e match_conid
+0x0010a7 hydra_q_pair_free
+0x0010f9 hydra_q_pair_ref
+0x00110d hydra_q_pair_unref
+0x001126 hydra_q_pair_create
+0x0011f3 hydra_q_pair_find_by_conid
+0x001213 match_sid
+0x001227 match_bus_id
+0x00123f match_class
+0x001262 match_subsys_type
+0x001296 __hydra_service_set_available
+0x0012d6 __hydra_service_set_unavailable
+0x00130e __hydra_service_unmap
+0x00139b __hydra_service_map
+0x001451 hydra_service_drivers_notify_event
+0x0014aa request_reset.isra.4
+0x0014e9 kzalloc.constprop.7
+0x0014f9 hydra_service_module_init
+0x00153d hydra_service_module_cleanup
+0x001554 hydra_service_find_by_class
+0x0015a5 hydra_service_find_by_subsys_type
+0x0015c6 hydra_service_create
+0x001700 hydra_service_ref
+0x001714 hydra_service_unref
+0x00172d hydra_service_free
+0x0017d0 hydra_service_add
+0x0018cb hydra_service_map
+0x00191e hydra_service_unmap
+0x001964 hydra_service_set_available
+0x00199c hydra_service_set_unavailable
+0x0019cc hydra_service_set_available_if_curator_matches
+0x0019e2 hydra_service_unmap_if_hif_matches
+0x001a29 __hydra_service_for_each
+0x001a46 hydra_service_for_each
+0x001a87 hydra_service_get_by_sid
+0x001b0a hydra_service_set_driver_data
+0x001b1c hydra_service_get_driver_data
+0x001b2e hydra_service_get_sid
+0x001b3c hydra_service_failed
+0x001bf6 hydra_service_enable
+0x001cbc hydra_service_enable_nomap
+0x001d35 hydra_service_disable
+0x001de4 __hydra_service_del
+0x001e1b hydra_service_del
+0x001e4b hydra_service_del_and_unref_if_hif_or_curator_matches
+0x001e86 hydra_service_get_or_create_q_pair
+0x001f2a hydra_service_notify_event
+0x001fa6 hydra_service_create_q_pair
+0x001ff6 hydra_service_destroy_q_pair
+0x00209d hydra_service_enqueue
+0x00215c hydra_service_watchdog_reset_notification
+0x002175 hydra_service_set_fw_subdir
+0x002217 hydra_service_get_fw_subdir
+0x002234 hydra_sm_isp_network_removed
+0x00223f hydra_service_manager_thread
+0x002326 hydra_sm_isp_received
+0x00243b hydra_sm_isp_network_added
+0x002446 hydra_service_manager_start
+0x00250a hydra_service_manager_stop
+0x0025cb hydra_service_start
+0x00265d hydra_service_stop
+0x0026ce hydra_service_manager_module_setup
+0x00273c hydra_service_manager_module_shutdown
+0x002777 hydra_service_record_add_ies
+0x0027e4 hydra_service_record_find_ie
+0x002839 hydra_service_record_find_hif_parse
+0x0028ef hydra_service_record_find_hif
+0x002a5c hydra_service_record_parse
+0x002a8e os_mutex_init
+0x002aa7 hydra_file_server_is_present
+0x002add hydra_isp_trb_get_client_by_addr_port
+0x002b41 hydra_isp_trb_msg_recv
+0x002c00 hydra_isp_msg_received
+0x002dca hydra_isp_msg_complete_routed
+0x002dee add_hstmsg_header
+0x002e17 __hydra_isp_trb_get_client
+0x002e6d hydra_isp_trb_get_address
+0x002edb hydra_isp_trb_get_client
+0x002f15 hydra_isp_is_addr_port_taken
+0x002f78 hydra_isp_is_addr_taken
+0x002fce hydra_isp_get_particular_address
+0x003031 hydra_isp_get_address_and_port
+0x0030b5 hydra_isp_get_address
+0x003140 hydra_isp_trb_add_or_get
+0x0031e4 hydra_isp_trb_remove
+0x00322c hydra_isp_trb_prepare_send
+0x0032a4 hydra_isp_from_host_send
+0x003455 hydra_isp_host_ctrl_send
+0x0034cd hydra_isp_network_hostmsg_setup
+0x0035c6 hydra_isp_network_submsg_setup
+0x003880 hydra_isp_network_submsg_shutdown
+0x003991 hydra_isp_network_hostmsg_shutdown
+0x003a67 hydra_isp_network_setup
+0x003ab1 hydra_isp_network_shutdown
+0x003af7 hydra_isp_register
+0x003c04 hydra_isp_get_serial_number
+0x003c14 hydra_isp_unregister
+0x003cd3 hydra_isp_module_setup
+0x003d24 hydra_isp_module_shutdown
+0x003d39 hydra_create_from_host_ccp_mbuf
+0x003d86 hydra_ccp_from_host_complete
+0x003d96 hydra_service_notify_if_subsys_and_curator_matches
+0x003dc7 hydra_service_suspend_or_resume
+0x003e08 check_service_id
+0x003e13 hydra_ccp_subsys_type_to_string
+0x003e34 hydra_ccp_level_to_string
+0x003eb1 handle_ccp_chip_init_rsp
+0x003f43 handle_ccp_service_start_pending_rsp
+0x0040a0 hydra_ccp_parse_ie
+0x00411a hydra_ccp_get_firmware_ver
+0x0041c0 handle_ccp_service_start_cfm
+0x0042d4 handle_ccp_service_start_failure_cfm
+0x0043ea handle_ccp_service_stop_failure_cfm
+0x0044e6 hydra_ccp_send_crash_clear_req
+0x0045b0 handle_ccp_subsystem_ver_ind
+0x00469f handle_ccp_subsystem_ver_rsp
+0x0046af handle_ccp_crash_notification
+0x004722 hydra_send_event_to_service_driver
+0x00477e handle_ccp_host_event
+0x004a5e handle_ccp_service_stop_cfm
+0x004b42 handle_ccp_subsystem_sleep_rsp
+0x004b61 hydra_chip_init_req
+0x004bad hydra_service_start_req
+0x004c69 hydra_service_stop_req
+0x004cf9 hydra_ccp_host_reset_req
+0x004da7 hydra_ccp_host_ready_ind
+0x004e19 handle_ccp_service_advertisement_query_rsp
+0x005097 hydra_ccp_send_sleep_req
+0x0050f2 hydra_ccp_send_service_terminated_rsp
+0x005166 handle_ccp_service_terminated_req
+0x0051c1 handle_ccp_subsystem_crashed_waiting_ind
+0x0052bb handle_ccp_service_subsystem_recovered_ind
+0x005335 hydra_chip_suspend
+0x005451 hydra_chip_resume
+0x00552f hydra_ccp_level
+0x005545 hydra_hostmsg_to_host_complete
+0x0055ba hydra_hostmsg_setup
+0x005726 hydra_hostmsg_shutdown
+0x005744 hydra_hostmsg_from_host_send
+0x0057a1 hydra_hostmsg_ctrl_send
+0x0057fe vmloopup_prepare_rx
+0x0058a8 vmloopup_prepare_wrietback
+0x0058ee send_vm_lookup_get_offset_req
+0x00598b check_vmlookup_rsp_status
+0x005a46 check_and_update_resp
+0x005ace vmlookup_get_tx_buffer
+0x005c09 hydra_submsg_link_del
+0x005c33 hydra_submsg_link_clear
+0x005d5e hydra_submsg_link_clear_all
+0x005e13 hydra_submsg_link_get
+0x005e62 send_link_cfm
+0x005f3f decode_link_rsp
+0x00611b delete_all_msgs
+0x00616b check_link_rsp
+0x006216 hydra_submsg_link_tx_create
+0x00637a send_ext_msg_rsp_without_link
+0x00643f handle_link_est
+0x00654a get_phy_addr
+0x006649 hydra_submsg_link_create
+0x0067be os_spinlock_lock_intsave
+0x0067d1 hydra_mbuf_rx_free
+0x0067e1 print_mbuf
+0x0067ec print_trb_buf
+0x0067f7 check_if_tag_is_free
+0x006879 get_free_tag
+0x0068cc get_rx_bucket
+0x006971 get_rx_bucket_for_retry
+0x006a12 init_bucket
+0x006ac2 clear_txmbufs_in_bucket
+0x006b54 release_bucket
+0x006c12 get_new_bucket
+0x006cbe send_vm_writeback
+0x006d99 send_vm_lookup
+0x006e24 get_new_rx_address
+0x006ef5 store_mbuf_in_bucket
+0x006fa0 change_message_tag
+0x006fda retry_read_requests
+0x0071b8 send_dbg_read
+0x007431 is_extended_header
+0x007443 create_isp_hdr
+0x00749d get_rx_req
+0x007536 rx_get_bucket
+0x00769b hydra_submsg_rx_thread
+0x0078f4 hydra_submsg_setup
+0x0079f6 hydra_submsg_shutdown
+0x007ab8 hydra_submsg_prepare_for_send
+0x007b54 hydra_submsg_send_data
+0x007d8f hydra_submsg_send_data_ds
+0x007dac hydra_submsg_send_tx_req
+0x007f41 hydra_submsg_from_host_send
+0x0080c3 send_ext_msg_rsp
+0x00815e GetAppID
+0x00816b queue_req
+0x008231 debug_print_bucket
+0x008308 complete_one_request
+0x00837a complete_request
+0x008427 hydra_submsg_get_validity_window
+0x008448 hydra_submsg_get_page_offset
+0x008470 hydra_submsg_get_phy_addr
+0x008480 vm_rsp_parse
+0x0085ab hydra_submsg_requeue_to_host_mbuf
+0x0085f4 hydra_submsg_to_host_complete
+0x008a5d match_sid_conid
+0x008a8a match_class_conid
+0x008ab6 hydra_ptap_from_ptap_enqueue
+0x008ac3 hydra_ptap_from_ptap_cancel
+0x008ad0 hydra_ptap_free
+0x008af1 func_discard_response
+0x008b15 hydra_ptap_requeue_to_host_mbuf
+0x008baf hydra_ptap_to_host_send_complete
+0x008bcc hydra_ptap_to_ptap_cancel
+0x008bd9 hydra_ptap_create
+0x008c2f hydra_ptap_destroy
+0x008d55 hydra_ptap_ref
+0x008d69 hydra_ptap_unref
+0x008d82 hydra_ptap_err_to_status
+0x008df1 hydra_ptap_find_q_pair_by_sid_conid
+0x008e4f hydra_ptap_find_q_pair_by_class_conid
+0x008ead hydra_ptap_add_q_pair
+0x008ede hydra_ptap_attach
+0x008f41 hydra_ptap_set_controlled
+0x009215 hydra_ptap_clear_controlled
+0x00928d hydra_ptap_detach
+0x0092ee hydra_ptap_detach_and_del
+0x009396 func_detach_and_del
+0x0093b0 hydra_ptap_send_data
+0x00942c hydra_ptap_to_host_complete
+0x0094a1 hydra_ptap_to_ptap_enqueue
+0x0094bb hydra_ptap_copy_and_send
+0x009538 hydra_ptap_send_response
+0x009557 handle_service_driver_api_rpc
+0x00957d handle_get_efuse_hash
+0x009605 handle_service_unavailable
+0x009646 handle_ptest_start
+0x0097af handle_service_start
+0x0098ab handle_isp_client_rpc
+0x0098d1 handle_queue_pair_detach
+0x009924 handle_queue_pair_attach
+0x009990 handle_service_available
+0x0099d1 handle_service_stop
+0x009a12 handle_service_unmap
+0x009a53 handle_service_map
+0x009a94 handle_service_del
+0x009ad5 handle_service_add
+0x009b8a handle_query_services
+0x009bb8 handle_query_hifs
+0x009be6 hydra_ptap_alloc_response
+0x009c4f handle_data
+0x009d16 hydra_ptap_received
+0x009ddb hydra_ptap_send_enqueue
+0x009e20 hydra_ptap_send_ready
+0x009e62 hydra_ptap_send_complete
+0x009ecd hydra_ptap_send_cancelled
+0x009f13 hydra_ptap_send_fragment_prepare
+0x009f73 hydra_ptap_send_fragment_done
+0x009ff5 hydra_ptap_send_cancel
+0x00a0bb hydra_ptap_data_down_or_up
+0x00a280 handle_mbuf_complete
+0x00a290 proxy_isp_received
+0x00a32e proxy_isp_network_removed
+0x00a414 proxy_isp_network_added
+0x00a5c5 handle_isp_unregister
+0x00a632 hydra_isp_force_unregister_client_from_ptap
+0x00a649 hydra_ptap_isp_client_rpc
+0x00a890 try_entry
+0x00a8c3 send_rpc_response
+0x00a957 dummy_mbuf_complete
+0x00aa25 proxy_service_driver_entry
+0x00aabb proxy_service_driver_exit
+0x00ab51 handle_service_driver_unregistered
+0x00ace4 ptap_service_driver_api_module_init
+0x00ad21 ptap_service_driver_api_module_cleanup
+0x00ad2c ptap_entry_user_space_service_driver
+0x00ad96 ptap_exit_user_space_service_driver
+0x00ae16 ptap_service_driver_entered
+0x00aea4 ptap_service_driver_exited
+0x00af0e hydra_force_unregister_service_driver_from_ptap
+0x00af25 hydra_ptap_service_driver_api_rpc
+0x00b475 hydra_ptap_queue_pair_attach
+0x00b64d hydra_ptap_queue_pair_detach
+0x00b6cf hydra_ptap_expand_response
+0x00b70e append_to_query_hifs_rsp
+0x00b829 append_to_query_services_rsp
+0x00b91f hydra_ptap_query_hifs
+0x00b98c hydra_ptap_query_services
+0x00b9f9 set_availability.constprop.0
+0x00ba5c hydra_ptap_service_add
+0x00bb1c hydra_ptap_service_del
+0x00bb6c hydra_ptap_service_map
+0x00bbb3 hydra_ptap_service_unmap
+0x00bbfe hydra_ptap_service_start
+0x00bd12 hydra_ptap_service_stop
+0x00bda2 hydra_ptap_service_available
+0x00bdba hydra_ptap_service_unavailable
+0x00bdcf hydra_session_compare
+0x00bde2 hydra_file_compare
+0x00bdf5 hydra_file_server_isp_network_removed
+0x00be00 hydra_ftp_from_host_complete
+0x00be10 hydra_create_from_host_ftp_mbuf
+0x00be59 kzalloc.constprop.1
+0x00be69 hydra_file_server_isp_network_added
+0x00be74 hydra_file_server_isp_received
+0x00bf59 hydra_file_server_thread
+0x00cc3c hydra_file_server_module_setup
+0x00cd7d hydra_file_server_module_shutdown
+0x00ce89 proxy_isp_network_added
+0x00ce9f proxy_isp_network_removed
+0x00ceaa hydra_create_from_host_ftp_mbuf
+0x00cef9 hydra_ftp_from_host_complete
+0x00cf09 proxy_isp_received
+0x00d278 eeprom_cache_create_session
+0x00d3ce read_eeprom
+0x00d60d hydra_service_cache_eeprom
+0x00d6ff hydra_service_cache_eeprom_isp_unregister
+0x00d72f hydra_service_cache_eeprom_module_shutdown
+0x00d778 match_hif_type
+0x00d78c secondary_hif_free
+0x00d7f3 secondary_hif_unref
+0x00d80c secondary_hif_init
+0x00d842 secondary_hif_create
+0x00d8b6 check_if_hif_exists
+0x00d8dc hydra_delete_secondary_hif
+0x00d8fc hydra_setup_secondary_hif
+0x00d99e hydra_debugif_create_child
+0x00d9ab hydra_debugif_destroy_child
+0x00d9b6 hydra_hif_del_debug
+0x00da51 hydra_hif_add_debug
+0x00dc0f hydra_ttp_init
+0x00dc42 hydra_ttp_exit
+0x00dc4d hydra_ttp_find_by_isp_cli
+0x00dc9b hydra_ttp_network_removed
+0x00dccb hydra_ttp_received
+0x00de84 hydra_ttp_find_isp_cli_by_conid
+0x00def2 hydra_ttp_find_ttp_cli_by_conid
+0x00df5d hydra_ttp_prepare_control_mbuf
+0x00dfee hydra_ttp_network_added
+0x00e0a8 hydra_ttp_create_service
+0x00e17f hydra_ttp_from_host_send
+0x00e271 hydra_ttp_connect
+0x00e4fe hydra_ttp_disconnect
+0x00e60c ptap_isp_received
+0x00e617 hydra_ptap_isp_find_by_isp_cli
+0x00e689 ptap_isp_network_added
+0x00e75b ptap_isp_network_removed
+0x00e79b hydra_ptap_isp_find_isp_cli_by_conid
+0x00e82e hydra_ptap_isp_find_cli_by_conid
+0x00e8c3 hydra_ptap_isp_create_local_service
+0x00e99a hydra_ptap_isp_find_cli_by_link
+0x00ea0f ptap_isp_data_process
+0x00eb4e ptap_isp_register
+0x00eb96 ptap_get_isp_network_from_service
+0x00ebfa hydra_ptap_isp_connect
+0x00ee69 hydra_ptap_isp_disconnect
+0x00ef16 ptap_isp_send
+0x00efd5 ptap_isp_create_service
+0x00f0b2 ptap_isp_destory
+0x00f11b hydra_ptap_isp_init
+0x00f14e hydra_ptap_isp_exit
+0x00f159 os_alloc_nonzeroed
+0x00f169 kzalloc.constprop.1
+0x00f179 hydra_mbuf_alloc
+0x00f1f2 hydra_mbuf_alloc_atomic
+0x00f26b hydra_mbuf_free
+0x00f291 hydra_mbuf_realloc
+0x00f32c hydra_mbuf_put
+0x00f34a hydra_mbuf_push
+0x00f36f hydra_mbuf_pull
+0x00f394 hydra_mbuf_reuse
+0x00f3d1 hydra_bus_match
+0x00f3fe hydra_bus_probe
+0x00f423 hydra_bus_remove
+0x00f455 hydra_device_release
+0x00f465 hydra_service_driver_unregister
+0x00f495 hydra_show_info
+0x00f4e6 hydra_service_info_show
+0x00f682 hydra_store_service_enable
+0x00f758 hydra_hif_destroy_child
+0x00f7b4 __hydra_service_driver_register
+0x00f839 hydra_hif_create_child
+0x00f9aa hydra_bus_register
+0x00f9cb hydra_bus_unregister
+0x00f9e2 hydra_chip_log_system_error
+0x00f9ed ccpfault_show
+0x00fa16 hydra_chip_read_configkey
+0x00fa7e hydra_hif_bus_match
+0x00faa0 hydra_hif_bus_remove
+0x00fabe hydra_hif_bus_probe
+0x00fb20 hydra_hif_device_release
+0x00fb30 hydra_hif_driver_unregister
+0x00fb60 hydra_hif_device_unregister
+0x00fb79 __hydra_hif_driver_register
+0x00fbfe hydra_hif_device_create
+0x00fcc8 hydra_hif_bus_register
+0x00fce9 hydra_hif_bus_unregister
+0x00fd00 ptap_release
+0x00fd26 ptap_open
+0x00fd9c ptap_send
+0x00fdc9 ptap_poll
+0x00fe40 ptap_read
+0x00ffed ptap_write
+0x010082 hydra_ptap_device_setup
+0x01018d hydra_ptap_device_shutdown
+0x0101d2 get_config_file_name_by_index
+0x0103a2 get_patch_file_name_by_index
+0x010746 hydra_file_open
+0x0108e9 hydra_file_patch_open
+0x010a08 hydra_file_config_open
+0x010aee hydra_file_read
+0x010b29 hydra_file_close
+0x010b4e hydra_wake_lock
+0x010b59 hydra_wake_unlock
+0x010b64 hydra_wake_lock_timeout
+0x010b6f hydra_is_wake_lock_active
+0x010b7c hydra_wake_lock_exit
+0x010b87 hydra_wake_lock_init
+0x010b92 hydra_coredump_compare
+0x010ba6 os_free
+0x010bb1 hydra_coredump_cleanup
+0x010c09 hydra_coredump_helper
+0x010e4a hydra_coredump_work
+0x01108d hydra_coredump_schedule_work
+0x0111d5 hydra_coredump_init_workqueue
+0x011299 hydra_coredump_exit_workqueue
+
+== callers of hydra_file_patch_open / hydra_file_config_open ==
+-- hydra_file_patch_open @0x108e9
+   .text 0xc4bf in hydra_file_server_thread
+-- hydra_file_config_open @0x10a08
+   .text 0xc534 in hydra_file_server_thread
+   .text 0xcb04 in hydra_file_server_thread
+   .text 0xcc08 in hydra_file_server_thread
+
+== dis hydra_file_patch_open ==
+  0108e9: call     0x108ee                                              __fentry__+-0x4
+  0108ee: push     rbp                                                  
+  0108ef: mov      rbp, rsp                                             
+  0108f2: push     r14                                                  
+  0108f4: xor      r14d, r14d                                           
+  0108f7: push     r13                                                  
+  0108f9: mov      r13, rcx                                             
+  0108fc: push     r12                                                  
+  0108fe: mov      r12, rdi                                             
+  010901: push     r10                                                  
+  010903: push     rbx                                                  
+  010904: lea      rbx, [rbp - 0x12f]                                   
+  01090b: sub      rsp, 0x120                                           
+  010912: mov      qword ptr [rbp - 0x140], rsi                         
+  010919: mov      rsi, qword ptr [rdi + 0x58]                          
+  01091d: mov      rax, qword ptr gs:[0x28]                             
+  010926: mov      qword ptr [rbp - 0x30], rax                          
+  01092a: xor      eax, eax                                             
+  01092c: mov      qword ptr [rbp - 0x138], rdx                         
+  010933: cmp      byte ptr [rsi + 0xb8], 0                             
+  01093a: je       0x10962                                              
+  01093c: add      rsi, 0xbb                                            
+  010943: mov      ecx, 0xff                                            
+  010948: mov      rdi, rbx                                             
+  01094b: rep movsb byte ptr [rdi], byte ptr [rsi]                       
+  01094d: jmp      0x109d4                                              
+  010952: inc      r14d                                                 
+  010955: mov      r8, qword ptr [rbp - 0x148]                          
+  01095c: cmp      r14d, 0x10                                           
+  010960: je       0x10993                                              
+  010962: mov      rdx, r8                                              
+  010965: mov      ecx, r14d                                            
+  010968: mov      rdi, rbx                                             
+  01096b: mov      qword ptr [rbp - 0x148], r8                          
+  010972: lea      rsi, [rbp - 0x140]                                   
+  010979: call     0x1097e                                              get_patch_file_name_by_index+-0x4
+  01097e: mov      rdx, r13                                             
+  010981: mov      rsi, rbx                                             
+  010984: mov      rdi, r12                                             
+  010987: call     0x1098c                                              hydra_file_open+-0x4
+  01098c: test     rax, rax                                             
+  01098f: je       0x10952                                              
+  010991: jmp      0x109e2                                              
+  010993: mov      r8d, dword ptr [rbp - 0x140]                         
+  01099a: mov      rdx, qword ptr [r12 + 0x58]                          
+  01099f: cmp      r8d, 0x18a                                           
+  0109a6: je       0x109b1                                              
+  0109a8: cmp      byte ptr [rdx + 0x2c8], 0                            
+  0109af: je       0x109e2                                              
+  0109b1: mov      byte ptr [rdx + 0x2c8], 1                            
+  0109b8: movzx    ecx, byte ptr [rbp - 0x13c]                          
+  0109bf: mov      rsi, 0                                               .rodata.str1.1:0x42a4 "subsys%d_patch%d_fw%08X.hcf"
+  0109c6: mov      rdi, rbx                                             
+  0109c9: mov      edx, dword ptr [rbp - 0x138]                         
+  0109cf: call     0x109d4                                              sprintf+-0x4
+  0109d4: mov      rdx, r13                                             
+  0109d7: mov      rsi, rbx                                             
+  0109da: mov      rdi, r12                                             
+  0109dd: call     0x109e2                                              hydra_file_open+-0x4
+  0109e2: mov      rcx, qword ptr [rbp - 0x30]                          
+  0109e6: xor      rcx, qword ptr gs:[0x28]                             
+  0109ef: je       0x109f6                                              
+  0109f1: call     0x109f6                                              __stack_chk_fail+-0x4
+  0109f6: add      rsp, 0x120                                           
+  0109fd: pop      rbx                                                  
+  0109fe: pop      r10                                                  
+  010a00: pop      r12                                                  
+  010a02: pop      r13                                                  
+  010a04: pop      r14                                                  
+  010a06: pop      rbp                                                  
+  010a07: ret                                                           
+
+== dis hydra_file_config_open ==
+  010a08: call     0x10a0d                                              __fentry__+-0x4
+  010a0d: push     rbp                                                  
+  010a0e: mov      rbp, rsp                                             
+  010a11: push     r13                                                  
+  010a13: mov      r13, rcx                                             
+  010a16: push     r12                                                  
+  010a18: mov      r12, rdi                                             
+  010a1b: push     rbx                                                  
+  010a1c: xor      ebx, ebx                                             
+  010a1e: sub      rsp, 0x120                                           
+  010a25: mov      qword ptr [rbp - 0x130], rsi                         
+  010a2c: mov      rax, qword ptr gs:[0x28]                             
+  010a35: mov      qword ptr [rbp - 0x20], rax                          
+  010a39: xor      eax, eax                                             
+  010a3b: mov      dword ptr [rbp - 0x128], edx                         
+  010a41: mov      rdx, r8                                              
+  010a44: mov      ecx, ebx                                             
+  010a46: mov      qword ptr [rbp - 0x138], r8                          
+  010a4d: lea      rsi, [rbp - 0x130]                                   
+  010a54: lea      rdi, [rbp - 0x11f]                                   
+  010a5b: call     0x10a60                                              get_config_file_name_by_index+-0x4
+  010a60: mov      rdx, r13                                             
+  010a63: mov      rdi, r12                                             
+  010a66: lea      rsi, [rbp - 0x11f]                                   
+  010a6d: call     0x10a72                                              hydra_file_open+-0x4
+  010a72: test     rax, rax                                             
+  010a75: jne      0x10acc                                              
+  010a77: inc      ebx                                                  
+  010a79: mov      r8, qword ptr [rbp - 0x138]                          
+  010a80: cmp      ebx, 0x10                                            
+  010a83: jne      0x10a41                                              
+  010a85: mov      rdx, qword ptr [r12 + 0x58]                          
+  010a8a: cmp      byte ptr [rdx + 0x2c8], 0                            
+  010a91: je       0x10acc                                              
+  010a93: mov      byte ptr [rdx + 0x2c8], 1                            
+  010a9a: movzx    ecx, byte ptr [rbp - 0x130]                          
+  010aa1: mov      rsi, 0                                               .rodata.str1.1:0x42c0 "subsys%d_config%d.hcf"
+  010aa8: mov      edx, dword ptr [rbp - 0x12c]                         
+  010aae: lea      rdi, [rbp - 0x11f]                                   
+  010ab5: call     0x10aba                                              sprintf+-0x4
+  010aba: mov      rdx, r13                                             
+  010abd: mov      rdi, r12                                             
+  010ac0: lea      rsi, [rbp - 0x11f]                                   
+  010ac7: call     0x10acc                                              hydra_file_open+-0x4
+  010acc: mov      rbx, qword ptr [rbp - 0x20]                          
+  010ad0: xor      rbx, qword ptr gs:[0x28]                             
+  010ad9: je       0x10ae0                                              
+  010adb: call     0x10ae0                                              __stack_chk_fail+-0x4
+  010ae0: add      rsp, 0x120                                           
+  010ae7: pop      rbx                                                  
+  010ae8: pop      r12                                                  
+  010aea: pop      r13                                                  
+  010aec: pop      rbp                                                  
+  010aed: ret                                                           

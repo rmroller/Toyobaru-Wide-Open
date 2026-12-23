@@ -1,0 +1,6 @@
+./usr/etc/version/
+./usr/etc/version/linux/
+./usr/etc/version/linux/pver
+./usr/etc/version/linux/.linux_ver_factory
+./usr/etc/version/linux/linux_ver
+./usr/etc/version/linux/msoc_ver

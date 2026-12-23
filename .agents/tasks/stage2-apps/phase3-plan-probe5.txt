@@ -1,0 +1,32 @@
+N: Name="Power Button"
+H: Handlers=kbd event0 
+N: Name="key_service_input"
+H: Handlers=kbd event1 
+N: Name="rel_service_input0"
+H: Handlers=event2 
+N: Name="rel_service_input1"
+H: Handlers=event3 
+N: Name="rel_service_input2"
+H: Handlers=event4 
+N: Name="rel_service_input3"
+H: Handlers=event5 
+N: Name="rel_service_input4"
+H: Handlers=event6 
+N: Name="rel_service_input5"
+H: Handlers=event7 
+N: Name="rel_service_input6"
+H: Handlers=event8 
+---who-serves
+radio_ps 2433 /usr/bin/radio_ps
+solidmv_ps 2402 /usr/bin/solidmv_ps
+audioapp_ps 1881 /usr/bin/audioapp_ps
+ipod_ps 2192 /usr/bin/ipod_ps
+btaudio_ps 2411 /usr/bin/btaudio_ps
+/usr/bin/objdump
+/usr/bin/nm
+/usr/bin/readelf
+/usr/bin/scp
+ls: /usr/lib/openssh/sftp-server: No such file or directory
+/usr/libexec/sftp-server
+3.5.2 (default, Jun 27 2023, 00:24:21) 
+[GCC 6.2.0]

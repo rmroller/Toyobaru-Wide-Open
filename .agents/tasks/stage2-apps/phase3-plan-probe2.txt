@@ -1,0 +1,36 @@
+ 1202 carpampl_ps
+ 1220 iap2_service
+ 1810 ViewManager
+ 1816 adobeair.sh
+ 1822 AIRPlayer
+ 1881 audioapp_ps
+ 1897 AIRPlayer
+ 1908 carplay_ps
+ 2192 ipod_ps
+ 2201 soundsetting_ps
+ 2355 TravelLinkServi
+ 2377 androidauto_ps
+ 2381 sdars_ps
+ 2385 gracenote_ps
+ 2402 solidmv_ps
+ 2403 a2dpplayer_ps
+ 2411 btaudio_ps
+ 2421 radiopreset_ps
+ 2433 radio_ps
+10535 ViewManager
+---py
+/usr/bin/python3
+/usr/bin/python3-config
+/usr/bin/python3.5
+/usr/bin/python3.5-config
+/usr/bin/python3.5m
+/usr/bin/python3.5m-config
+---svc
+inactive
+inactive
+inactive
+inactive
+inactive
+active
+---media
+/media/Disc

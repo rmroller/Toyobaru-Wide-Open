@@ -1,0 +1,10 @@
+Reserved shared setup for A14 Home. No radio or phone access.
+Released A14 Home reservation.
+SessionSec must be 60..3600.
+At D:\Downloads\Kiro WorkSpaces\Toyobaru-Wide-Open\local-files\local-data\emulation\paired-a14\runtime\tools\graphics\r
+un_qnx_vmvga_emmc_dualpair.ps1:253 char:5
++     throw 'SessionSec must be 60..3600.'
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (SessionSec must be 60..3600.:String) [], RuntimeException
+    + FullyQualifiedErrorId : SessionSec must be 60..3600.
+ 

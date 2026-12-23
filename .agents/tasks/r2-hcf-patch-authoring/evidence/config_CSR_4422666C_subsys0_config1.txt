@@ -1,0 +1,3 @@
+﻿subsys=0 config=1 records=2 len=42
+  @0x0008 id=0x0017 len=18  data=a1 10 00 04 07 d0 0f a0 07 d0 00 03 07 d0 17 70 07 6c
+  @0x001e id=0x0013 len=8   data=a1 06 03 e8 17 70 36 b0

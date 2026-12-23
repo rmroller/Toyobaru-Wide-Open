@@ -1,0 +1,44 @@
+
+##### wait_boot (08:32:54) #####
+shell ready after attempt 1
+
+##### 01-basics (08:32:54) #####
+
+##### 02-modules (08:32:59) #####
+
+##### 03-udevd (08:33:09) #####
+
+##### nic-hotplug (monitor device_add usb-net) (08:33:17) #####
+BANNER: QEMU 11.1.1 monitor - type 'help' for more information
+(qemu)
+CMD: device_add usb-net,id=net0,netdev=n0
+REPLY: d[K[Dde[K[D[Ddev[K[D[D[Ddevi[K[D[D[D[Ddevic[K[D[D[D[D[Ddevice[K[D[D[D[D[D[Ddevice_[K[D[D[D[D[D[D[Ddevice_a[K[D[D[D[D[D[D[D[Ddevice_ad[K[D[D[D[D[D[D[D[D[Ddevice_add[K[D[D[D[D[D[D[D[D[D[Ddevice_add [K[D[D[D[D[D[D[D[D[D[D[Ddevice_add u[K[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add us[K[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb[K[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-n[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-ne[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,i[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=n[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=ne[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=net[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=net0[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=net0,[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=net0,n[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=net0,ne[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=net0,net[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=net0,netd[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=net0,netde[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=net0,netdev[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=net0,netdev=[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=net0,netdev=n[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Ddevice_add usb-net,id=net0,netdev=n0[K
+(qemu)
+
+##### 04-net (lo up first, then 172.16.21.2/32 alias, then usb0) (08:33:22) #####
+
+##### xfer in-guest tools (08:33:28) #####
+sent 1 chunks; decoding
+md5sum /tmp/nti_payload.json; wc -c /tmp/nti_payload.json
+b1b9f5c2489702e4633d343945aeca31  /tmp/nti_payload.json
+204 /tmp/nti_payload.json
+sh-3.2# 
+
+##### 05-stack (slc + bus_proxy + service_manager + connectmanager_ps + exfm 64 18 128 4 32 5) (08:34:09) #####
+
+##### 06-prcm + soft_vup (msoc_ver emulated TG1CMM160-770) (08:34:28) #####
+
+##### 07-activation poll (expect bitmask aeacf6: 07000000) (08:35:03) #####
+
+##### 08-media probe (expect TAGS=:systemd:, dir_name, /media ro mount) (08:37:48) #####
+
+##### 09-rpc boundary probe (REPLY_RECEIVED False = expected QNX-peer boundary) (08:37:55) #####
+
+##### 10-verchk3 probe (08:38:20) #####
+
+##### shutdown (monitor quit) (08:38:46) #####
+BANNER: QEMU 11.1.1 monitor - type 'help' for more information
+(qemu)
+CMD: quit
+REPLY: q[K[Dqu[K[D[Dqui[K[D[D[Dquit[K
+REHEARSAL_DRIVE_DONE

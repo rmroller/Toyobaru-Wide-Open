@@ -1,0 +1,23 @@
+{
+  "id": "FEAT-004",
+  "type": "docs",
+  "status": "pending",
+  "blocked_reason": null,
+  "findings": "",
+  "description": "68RG applicability report and research records. Document what hp3721/68RG (snapshot 71ef6e1, zip SHA-256 F518D20B5D9E7BAB3414F6A9AD5B402703A2A5FA705ADAAF37FA69ACC1B53666, kept read-only under reference/68rg) contributed and what was rejected, plus the remaining hardware-only unknowns. Depends on FEAT-001 through FEAT-003 for final results.",
+  "steps": [
+    "Write .agents/tasks/repair-emulator-ssh-68rg/68rg-applicability.md with two tables. Applicable/confirmed: (a) runtime libiptc firewall policy exists and can override on-disk rules (verified for the tcf path; local investigation still required because the US firewall.service is not boot-enabled); (b) canonical two-group package behavior and dealer USB flow align with the local gate_sim findings; (c) NTFS full-size media behavior matches the paired kit's stock media builder. Not applicable and why: 68RG build_rootssh.py auto-bumps versions (local gates pin TG1CMM160-980), stream-replaces every in-image version occurrence (unsafe), replaces sshd_config wholesale (local design keeps stock config plus a scoped Match block); its 3-group build conflicts with the canonical two-group shape; the HV-lab flags (hv_storage/hv_backup/update_gdb/restart_digest/DSP) reference helper modules absent from the snapshot (prepare_qnx_hv_config.py, a14_update_checkpoint.py, a14_update_restart.py) so they cannot run; its headunit-emu contains no soft_vup/udev/media-probe support, so the minimal-VM fix came from local RE, not 68RG; root-ssh/iap2-coverart-ssh (buffer-overflow exploit path) is out of scope for this task.",
+    "Record remaining hardware-only unknowns: whether the production CSR radio firmware accepts a WEXT station association from the stock userspace while proc_tel owns the chip (BT/Wi-Fi coexistence); the runtime libiptc INPUT policy on the live unit (station SSH reachability on 5657); updater ASSY/TY_PARAM value and CSV routing; QNX-side hv_soft_vup handoff after RPRC; end-to-end update acceptance of the rebuilt package on the unit; FHI-sd boot selection; serial/UART pinout.",
+    "Update the research records per Toyobaru AGENTS.md: research/connectivity/ssh-access/README.md (station-mode SSH design, [V]/[I]/[GAP] split, corrections preserved: the SoftAP design was replaced, the earlier claim that hostapd/nl80211 is the only AP path stands but is irrelevant to the station design), research/README.md connectivity row, reference/provenance/research-sources.md (add the 68RG snapshot as a source with its hash and what was taken/rejected), and reference/firmware/versions.md only if a new unit observation was actually made (otherwise leave it). No binaries, keys, secrets, hashes of secrets, or unit identifiers in tracked files; cite digests and artifact descriptions only.",
+    "Cross-link the FEAT reports: vm-rehearsal-v4 report (FEAT-001), paired-a14-update report (FEAT-002), build-ssh-package-v3/report.md and E: staging record (FEAT-003)."
+  ],
+  "acceptance_criteria": [
+    "68rg-applicability.md lists every taken and rejected 68RG element with a reason grounded in code or firmware evidence",
+    "Research files updated per repo conventions with no secrets/identifiers/binaries; git status shows only the intended documentation files as uncommitted changes",
+    "The hardware-only unknowns list is complete and matches the FEAT-001/002/003 reports"
+  ],
+  "verification": [
+    "PowerShell: git -C 'D:/Downloads/Kiro WorkSpaces/Toyobaru-Open-Headunit' status --short (only intended docs plus task artifacts; nothing committed)",
+    "PowerShell: read 68rg-applicability.md and confirm each rejected item names the rejecting evidence (validator gates, missing modules, or firmware RE)"
+  ]
+}

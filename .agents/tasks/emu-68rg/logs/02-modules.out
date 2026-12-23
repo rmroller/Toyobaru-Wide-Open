@@ -1,0 +1,58 @@
+
+===== CMD 0: /sbin/insmod /lib/modules/denso/service_bus.ko; /sbin/modprobe xhci-hcd; /sbin/modprobe xhci-pci; /sbin/modprobe usb-storage; /sbin/modprobe sd_mod; /sbin/modprobe cdc_ether; sleep 3; ls /dev/sd* /dev/service_bus 2>/dev/null; ls /sys/class/net/; dmesg | grep -E sda | tail -5 =====
+/sbin/insmod /lib/modules/denso/service_bus.ko; /sbin/modprobe xhci-hcd;  /sbin/modprobe xhci-pci; /sbin/modprobe usb-storage; /sbin/modprobe sd_mod; /sb in/modprobe cdc_ether; sleep 3; ls /dev/sd* /dev/service_bus 2>/dev/null; ls /sy s/class/net/; dmesg | grep -E sda | tail -5
+[   13.021588] service_bus: loading out-of-tree module taints kernel.
+[   13.065825] _init_service_bus version="20151110_SCALEOUT"
+echo R3M0""X
+[   13.168948] ACPI: bus type USB registered
+[   13.195492] usbcore: registered new interface driver usbfs
+[   13.227680] usbcore: registered new interface driver hub
+[   13.262173] usbcore: registered new device driver usb
+[   13.337658] xhci_hcd 0000:00:02.0: enabling bus mastering
+[   13.367466] xhci_hcd 0000:00:02.0: xHCI Host Controller
+[   13.394766] xhci_hcd 0000:00:02.0: new USB bus registered, assigned bus number 1
+[   13.443618] xhci_hcd 0000:00:02.0: hcc params 0x00087001 hci version 0x100 quirks 0x00000010
+[   13.493251] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002
+[   13.529524] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   13.572650] usb usb1: Product: xHCI Host Controller
+[   13.608132] usb usb1: Manufacturer: Linux 4.9.52-i915-gvt_qnx-gbee1507 xhci-hcd
+[   13.656673] usb usb1: SerialNumber: 0000:00:02.0
+[   13.690996] hub 1-0:1.0: USB hub found
+[   13.715529] hub 1-0:1.0: 4 ports detected
+[   13.748322] xhci_hcd 0000:00:02.0: xHCI Host Controller
+[   13.775795] xhci_hcd 0000:00:02.0: new USB bus registered, assigned bus number 2
+[   13.829200] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[   13.877693] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003
+[   13.880094] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   13.951413] usb usb2: Product: xHCI Host Controller
+[   13.979229] usb usb2: Manufacturer: Linux 4.9.52-i915-gvt_qnx-gbee1507 xhci-hcd
+[   14.031683] usb usb2: SerialNumber: 0000:00:02.0
+[   14.067543] hub 2-0:1.0: USB hub found
+[   14.104050] hub 2-0:1.0: 4 ports detected
+[   14.194589] SCSI subsystem initialized
+[   14.239755] usbcore: registered new interface driver usb-storage
+[   14.354813] usbcore: registered new interface driver cdc_ether
+[   14.522273] usb 2-1: new SuperSpeed USB device number 2 using xhci_hcd
+[   14.592697] usb 2-1: New USB device found, idVendor=46f4, idProduct=0001
+[   14.636336] usb 2-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[   14.677484] usb 2-1: Product: QEMU USB HARDDRIVE
+[   14.704211] usb 2-1: Manufacturer: QEMU
+[   14.725622] usb 2-1: SerialNumber: 1-0000:00:02.0-1
+[   14.757907] usb-storage 2-1:1.0: USB Mass Storage device detected
+[   14.799409] scsi host0: usb-storage 2-1:1.0
+[   14.855348] scsi 0:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+[   14.914526] sd 0:0:0:0: [sda] 12582912 512-byte logical blocks: (6.44 GB/6.00 GiB)
+[   14.964752] sd 0:0:0:0: [sda] Write Protect is off
+[   14.997193] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   15.062024]  sda: sda1
+[   15.094153] sd 0:0:0:0: [sda] Attached SCSI disk
+/dev/sda          /dev/sda1         /dev/service_bus
+lo    sit0
+[   14.964752] sd 0:0:0:0: [sda] Write Protect is off
+[   14.993836] sd 0:0:0:0: [sda] Mode Sense: 63 00 10 08
+[   14.997193] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   15.062024]  sda: sda1
+[   15.094153] sd 0:0:0:0: [sda] Attached SCSI disk
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# 

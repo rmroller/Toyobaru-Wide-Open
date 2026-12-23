@@ -1,0 +1,2576 @@
+=== pip target modules ===
+Collecting setuptools==81.0.0
+  Downloading setuptools-81.0.0-py3-none-any.whl (1.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 4.2 MB/s eta 0:00:00
+Collecting wheel==0.46.3
+  Downloading wheel-0.46.3-py3-none-any.whl (30 kB)
+Collecting tomli==2.4.0
+  Downloading tomli-2.4.0-py3-none-any.whl (14 kB)
+Collecting packaging==26.0
+  Downloading packaging-26.0-py3-none-any.whl (74 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 74.4/74.4 KB 9.4 MB/s eta 0:00:00
+Installing collected packages: tomli, setuptools, packaging, wheel
+Successfully installed packaging-26.0 setuptools-81.0.0 tomli-2.4.0 wheel-0.46.3
+=== sources.py qnx-host ===
+before: 35 changed paths verified
+after: 35 changed paths verified
+Ready: tmp/qemu-vmvga-emmc-src/qemu-lf
+=== build-host.sh ===
+python determined to be '/usr/bin/python3'
+python version: Python 3.10.12
+The Meson build system
+Version: 1.11.1
+Source dir: /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf
+Build dir: /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build
+Build type: native build
+Project name: qemu
+Project version: 11.1.1
+C compiler for the host machine: cc -m64 (gcc 11.4.0 "cc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0")
+C linker for the host machine: cc -m64 ld.bfd 2.38
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Program scripts/symlink-install-tree.py found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/symlink-install-tree.py)
+Program sh found: YES (/usr/bin/sh)
+Program python3 found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3)
+C++ compiler for the host machine: c++ -m64 (gcc 11.4.0 "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0")
+C++ linker for the host machine: c++ -m64 ld.bfd 2.38
+Compiler for language rust skipped: feature rust disabled
+Program iasl found: NO
+Program bzip2 found: YES (/usr/bin/bzip2)
+Checking for size of "void *" : 8 
+Compiler for C supports arguments -fno-link-libatomic: NO 
+Compiler for C supports link arguments -Wl,-z,relro: YES 
+Compiler for C supports link arguments -Wl,-z,now: YES 
+Checking if "-fzero-call-used-regs=used-gpr" compiles: YES 
+Compiler for C supports arguments -mcx16: YES 
+Compiler for C supports arguments -msse2: YES 
+Compiler for C supports arguments -D_GNU_SOURCE: YES 
+Compiler for C supports arguments -D_FILE_OFFSET_BITS=64: YES 
+Compiler for C supports arguments -D_LARGEFILE_SOURCE: YES 
+Compiler for C supports arguments -fno-strict-aliasing: YES 
+Compiler for C supports arguments -fno-common: YES 
+Compiler for C supports arguments -fwrapv: YES 
+Compiler for C supports arguments -ftrivial-auto-var-init=zero: NO 
+Compiler for C supports arguments -fzero-init-padding-bits=all: NO 
+Compiler for C supports arguments -fzero-call-used-regs=used-gpr: YES 
+Compiler for C supports arguments -fstack-protector-strong: YES 
+Compiler for C supports arguments -Wempty-body: YES 
+Compiler for C supports arguments -Wendif-labels: YES 
+Compiler for C supports arguments -Wexpansion-to-defined: YES 
+Compiler for C supports arguments -Wformat-overflow=2: YES 
+Compiler for C supports arguments -Wformat-security: YES 
+Compiler for C supports arguments -Wformat-y2k: YES 
+Compiler for C supports arguments -Wignored-qualifiers: YES 
+Compiler for C supports arguments -Wimplicit-fallthrough=2: YES 
+Compiler for C supports arguments -Winit-self: YES 
+Compiler for C supports arguments -Wmissing-format-attribute: YES 
+Compiler for C supports arguments -Wmissing-prototypes: YES 
+Compiler for C supports arguments -Wnested-externs: YES 
+Compiler for C supports arguments -Wold-style-declaration: YES 
+Compiler for C supports arguments -Wold-style-definition: YES 
+Compiler for C supports arguments -Wredundant-decls: YES 
+Compiler for C supports arguments -Wshadow=local: YES 
+Compiler for C supports arguments -Wstrict-prototypes: YES 
+Compiler for C supports arguments -Wtype-limits: YES 
+Compiler for C supports arguments -Wundef: YES 
+Compiler for C supports arguments -Wvla: YES 
+Compiler for C supports arguments -Wwrite-strings: YES 
+Compiler for C supports arguments -Wno-gnu-variable-sized-type-not-at-end: NO 
+Compiler for C supports arguments -Wno-initializer-overrides: NO 
+Compiler for C supports arguments -Wno-missing-include-dirs: YES 
+Compiler for C supports arguments -Wno-psabi: YES 
+Compiler for C supports arguments -Wno-shift-negative-value: YES 
+Compiler for C supports arguments -Wno-string-plus-int: NO 
+Compiler for C supports arguments -Wno-tautological-type-limit-compare: NO 
+Compiler for C supports arguments -Wno-typedef-redefinition: NO 
+Compiler for C++ supports arguments -mcx16: YES 
+Compiler for C++ supports arguments -msse2: YES 
+Compiler for C++ supports arguments -D_GNU_SOURCE: YES 
+Compiler for C++ supports arguments -D_FILE_OFFSET_BITS=64: YES 
+Compiler for C++ supports arguments -D_LARGEFILE_SOURCE: YES 
+Compiler for C++ supports arguments -fno-strict-aliasing: YES 
+Compiler for C++ supports arguments -fno-common: YES 
+Compiler for C++ supports arguments -fwrapv: YES 
+Compiler for C++ supports arguments -ftrivial-auto-var-init=zero: NO 
+Compiler for C++ supports arguments -fzero-init-padding-bits=all: NO 
+Compiler for C++ supports arguments -fzero-call-used-regs=used-gpr: YES 
+Compiler for C++ supports arguments -D__STDC_LIMIT_MACROS: YES 
+Compiler for C++ supports arguments -D__STDC_CONSTANT_MACROS: YES 
+Compiler for C++ supports arguments -D__STDC_FORMAT_MACROS: YES 
+Compiler for C++ supports arguments -fstack-protector-strong: YES 
+Compiler for C++ supports arguments -Wempty-body: YES 
+Compiler for C++ supports arguments -Wendif-labels: YES 
+Compiler for C++ supports arguments -Wexpansion-to-defined: YES 
+Compiler for C++ supports arguments -Wformat-overflow=2: YES 
+Compiler for C++ supports arguments -Wformat-security: YES 
+Compiler for C++ supports arguments -Wformat-y2k: YES 
+Compiler for C++ supports arguments -Wignored-qualifiers: YES 
+Compiler for C++ supports arguments -Wimplicit-fallthrough=2: YES 
+Compiler for C++ supports arguments -Winit-self: YES 
+Compiler for C++ supports arguments -Wmissing-format-attribute: YES 
+Compiler for C++ supports arguments -Wmissing-prototypes: NO 
+Compiler for C++ supports arguments -Wnested-externs: NO 
+Compiler for C++ supports arguments -Wold-style-declaration: NO 
+Compiler for C++ supports arguments -Wold-style-definition: NO 
+Compiler for C++ supports arguments -Wredundant-decls: YES 
+Compiler for C++ supports arguments -Wshadow=local: YES 
+Compiler for C++ supports arguments -Wstrict-prototypes: NO 
+Compiler for C++ supports arguments -Wtype-limits: YES 
+Compiler for C++ supports arguments -Wundef: YES 
+Compiler for C++ supports arguments -Wvla: YES 
+Compiler for C++ supports arguments -Wwrite-strings: YES 
+Compiler for C++ supports arguments -Wno-gnu-variable-sized-type-not-at-end: NO 
+Compiler for C++ supports arguments -Wno-initializer-overrides: NO 
+Compiler for C++ supports arguments -Wno-missing-include-dirs: YES 
+Compiler for C++ supports arguments -Wno-psabi: YES 
+Compiler for C++ supports arguments -Wno-shift-negative-value: YES 
+Compiler for C++ supports arguments -Wno-string-plus-int: NO 
+Compiler for C++ supports arguments -Wno-tautological-type-limit-compare: NO 
+Compiler for C++ supports arguments -Wno-typedef-redefinition: NO 
+Program cgcc found: NO
+Library m found: YES
+Run-time dependency threads found: YES
+Library util found: YES
+Run-time dependency appleframeworks found: NO  (tried framework)
+Found pkg-config: YES (/usr/bin/pkg-config) 0.29.2
+Run-time dependency xencontrol found: NO  (tried pkg-config)
+Library xenstore found: NO
+Library xenctrl found: NO
+Library xendevicemodel found: NO
+Library xenforeignmemory found: NO
+Library xengnttab found: NO
+Library xenevtchn found: NO
+Library xentoolcore found: NO
+Run-time dependency glib-2.0 found: YES 2.72.4
+Run-time dependency gmodule-no-export-2.0 found: YES 2.72.4
+Run-time dependency gio-2.0 found: YES 2.72.4
+Program gdbus-codegen found: YES (/usr/bin/gdbus-codegen)
+Run-time dependency gio-unix-2.0 found: YES 2.72.4
+Program scripts/xml-preprocess.py found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/xml-preprocess.py)
+Run-time dependency pixman-1 found: YES 0.40.0
+Run-time dependency zlib found: YES 1.2.11
+Has header "libaio.h" : NO 
+Run-time dependency liburing found: NO  (tried pkg-config)
+Run-time dependency libnfs found: NO  (tried pkg-config)
+Run-time dependency appleframeworks found: NO  (tried framework)
+Run-time dependency appleframeworks found: NO  (tried framework)
+Run-time dependency libseccomp found: NO  (tried pkg-config)
+Has header "cap-ng.h" : NO 
+Run-time dependency xkbcommon found: YES 1.4.0
+Dependency slirp for host machine skipped: feature slirp disabled
+Has header "libvdeplug.h" : NO 
+Run-time dependency libpulse found: NO  (tried pkg-config)
+Run-time dependency alsa found: NO  (tried pkg-config)
+Run-time dependency jack found: NO  (tried pkg-config)
+Run-time dependency libpipewire-0.3 found: NO  (tried pkg-config)
+Run-time dependency sndio found: NO  (tried pkg-config)
+Run-time dependency spice-protocol found: NO  (tried pkg-config)
+Run-time dependency spice-server found: NO  (tried pkg-config)
+Checking for function "shm_open" : YES 
+Run-time dependency libiscsi found: NO  (tried pkg-config)
+Run-time dependency libzstd found: YES 1.4.8
+Run-time dependency qpl found: NO  (tried pkg-config)
+Run-time dependency libwd found: NO  (tried pkg-config)
+Run-time dependency libwd_comp found: NO  (tried pkg-config)
+Run-time dependency qatzip found: NO  (tried pkg-config)
+Run-time dependency virglrenderer found: NO  (tried pkg-config)
+Run-time dependency rutabaga_gfx_ffi found: NO  (tried pkg-config)
+Run-time dependency blkio found: NO  (tried pkg-config)
+Run-time dependency libcurl found: NO  (tried pkg-config)
+Run-time dependency libudev found: YES 249
+Run-time dependency igvm found: NO  (tried pkg-config)
+Run-time dependency ncursesw found: NO  (tried pkg-config)
+Has header "curses.h" : NO 
+Message: Trying with /usr/include/ncursesw
+Has header "curses.h" : NO 
+Has header "brlapi.h" : NO 
+Dependency sdl2 for host machine skipped: feature sdl disabled
+Library rados found: NO
+Has header "rbd/librbd.h" : NO 
+Run-time dependency libssh found: NO  (tried pkg-config)
+Has header "bzlib.h" : NO 
+Has header "lzfse.h" : NO 
+Has header "sys/soundcard.h" : YES 
+Run-time dependency epoxy found: NO  (tried pkg-config)
+Has header "epoxy/egl.h" with dependency epoxy: NO 
+Found CMake: /usr/bin/cmake (3.22.1)
+Run-time dependency libcbor found: NO  (tried pkg-config and cmake)
+Run-time dependency gnutls found: NO  (tried pkg-config)
+libgcrypt-config found: NO need ['>=1.9.4']
+Run-time dependency libgcrypt found: NO  (tried pkg-config and config-tool)
+Run-time dependency nettle found: NO  (tried pkg-config)
+Run-time dependency capstone found: YES 4.0.2
+Run-time dependency gmp found: NO  (tried pkg-config)
+Run-time dependency x11 found: NO  (tried pkg-config)
+Run-time dependency libpng found: YES 1.6.37
+Run-time dependency libjpeg found: NO  (tried pkg-config)
+Has header "sasl/sasl.h" : NO 
+Has header "security/pam_appl.h" : NO 
+Has header "snappy-c.h" : NO 
+Has header "lzo/lzo1x.h" : NO 
+Has header "numa.h" : NO 
+
+Executing subproject dtc 
+
+dtc| Project name: dtc
+dtc| Project version: 1.6.0
+dtc| C compiler for the host machine: cc -m64 (gcc 11.4.0 "cc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0")
+dtc| C linker for the host machine: cc -m64 ld.bfd 2.38
+dtc| Compiler for C supports arguments -Wpointer-arith: YES
+dtc| Compiler for C supports arguments -Wcast-qual: YES
+dtc| Compiler for C supports arguments -Wnested-externs: YES (cached)
+dtc| Compiler for C supports arguments -Wstrict-prototypes: YES (cached)
+dtc| Compiler for C supports arguments -Wmissing-prototypes: YES (cached)
+dtc| Compiler for C supports arguments -Wredundant-decls: YES (cached)
+dtc| Compiler for C supports arguments -Wshadow: YES
+dtc| Dependency yaml-0.1 for host machine skipped: feature yaml disabled
+dtc| Run-time dependency valgrind found: NO  (tried pkg-config)
+dtc| Program python found: NO (disabled by: python )
+dtc| Program swig skipped: feature python disabled
+dtc| Compiler for C supports link arguments -Wl,--version-script=/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/subprojects/dtc/libfdt/version.lds: YES
+dtc| Found pkg-config: YES (/usr/bin/pkg-config) 0.29.2
+dtc| Build targets in project: 2
+dtc| Subproject dtc finished.
+
+Has header "rdma/rdma_cma.h" : NO 
+Library ibverbs found: NO
+Run-time dependency libcacard found: NO  (tried pkg-config)
+Run-time dependency u2f-emu found: NO  (tried pkg-config)
+Run-time dependency canokey-qemu found: NO  (tried pkg-config)
+Run-time dependency libusbredirparser-0.5 found: NO  (tried pkg-config)
+Run-time dependency libusb-1.0 found: NO  (tried pkg-config)
+Run-time dependency libpmem found: NO  (tried pkg-config)
+Run-time dependency libdaxctl found: NO  (tried pkg-config)
+Run-time dependency libkeyutils found: NO  (tried pkg-config)
+Checking for function "gettid" : YES 
+Run-time dependency libselinux found: YES 3.3
+Checking for function "malloc_trim" : YES 
+Run-time dependency fuse3 found: NO  (tried pkg-config)
+Run-time dependency libbpf found: NO  (tried pkg-config)
+Run-time dependency libdw found: NO  (tried pkg-config)
+Header "linux/fs.h" has symbol "FIFREEZE" : YES 
+Header "linux/fs.h" has symbol "FITRIM" : YES 
+Has header "linux/magic.h" : YES 
+Has header "valgrind/valgrind.h" : NO 
+Has header "linux/btrfs.h" : YES 
+Has header "libdrm/drm.h" : NO 
+Has header "linux/openat2.h" : YES 
+Has header "pty.h" : YES 
+Has header "sys/disk.h" : NO 
+Has header "sys/ioccom.h" : NO 
+Has header "sys/kcov.h" : NO 
+Checking for function "close_range" : NO 
+Checking for function "accept4" : YES 
+Checking for function "clock_adjtime" : YES 
+Checking for function "dup3" : YES 
+Checking for function "fallocate" : YES 
+Checking for function "posix_fallocate" : YES 
+Checking for function "sched_getcpu" : NO 
+Checking for function "posix_memalign" : YES 
+Checking for function "_aligned_malloc" : NO 
+Checking for function "valloc" : YES 
+Checking for function "memalign" : YES 
+Checking for function "ppoll" : YES 
+Checking for function "preadv" : YES 
+Checking for function "pthread_fchdir_np" : NO 
+Checking for function "sendfile" : YES 
+Checking for function "setns" : YES 
+Checking for function "unshare" : YES 
+Checking for function "syncfs" : YES 
+Checking for function "sync_file_range" : YES 
+Checking for function "timerfd_create" : YES 
+Checking for function "getloadavg" : YES 
+Checking for function "htonll" : NO 
+Checking for function "copy_file_range" : YES 
+Checking for function "getifaddrs" : YES 
+Checking for function "openpty" with dependency -lutil: YES 
+Checking for function "strchrnul" : YES 
+Checking for function "system" : YES 
+Header "sys/inotify.h" has symbol "inotify_init1" : YES 
+Checking for function "inotify_init1" : YES 
+Header "linux/blkzoned.h" has symbol "BLKOPENZONE" : YES 
+Header "linux/falloc.h" has symbol "FALLOC_FL_PUNCH_HOLE" : YES 
+Header "linux/falloc.h" has symbol "FALLOC_FL_KEEP_SIZE" : YES 
+Header "linux/falloc.h" has symbol "FALLOC_FL_ZERO_RANGE" : YES 
+Has header "linux/fiemap.h" : YES 
+Header "linux/fs.h" has symbol "FS_IOC_FIEMAP" : YES 
+Header "sched.h" has symbol "getcpu" : YES 
+Checking for function "getrandom" : YES 
+Header "sys/random.h" has symbol "GRND_NONBLOCK" : YES 
+Header "sys/prctl.h" has symbol "PR_SET_TIMERSLACK" : YES 
+Header "linux/rtnetlink.h" has symbol "IFLA_PROTO_DOWN" : YES 
+Header "sys/sysmacros.h" has symbol "makedev" : YES 
+Header "getopt.h" has symbol "optreset" : NO 
+Header "netinet/in.h" has symbol "IPPROTO_MPTCP" : YES 
+Header "netinet/tcp.h" has symbol "TCP_KEEPCNT" : YES 
+Header "netinet/tcp.h" has symbol "TCP_KEEPIDLE" : YES 
+Header "netinet/tcp.h" has symbol "TCP_KEEPINTVL" : YES 
+Checking whether type "struct sigevent" has member "sigev_notify_thread_id" : NO 
+Checking whether type "struct stat" has member "st_atim" : YES 
+Checking whether type "struct blk_zone" has member "capacity" : YES 
+Checking for type "struct iovec" : YES 
+Checking for type "struct utmpx" : YES 
+Checking for type "struct mmsghdr" : YES 
+Header "asm/hwprobe.h" has symbol "RISCV_HWPROBE_EXT_ZBA" : NO 
+Header "linux/vm_sockets.h" has symbol "AF_VSOCK" : YES 
+Program scripts/minikconf.py found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/minikconf.py)
+Configuring x86_64-softmmu-config-target.h using configuration
+Configuring x86_64-softmmu-config-devices.mak with command
+Reading depfile: /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/meson-private/x86_64-softmmu-config-devices.mak.d
+Configuring x86_64-softmmu-config-devices.h using configuration
+Program scripts/make-config-poison.sh found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/make-config-poison.sh)
+
+Executing subproject libvhost-user 
+
+libvhost-user| Project name: libvhost-user
+libvhost-user| Project version: undefined
+libvhost-user| C compiler for the host machine: cc -m64 (gcc 11.4.0 "cc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0")
+libvhost-user| C linker for the host machine: cc -m64 ld.bfd 2.38
+libvhost-user| Compiler for C supports arguments -Wsign-compare: YES
+libvhost-user| Compiler for C supports arguments -Wdeclaration-after-statement: YES
+libvhost-user| Compiler for C supports arguments -Wstrict-aliasing: YES
+libvhost-user| Dependency threads for host machine found: YES unknown (cached)
+libvhost-user| Dependency glib-2.0 for host machine found: YES 2.72.4 (overridden)
+libvhost-user| Build targets in project: 6
+libvhost-user| Subproject libvhost-user finished.
+
+
+Executing subproject libvduse 
+
+libvduse| Project name: libvduse
+libvduse| Project version: undefined
+libvduse| C compiler for the host machine: cc -m64 (gcc 11.4.0 "cc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0")
+libvduse| C linker for the host machine: cc -m64 ld.bfd 2.38
+libvduse| Compiler for C supports arguments -Wsign-compare: YES (cached)
+libvduse| Compiler for C supports arguments -Wdeclaration-after-statement: YES (cached)
+libvduse| Compiler for C supports arguments -Wstrict-aliasing: YES (cached)
+libvduse| Build targets in project: 7
+libvduse| Subproject libvduse finished.
+
+Configuring config-host.h using configuration
+Configuring run using configuration
+Program scripts/hxtool found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/hxtool)
+Program scripts/shaderinclude.py found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/shaderinclude.py)
+Program scripts/qapi-gen.py found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/qapi-gen.py)
+Program scripts/qemu-version.sh found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/qemu-version.sh)
+
+Executing subproject keycodemapdb 
+
+keycodemapdb| Project name: keycodemapdb
+keycodemapdb| Project version: undefined
+keycodemapdb| Program tools/keymap-gen found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/subprojects/keycodemapdb/tools/keymap-gen)
+keycodemapdb| Build targets in project: 452
+keycodemapdb| Subproject keycodemapdb finished.
+
+Configuring qemu-plugin.symbols with command
+Program scripts/decodetree.py found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/decodetree.py)
+Program ../scripts/feature_to_c.py found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/gdbstub/../scripts/feature_to_c.py)
+Program ../scripts/modules/module_block.py found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/block/../scripts/modules/module_block.py)
+Program ../scripts/block-coroutine-wrapper.py found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/block/../scripts/block-coroutine-wrapper.py)
+Program scripts/modinfo-collect.py found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/modinfo-collect.py)
+Program scripts/modinfo-generate.py found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/modinfo-generate.py)
+Program scripts/rust/rust_root_crate.sh found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/rust/rust_root_crate.sh)
+Configuring 50-edk2-i386-secure.json using configuration
+Configuring 50-edk2-x86_64-secure.json using configuration
+Configuring 60-edk2-aarch64.json using configuration
+Configuring 60-edk2-arm.json using configuration
+Configuring 60-edk2-i386.json using configuration
+Configuring 60-edk2-x86_64.json using configuration
+Configuring 60-edk2-loongarch64.json using configuration
+Configuring 60-edk2-riscv64.json using configuration
+Program dtc found: NO
+Program /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/sphinx-build skipped: feature docs disabled
+Program /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/decodetree.py found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/decodetree.py)
+
+Executing subproject berkeley-softfloat-3 
+
+berkeley-softfloat-3| Project name: berkeley-softfloat-3
+berkeley-softfloat-3| Project version: undefined
+berkeley-softfloat-3| C compiler for the host machine: cc -m64 (gcc 11.4.0 "cc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0")
+berkeley-softfloat-3| C linker for the host machine: cc -m64 ld.bfd 2.38
+berkeley-softfloat-3| Configuring platform.h using configuration
+berkeley-softfloat-3| Build targets in project: 601
+berkeley-softfloat-3| Subproject berkeley-softfloat-3 finished.
+
+
+Executing subproject berkeley-testfloat-3 
+
+berkeley-testfloat-3| Project name: berkeley-testfloat-3
+berkeley-testfloat-3| Project version: undefined
+berkeley-testfloat-3| C compiler for the host machine: cc -m64 (gcc 11.4.0 "cc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0")
+berkeley-testfloat-3| C linker for the host machine: cc -m64 ld.bfd 2.38
+berkeley-testfloat-3| Configuring platform.h using configuration
+berkeley-testfloat-3| Compiler for C supports arguments -Wno-ignored-pragmas: NO
+berkeley-testfloat-3| Build targets in project: 603
+berkeley-testfloat-3| Subproject berkeley-testfloat-3 finished.
+
+Program diff found: YES (/usr/bin/diff)
+Program dbus-daemon found: YES (/usr/bin/dbus-daemon)
+Run-time dependency gvnc-1.0 found: NO  (tried pkg-config)
+Run-time dependency sysprof-capture-4 found: NO  (tried pkg-config)
+Run-time dependency glib-2.0 found: YES 2.72.4
+Program initrd-stress.sh found: YES (/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/tests/migration-stress/initrd-stress.sh)
+Build targets in project: 829
+
+qemu 11.1.1
+
+  Build environment
+    Build directory                 : /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build
+    Source path                     : /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf
+    Download dependencies           : NO
+
+  Directories
+    Install prefix                  : /usr/local
+    BIOS directory                  : share/qemu
+    firmware path                   : share/qemu-firmware
+    binary directory                : /usr/local/bin
+    library directory               : /usr/local/lib/x86_64-linux-gnu
+    module directory                : lib/x86_64-linux-gnu/qemu
+    libexec directory               : /usr/local/libexec
+    include directory               : /usr/local/include
+    config directory                : /usr/local/etc
+    local state directory           : /var/local
+    Manual directory                : /usr/local/share/man
+    Doc directory                   : /usr/local/share/doc
+
+  Host binaries
+    python                          : /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 (version: 3.10)
+    sphinx-build                    : NO
+    gdb                             : 
+    iasl                            : NO
+    genisoimage                     : 
+
+  Configurable features
+    Documentation                   : NO
+    system-mode emulation           : YES
+    user-mode emulation             : NO
+    block layer                     : YES
+    Install blobs                   : YES
+    module support                  : NO
+    fuzzing support                 : NO
+    Audio drivers                   : oss
+    Trace backends                  : log
+    QOM debugging                   : YES
+    Relocatable install             : YES
+    vhost-kernel support            : YES
+    vhost-net support               : YES
+    vhost-user support              : YES
+    vhost-user-crypto support       : YES
+    vhost-user-blk server support   : YES
+    vhost-vdpa support              : YES
+    build guest agent               : NO
+
+  Compilation
+    host CPU                        : x86_64
+    host endianness                 : little
+    C compiler                      : cc -m64
+    Host C compiler                 : cc -m64
+    C++ compiler                    : c++ -m64
+    Objective-C compiler            : NO
+    Rust support                    : NO
+    CFLAGS                          : -O2
+    CXXFLAGS                        : -O2
+    QEMU_CFLAGS                     : -mcx16 -msse2 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fno-strict-aliasing -fno-common -fwrapv -ftrivial-auto-var-init=zero -fzero-init-padding-bits=all -fzero-call-used-regs=used-gpr -fstack-protector-strong
+    QEMU_CXXFLAGS                   : -mcx16 -msse2 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fno-strict-aliasing -fno-common -fwrapv -ftrivial-auto-var-init=zero -fzero-init-padding-bits=all -fzero-call-used-regs=used-gpr -D__STDC_LIMIT_MACROS -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -fstack-protector-strong
+    QEMU_LDFLAGS                    : -fstack-protector-strong -Wl,-z,relro -Wl,-z,now
+    link-time optimization (LTO)    : NO
+    PIE                             : YES
+    static build                    : NO
+    malloc trim support             : YES
+    membarrier                      : NO
+    debug graph lock                : NO
+    debug stack usage               : NO
+    mutex debugging                 : NO
+    memory allocator                : system
+    avx2 optimization               : YES
+    avx512bw optimization           : YES
+    gcov                            : NO
+    thread sanitizer                : NO
+    CFI support                     : NO
+    strip binaries                  : NO
+    sparse                          : NO
+    mingw32 support                 : NO
+
+  Cross compilers
+    x86_64                          : cc
+
+  Targets and accelerators
+    KVM support                     : YES
+    Nitro support                   : YES
+    HVF support                     : NO
+    WHPX support                    : NO
+    NVMM support                    : NO
+    MSHV support                    : YES
+    Xen support                     : NO
+    Xen emulation                   : YES
+    TCG support                     : YES
+    TCG backend                     : native (x86_64)
+    TCG plugins                     : YES
+    TCG debug enabled               : NO
+    target list                     : x86_64-softmmu
+    default devices                 : YES
+    out of process emulation        : YES
+    vfio-user server                : NO
+
+  Block layer support
+    coroutine backend               : ucontext
+    coroutine pool                  : YES
+    Block whitelist (rw)            : 
+    Block whitelist (ro)            : 
+    Use block whitelist in tools    : NO
+    VirtFS (9P) support             : YES
+    replication support             : YES
+    bochs support                   : YES
+    cloop support                   : YES
+    dmg support                     : YES
+    qcow v1 support                 : YES
+    vdi support                     : YES
+    vhdx support                    : YES
+    vmdk support                    : YES
+    vpc support                     : YES
+    vvfat support                   : YES
+    qed support                     : YES
+    parallels support               : YES
+    FUSE exports                    : NO
+    VDUSE block exports             : YES
+
+  Crypto
+    TLS priority                    : NORMAL
+    GNUTLS support                  : NO
+    libgcrypt                       : NO
+    nettle                          : NO
+    SM4 ALG support                 : NO
+    SM3 ALG support                 : NO
+    AF_ALG support                  : NO
+    rng-none                        : NO
+    Linux keyring                   : YES
+    Linux keyutils                  : NO
+
+  User interface
+    D-Bus display                   : YES
+    SDL support                     : NO
+    SDL image support               : NO
+    GTK support                     : NO
+    pixman                          : YES 0.40.0
+    VTE support                     : NO
+    PNG support                     : YES 1.6.37
+    VNC support                     : YES
+    VNC SASL support                : NO
+    VNC JPEG support                : NO
+    VNC D-Bus server (qemu-vnc)     : NO
+    spice protocol support          : NO
+    curses support                  : NO
+    brlapi support                  : NO
+
+  Graphics backends
+    VirGL support                   : NO
+    Rutabaga support                : NO
+
+  Audio backends
+    OSS support                     : YES
+    sndio support                   : NO
+    ALSA support                    : NO
+    PulseAudio support              : NO
+    PipeWire support                : NO
+    JACK support                    : NO
+
+  Network backends
+    AF_XDP support                  : NO
+    passt support                   : YES
+    slirp support                   : NO
+    vde support                     : NO
+    netmap support                  : NO
+    l2tpv3 support                  : YES
+
+  Dependencies
+    libtasn1                        : NO
+    PAM                             : NO
+    iconv support                   : YES
+    blkio support                   : NO
+    curl support                    : NO
+    Multipath support               : NO
+    Linux AIO support               : NO
+    Linux io_uring support          : NO
+    ATTR/XATTR support              : YES
+    RDMA support                    : NO
+    fdt support                     : internal
+    libcap-ng support               : NO
+    bpf support                     : NO
+    rbd support                     : NO
+    smartcard support               : NO
+    U2F support                     : NO
+    libusb                          : NO
+    usb net redir                   : NO
+    OpenGL support (epoxy)          : NO
+    GBM                             : NO
+    libiscsi support                : NO
+    libnfs support                  : NO
+    seccomp support                 : NO
+    hv-balloon support              : YES
+    TPM support                     : YES
+    IGVM support                    : NO
+    libssh support                  : NO
+    lzo support                     : NO
+    snappy support                  : NO
+    bzip2 support                   : NO
+    lzfse support                   : NO
+    zstd support                    : YES 1.4.8
+    Query Processing Library support: NO
+    UADK Library support            : NO
+    qatzip support                  : NO
+    NUMA host support               : NO
+    capstone                        : YES 4.0.2
+    libpmem support                 : NO
+    libdaxctl support               : NO
+    libcbor support                 : NO
+    libudev                         : YES 249
+    FUSE lseek                      : NO
+    selinux                         : YES 3.3
+    libdw                           : NO
+    valgrind                        : NO
+
+  Subprojects
+    berkeley-softfloat-3            : YES
+    berkeley-testfloat-3            : YES
+    dtc                             : YES
+    keycodemapdb                    : YES
+    libvduse                        : YES
+    libvhost-user                   : YES
+
+  User defined options
+    Native files                    : config-meson.cross
+    debug                           : false
+    docs                            : disabled
+    fdt                             : internal
+    gtk                             : disabled
+    guest_agent                     : disabled
+    plugins                         : true
+    sdl                             : disabled
+    slirp                           : disabled
+    tools                           : disabled
+    werror                          : false
+    wrap_mode                       : nodownload
+
+Found ninja-1.10.1 at /usr/bin/ninja
+Running postconf script '/root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-build/pyvenv/bin/python3 /root/emu-68rg/headunit-emu/tmp/qemu-vmvga-emmc-src/qemu-lf/scripts/symlink-install-tree.py'
+[1/1912] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_empty_tree.c.o
+[2/1912] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_strerror.c.o
+[3/1912] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_addresses.c.o
+[4/1912] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_check.c.o
+[5/1912] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_wip.c.o
+[6/1912] Generating qemu-version.h with a custom command (wrapped by meson to capture output)
+[7/1912] Generating config-poison.h with a custom command (wrapped by meson to capture output)
+[8/1912] Generating trace/trace-qapi.h with a custom command
+[9/1912] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt.c.o
+[10/1912] Generating hmp-commands.h with a custom command (wrapped by meson to capture output)
+[11/1912] Generating trace/trace-crypto.c with a custom command
+[12/1912] Generating qemu-img-cmds.h with a custom command (wrapped by meson to capture output)
+[13/1912] Compiling C object subprojects/libvhost-user/libvhost-user-glib.a.p/libvhost-user-glib.c.o
+[14/1912] Linking static target subprojects/libvhost-user/libvhost-user-glib.a
+[15/1912] Generating trace/trace-qom.h with a custom command
+[16/1912] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_sw.c.o
+[17/1912] Generating hmp-commands-info.h with a custom command (wrapped by meson to capture output)
+[18/1912] Generating trace/trace-root.h with a custom command
+[19/1912] Generating trace/trace-qom.c with a custom command
+[20/1912] Generating trace/trace-monitor.h with a custom command
+[21/1912] Generating trace/trace-qapi.c with a custom command
+[22/1912] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_rw.c.o
+[23/1912] Generating trace/trace-monitor.c with a custom command
+[24/1912] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_overlay.c.o
+[25/1912] Generating trace/trace-gdbstub.c with a custom command
+[26/1912] Generating trace/trace-tools_qemu_vnc.h with a custom command
+[27/1912] Generating trace/trace-util.c with a custom command
+[28/1912] Generating trace/trace-tools_qemu_vnc.c with a custom command
+[29/1912] Generating qemu-options.def with a custom command (wrapped by meson to capture output)
+[30/1912] Generating trace/trace-util.h with a custom command
+[31/1912] Generating trace/trace-authz.h with a custom command
+[32/1912] Generating trace/trace-gdbstub.h with a custom command
+[33/1912] Generating trace/trace-authz.c with a custom command
+[34/1912] Generating trace/trace-block.c with a custom command
+[35/1912] Generating trace/trace-crypto.h with a custom command
+[36/1912] Generating trace/trace-block.h with a custom command
+[37/1912] Generating trace/trace-hw_core.c with a custom command
+[38/1912] Generating trace/trace-chardev.c with a custom command
+[39/1912] Generating trace/trace-chardev.h with a custom command
+[40/1912] Generating trace/trace-target_arm.h with a custom command
+[41/1912] Generating trace/trace-root.c with a custom command
+[42/1912] Generating trace/trace-nbd.c with a custom command
+[43/1912] Generating trace/trace-scsi.h with a custom command
+[44/1912] Generating trace/trace-scsi.c with a custom command
+[45/1912] Generating trace/trace-io.c with a custom command
+[46/1912] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_ro.c.o
+[47/1912] Linking static target subprojects/dtc/libfdt/libfdt.a
+[48/1912] Generating trace/trace-accel_hvf.h with a custom command
+[49/1912] Generating trace/trace-accel_kvm.c with a custom command
+[50/1912] Generating trace/trace-io.h with a custom command
+[51/1912] Generating trace/trace-nbd.h with a custom command
+[52/1912] Generating trace/trace-accel_hvf.c with a custom command
+[53/1912] Generating trace/trace-accel_mshv.h with a custom command
+[54/1912] Generating trace/trace-accel_kvm.h with a custom command
+[55/1912] Generating trace/trace-accel_mshv.c with a custom command
+[56/1912] Generating trace/trace-audio.h with a custom command
+[57/1912] Generating trace/trace-accel_nitro.h with a custom command
+[58/1912] Generating trace/trace-accel_nitro.c with a custom command
+[59/1912] Generating trace/trace-backends.c with a custom command
+[60/1912] Generating trace/trace-ebpf.h with a custom command
+[61/1912] Generating trace/trace-audio.c with a custom command
+[62/1912] Generating trace/trace-ebpf.c with a custom command
+[63/1912] Generating trace/trace-backends.h with a custom command
+[64/1912] Generating trace/trace-hw_9pfs.c with a custom command
+[65/1912] Generating trace/trace-backends_tpm.h with a custom command
+[66/1912] Generating trace/trace-backends_tpm.c with a custom command
+[67/1912] Generating trace/trace-hw_acpi.h with a custom command
+[68/1912] Generating trace/trace-hw_isa.h with a custom command
+[69/1912] Generating trace/trace-hw_adc.h with a custom command
+[70/1912] Generating trace/trace-hw_adc.c with a custom command
+[71/1912] Generating trace/trace-hw_acpi.c with a custom command
+[72/1912] Generating trace/trace-hw_9pfs.h with a custom command
+[73/1912] Generating trace/trace-hw_alpha.h with a custom command
+[74/1912] Generating trace/trace-hw_alpha.c with a custom command
+[75/1912] Generating trace/trace-hw_arm.h with a custom command
+[76/1912] Generating trace/trace-hw_arm.c with a custom command
+[77/1912] Generating trace/trace-hw_audio.h with a custom command
+[78/1912] Generating trace/trace-hw_audio.c with a custom command
+[79/1912] Generating trace/trace-hw_char.h with a custom command
+[80/1912] Generating trace/trace-hw_fsi.h with a custom command
+[81/1912] Compiling C object subprojects/libvduse/libvduse.a.p/libvduse.c.o
+[82/1912] Generating trace/trace-hw_block.c with a custom command
+[83/1912] Generating trace/trace-hw_display.c with a custom command
+[84/1912] Generating trace/trace-hw_block.h with a custom command
+[85/1912] Generating trace/trace-hw_dma.c with a custom command
+[86/1912] Generating trace/trace-hw_char.c with a custom command
+[87/1912] Generating trace/trace-hw_fsi.c with a custom command
+[88/1912] Generating trace/trace-hw_hexagon.h with a custom command
+[89/1912] Generating trace/trace-hw_hexagon.c with a custom command
+[90/1912] Linking static target subprojects/libvduse/libvduse.a
+[91/1912] Generating trace/trace-hw_dma.h with a custom command
+[92/1912] Generating trace/trace-hw_watchdog.c with a custom command
+[93/1912] Generating trace/trace-hw_hyperv.c with a custom command
+[94/1912] Generating trace/trace-hw_hyperv.h with a custom command
+[95/1912] Generating trace/trace-hw_i3c.c with a custom command
+[96/1912] Generating trace/trace-hw_display.h with a custom command
+[97/1912] Generating trace/trace-hw_i2c.h with a custom command
+[98/1912] Generating trace/trace-hw_i386.c with a custom command
+[99/1912] Generating trace/trace-hw_i386_xen.h with a custom command
+[100/1912] Generating trace/trace-hw_i386_xen.c with a custom command
+[101/1912] Generating trace/trace-hw_i386.h with a custom command
+[102/1912] Generating trace/trace-hw_i2c.c with a custom command
+[103/1912] Generating trace/trace-hw_ide.h with a custom command
+[104/1912] Generating trace/trace-hw_i3c.h with a custom command
+[105/1912] Generating trace/trace-hw_i386_kvm.h with a custom command
+[106/1912] Generating trace/trace-hw_ide.c with a custom command
+[107/1912] Generating trace/trace-hw_input.h with a custom command
+[108/1912] Generating trace/trace-hw_input.c with a custom command
+[109/1912] Generating trace/trace-hw_i386_kvm.c with a custom command
+[110/1912] Generating trace/trace-hw_core.h with a custom command
+[111/1912] Generating trace/trace-hw_isa.c with a custom command
+[112/1912] Generating trace/trace-hw_mem.c with a custom command
+[113/1912] Generating trace/trace-hw_mips.h with a custom command
+[114/1912] Generating trace/trace-hw_intc.c with a custom command
+[115/1912] Generating trace/trace-hw_intc.h with a custom command
+[116/1912] Generating trace/trace-hw_mem.h with a custom command
+[117/1912] Generating trace/trace-hw_net_can.h with a custom command
+[118/1912] Generating trace/trace-hw_mips.c with a custom command
+[119/1912] Generating trace/trace-hw_misc_macio.c with a custom command
+[120/1912] Generating trace/trace-hw_nitro.h with a custom command
+[121/1912] Generating trace/trace-hw_misc.c with a custom command
+[122/1912] Generating trace/trace-hw_nitro.c with a custom command
+[123/1912] Generating trace/trace-hw_misc_macio.h with a custom command
+[124/1912] Generating trace/trace-hw_net.c with a custom command
+[125/1912] Generating trace/trace-hw_net.h with a custom command
+[126/1912] Compiling C object subprojects/libvhost-user/libvhost-user.a.p/libvhost-user.c.o
+[127/1912] Generating trace/trace-hw_nubus.h with a custom command
+[128/1912] Generating trace/trace-hw_nvram.c with a custom command
+[129/1912] Linking static target subprojects/libvhost-user/libvhost-user.a
+[130/1912] Generating trace/trace-hw_pci.h with a custom command
+[131/1912] Generating trace/trace-hw_pci.c with a custom command
+[132/1912] Generating trace/trace-hw_net_can.c with a custom command
+[133/1912] Generating trace/trace-hw_nvme.h with a custom command
+[134/1912] Generating trace/trace-hw_pci_host.h with a custom command
+[135/1912] Generating trace/trace-hw_pci_host.c with a custom command
+[136/1912] Generating trace/trace-hw_nubus.c with a custom command
+[137/1912] Generating trace/trace-hw_nvram.h with a custom command
+[138/1912] Generating trace/trace-hw_rtc.h with a custom command
+[139/1912] Generating trace/trace-hw_ppc.h with a custom command
+[140/1912] Generating trace/trace-hw_riscv.h with a custom command
+[141/1912] Generating trace/trace-hw_misc.h with a custom command
+[142/1912] Generating trace/trace-hw_nvme.c with a custom command
+[143/1912] Generating trace/trace-hw_s390x.c with a custom command
+[144/1912] Generating trace/trace-hw_ppc.c with a custom command
+[145/1912] Generating trace/trace-hw_rtc.c with a custom command
+[146/1912] Generating trace/trace-hw_riscv.c with a custom command
+[147/1912] Generating trace/trace-hw_s390x.h with a custom command
+[148/1912] Generating trace/trace-hw_sh4.h with a custom command
+[149/1912] Generating trace/trace-hw_sh4.c with a custom command
+[150/1912] Generating trace/trace-hw_sd.c with a custom command
+[151/1912] Generating trace/trace-hw_sparc.h with a custom command
+[152/1912] Generating trace/trace-hw_sd.h with a custom command
+[153/1912] Generating trace/trace-hw_sparc64.c with a custom command
+[154/1912] Generating trace/trace-hw_ssi.h with a custom command
+[155/1912] Generating trace/trace-hw_ssi.c with a custom command
+[156/1912] Generating trace/trace-hw_timer.h with a custom command
+[157/1912] Generating trace/trace-hw_sparc.c with a custom command
+[158/1912] Generating trace/trace-hw_scsi.h with a custom command
+[159/1912] Generating trace/trace-hw_sensor.h with a custom command
+[160/1912] Generating trace/trace-hw_timer.c with a custom command
+[161/1912] Generating trace/trace-hw_sparc64.h with a custom command
+[162/1912] Generating trace/trace-hw_uefi.c with a custom command
+[163/1912] Generating trace/trace-hw_sensor.c with a custom command
+[164/1912] Generating trace/trace-hw_ufs.h with a custom command
+[165/1912] Generating trace/trace-hw_tpm.h with a custom command
+[166/1912] Generating trace/trace-hw_uefi.h with a custom command
+[167/1912] Generating trace/trace-hw_tpm.c with a custom command
+[168/1912] Generating trace/trace-hw_scsi.c with a custom command
+[169/1912] Generating trace/trace-hw_ufs.c with a custom command
+[170/1912] Generating trace/trace-hw_usb.c with a custom command
+[171/1912] Generating trace/trace-hw_vmapple.c with a custom command
+[172/1912] Generating trace/trace-hw_vfio.c with a custom command
+[173/1912] Generating trace/trace-hw_virtio.h with a custom command
+[174/1912] Generating trace/trace-hw_watchdog.h with a custom command
+[175/1912] Generating trace/trace-hw_virtio.c with a custom command
+[176/1912] Generating trace/trace-hw_usb.h with a custom command
+[177/1912] Generating trace/trace-hw_gpio.c with a custom command
+[178/1912] Generating trace/trace-hw_xen.h with a custom command
+[179/1912] Generating trace/trace-hw_vfio_user.c with a custom command
+[180/1912] Generating trace/trace-hw_vfio_user.h with a custom command
+[181/1912] Generating trace/trace-hw_xen.c with a custom command
+[182/1912] Generating trace/trace-hw_vmapple.h with a custom command
+[183/1912] Generating trace/trace-net.h with a custom command
+[184/1912] Generating trace/trace-hw_vfio.h with a custom command
+[185/1912] Generating trace/trace-net.c with a custom command
+[186/1912] Generating trace/trace-replay.c with a custom command
+[187/1912] Generating trace/trace-hw_gpio.h with a custom command
+[188/1912] Generating trace/trace-replay.h with a custom command
+[189/1912] Generating trace/trace-system.h with a custom command
+[190/1912] Generating trace/trace-migration.c with a custom command
+[191/1912] Generating trace/trace-migration.h with a custom command
+[192/1912] Generating trace/trace-system.c with a custom command
+[193/1912] Generating trace/trace-ui.c with a custom command
+[194/1912] Generating trace/trace-hw_remote.h with a custom command
+[195/1912] Generating trace/trace-target_arm.c with a custom command
+[196/1912] Generating trace/trace-hw_remote.c with a custom command
+[197/1912] Generating trace/trace-target_arm_tcg.h with a custom command
+[198/1912] Generating trace/trace-target_arm_tcg.c with a custom command
+[199/1912] Generating trace/trace-accel_tcg.h with a custom command
+[200/1912] Generating trace/trace-target_arm_hvf.h with a custom command
+[201/1912] Generating trace/trace-target_hppa.h with a custom command
+[202/1912] Generating trace/trace-target_i386.c with a custom command
+[203/1912] Generating trace/trace-target_i386.h with a custom command
+[204/1912] Generating trace/trace-target_i386_kvm.h with a custom command
+[205/1912] Generating trace/trace-target_arm_hvf.c with a custom command
+[206/1912] Generating trace/trace-target_hppa.c with a custom command
+[207/1912] Generating trace/trace-ui.h with a custom command
+[208/1912] Generating trace/trace-accel_tcg.c with a custom command
+[209/1912] Generating trace/trace-target_i386_whpx.c with a custom command
+[210/1912] Generating trace/trace-target_i386_kvm.c with a custom command
+[211/1912] Generating trace/trace-target_mips_tcg.h with a custom command
+[212/1912] Generating trace/trace-target_loongarch.h with a custom command
+[213/1912] Generating trace/trace-target_mips_tcg.c with a custom command
+[214/1912] Generating trace/trace-target_ppc.c with a custom command
+[215/1912] Generating trace/trace-target_s390x.c with a custom command
+[216/1912] Generating trace/trace-target_ppc.h with a custom command
+[217/1912] Generating trace/trace-target_riscv.h with a custom command
+[218/1912] Generating trace/trace-target_s390x.h with a custom command
+[219/1912] Generating trace/trace-target_riscv.c with a custom command
+[220/1912] Generating trace/trace-target_s390x_kvm.h with a custom command
+[221/1912] Generating trace/trace-target_i386_whpx.h with a custom command
+[222/1912] Generating trace/trace-target_s390x_kvm.c with a custom command
+[223/1912] Generating trace/trace-target_loongarch.c with a custom command
+[224/1912] Generating trace/trace-target_sparc.h with a custom command
+[225/1912] Generating trace/trace-target_sparc.c with a custom command
+[226/1912] Generating ui/input-keymap-osx-to-linux.c.inc with a custom command (wrapped by meson to capture output)
+[227/1912] Generating ui/input-keymap-xorgkbd-to-linux.c.inc with a custom command (wrapped by meson to capture output)
+[228/1912] Generating ui/input-keymap-linux-to-atset2.c.inc with a custom command (wrapped by meson to capture output)
+[229/1912] Generating ui/input-keymap-xorgxwin-to-linux.c.inc with a custom command (wrapped by meson to capture output)
+[230/1912] Generating ui/input-keymap-linux-to-qnum.c.inc with a custom command (wrapped by meson to capture output)
+[231/1912] Generating ui/input-keymap-linux-to-qcode.c.inc with a custom command (wrapped by meson to capture output)
+[232/1912] Generating ui/input-keymap-linux-to-atset1.c.inc with a custom command (wrapped by meson to capture output)
+[233/1912] Generating ui/input-keymap-xorgxquartz-to-linux.c.inc with a custom command (wrapped by meson to capture output)
+[234/1912] Generating ui/input-keymap-linux-to-atset3.c.inc with a custom command (wrapped by meson to capture output)
+[235/1912] Generating block/module_block.h with a custom command
+[236/1912] Generating ui/input-keymap-linux-to-sun.c.inc with a custom command (wrapped by meson to capture output)
+[237/1912] Generating block/block-gen.c with a custom command
+[238/1912] Generating ui/input-keymap-atset1-to-linux.c.inc with a custom command (wrapped by meson to capture output)
+[239/1912] Generating ui/input-keymap-win32-to-linux.c.inc with a custom command (wrapped by meson to capture output)
+[240/1912] Generating ui/input-keymap-qcode-to-linux.c.inc with a custom command (wrapped by meson to capture output)
+[241/1912] Generating ui/input-keymap-usb-to-linux.c.inc with a custom command (wrapped by meson to capture output)
+[242/1912] Generating ui/shader/texture-blit-flip-vert.h with a custom command (wrapped by meson to capture output)
+[243/1912] Generating ui/input-keymap-qnum-to-linux.c.inc with a custom command (wrapped by meson to capture output)
+[244/1912] Generating ui/dbus-display preprocess with a custom command (wrapped by meson to set env)
+[245/1912] Generating ui/shader/texture-blit-frag.h with a custom command (wrapped by meson to capture output)
+[246/1912] Generating ui/shader/texture-blit-vert.h with a custom command (wrapped by meson to capture output)
+[247/1912] Generating gdbstub/gdbstub-xml.c with a custom command (wrapped by meson to capture output)
+[248/1912] Generating ui/dbus-display gdbus-codegen with a custom command
+[249/1912] Generating 'libcommon.a.p/decode-insns.c.inc'
+[250/1912] Generating ui/input-keymap-x11-to-linux.c.inc with a custom command (wrapped by meson to capture output)
+[251/1912] Generating qapi/shared QAPI source files with a custom command
+[252/1912] Generating trace/trace-qapi_commands_authz_trace_events.c with a custom command
+[253/1912] Generating trace/trace-qapi_commands_common_trace_events.c with a custom command
+[254/1912] Generating trace/trace-qapi_commands_block_core_trace_events.h with a custom command
+[255/1912] Generating trace/trace-qapi_commands_char_trace_events.c with a custom command
+[256/1912] Generating trace/trace-qapi_commands_compat_trace_events.c with a custom command
+[257/1912] Generating trace/trace-qapi_commands_char_trace_events.h with a custom command
+[258/1912] Generating trace/trace-qapi_commands_block_trace_events.h with a custom command
+[259/1912] Generating trace/trace-qapi_commands_block_export_trace_events.c with a custom command
+[260/1912] Generating trace/trace-qapi_commands_authz_trace_events.h with a custom command
+[261/1912] Generating trace/trace-qapi_commands_block_core_trace_events.c with a custom command
+[262/1912] Generating trace/trace-qapi_commands_compat_trace_events.h with a custom command
+[263/1912] Generating trace/trace-qapi_commands_block_trace_events.c with a custom command
+[264/1912] Generating trace/trace-qapi_commands_control_trace_events.c with a custom command
+[265/1912] Generating trace/trace-qapi_commands_control_trace_events.h with a custom command
+[266/1912] Generating trace/trace-qapi_commands_block_export_trace_events.h with a custom command
+[267/1912] Generating trace/trace-qapi_commands_common_trace_events.h with a custom command
+[268/1912] Generating trace/trace-qapi_commands_crypto_trace_events.h with a custom command
+[269/1912] Generating trace/trace-qapi_commands_crypto_trace_events.c with a custom command
+[270/1912] Generating trace/trace-qapi_commands_dump_trace_events.c with a custom command
+[271/1912] Generating trace/trace-qapi_commands_cxl_trace_events.c with a custom command
+[272/1912] Generating trace/trace-qapi_commands_error_trace_events.c with a custom command
+[273/1912] Generating trace/trace-qapi_commands_cxl_trace_events.h with a custom command
+[274/1912] Generating trace/trace-qapi_commands_ebpf_trace_events.h with a custom command
+[275/1912] Generating trace/trace-qapi_commands_ebpf_trace_events.c with a custom command
+[276/1912] Generating trace/trace-qapi_commands_introspect_trace_events.c with a custom command
+[277/1912] Generating trace/trace-qapi_commands_dump_trace_events.h with a custom command
+[278/1912] Generating trace/trace-qapi_commands_job_trace_events.h with a custom command
+[279/1912] Generating trace/trace-qapi_commands_machine_s390x_trace_events.h with a custom command
+[280/1912] Generating trace/trace-qapi_commands_machine_s390x_trace_events.c with a custom command
+[281/1912] Generating trace/trace-qapi_commands_introspect_trace_events.h with a custom command
+[282/1912] Generating trace/trace-qapi_commands_machine_trace_events.c with a custom command
+[283/1912] Generating trace/trace-qapi_commands_error_trace_events.h with a custom command
+[284/1912] Generating trace/trace-qapi_commands_job_trace_events.c with a custom command
+[285/1912] Generating trace/trace-qapi_commands_machine_common_trace_events.c with a custom command
+[286/1912] Generating trace/trace-qapi_commands_misc_trace_events.c with a custom command
+[287/1912] Generating trace/trace-qapi_commands_machine_trace_events.h with a custom command
+[288/1912] Generating trace/trace-qapi_commands_migration_trace_events.h with a custom command
+[289/1912] Generating trace/trace-qapi_commands_net_trace_events.c with a custom command
+[290/1912] Generating trace/trace-qapi_commands_misc_trace_events.h with a custom command
+[291/1912] Generating trace/trace-qapi_commands_net_trace_events.h with a custom command
+[292/1912] Generating trace/trace-qapi_commands_machine_common_trace_events.h with a custom command
+[293/1912] Generating trace/trace-qapi_commands_migration_trace_events.c with a custom command
+[294/1912] Generating trace/trace-qapi_commands_pragma_trace_events.h with a custom command
+[295/1912] Generating trace/trace-qapi_commands_pragma_trace_events.c with a custom command
+[296/1912] Generating trace/trace-qapi_commands_run_state_trace_events.h with a custom command
+[297/1912] Generating trace/trace-qapi_commands_sockets_trace_events.c with a custom command
+[298/1912] Generating trace/trace-qapi_commands_stats_trace_events.h with a custom command
+[299/1912] Generating trace/trace-qapi_commands_trace_trace_events.h with a custom command
+[300/1912] Generating trace/trace-qapi_commands_qom_trace_events.c with a custom command
+[301/1912] Generating trace/trace-qapi_commands_stats_trace_events.c with a custom command
+[302/1912] Generating trace/trace-qapi_commands_replay_trace_events.h with a custom command
+[303/1912] Generating trace/trace-qapi_commands_vfio_trace_events.h with a custom command
+[304/1912] Generating trace/trace-qapi_commands_qom_trace_events.h with a custom command
+[305/1912] Generating trace/trace-qapi_commands_run_state_trace_events.c with a custom command
+[306/1912] Generating trace/trace-qapi_commands_trace_trace_events.c with a custom command
+[307/1912] Generating trace/trace-qapi_commands_vfio_trace_events.c with a custom command
+[308/1912] Generating trace/trace-qapi_commands_replay_trace_events.c with a custom command
+[309/1912] Generating trace/trace-qapi_commands_virtio_trace_events.h with a custom command
+[310/1912] Generating trace/trace-qapi_commands_transaction_trace_events.c with a custom command
+[311/1912] Generating trace/trace-qapi_commands_sockets_trace_events.h with a custom command
+[312/1912] Generating trace/trace-qapi_commands_transaction_trace_events.h with a custom command
+[313/1912] Generating trace/trace-qapi_commands_accelerator_trace_events.h with a custom command
+[314/1912] Generating trace/trace-qapi_commands_yank_trace_events.h with a custom command
+[315/1912] Generating trace/trace-qapi_commands_accelerator_trace_events.c with a custom command
+[316/1912] Generating trace/trace-qapi_commands_audio_trace_events.h with a custom command
+[317/1912] Generating trace/trace-qapi_commands_acpi_trace_events.c with a custom command
+[318/1912] Generating trace/trace-qapi_commands_acpi_hest_trace_events.c with a custom command
+[319/1912] Generating trace/trace-qapi_commands_virtio_trace_events.c with a custom command
+[320/1912] Generating trace/trace-qapi_commands_acpi_hest_trace_events.h with a custom command
+[321/1912] Generating trace/trace-qapi_commands_acpi_trace_events.h with a custom command
+[322/1912] Generating trace/trace-qapi_commands_yank_trace_events.c with a custom command
+[323/1912] Generating trace/trace-qapi_commands_qdev_trace_events.h with a custom command
+[324/1912] Generating trace/trace-qapi_commands_qdev_trace_events.c with a custom command
+[325/1912] Generating trace/trace-qapi_commands_pci_trace_events.c with a custom command
+[326/1912] Generating trace/trace-qapi_commands_audio_trace_events.c with a custom command
+[327/1912] Generating trace/trace-qapi_commands_cryptodev_trace_events.h with a custom command
+[328/1912] Generating trace/trace-qapi_commands_pci_trace_events.h with a custom command
+[329/1912] Generating trace/trace-qapi_commands_rocker_trace_events.h with a custom command
+[330/1912] Generating trace/trace-qapi_commands_rocker_trace_events.c with a custom command
+[331/1912] Generating trace/trace-qapi_commands_cryptodev_trace_events.c with a custom command
+[332/1912] Generating trace/trace-qapi_commands_tpm_trace_events.h with a custom command
+[333/1912] Generating trace/trace-qapi_commands_misc_i386_trace_events.h with a custom command
+[334/1912] Generating trace/trace-qapi_commands_misc_arm_trace_events.c with a custom command
+[335/1912] Generating trace/trace-qapi_commands_misc_i386_trace_events.c with a custom command
+[336/1912] Generating trace/trace-qapi_commands_misc_arm_trace_events.h with a custom command
+[337/1912] Generating trace/trace-qapi_commands_tpm_trace_events.c with a custom command
+[338/1912] Generating trace/trace-qapi_commands_uefi_trace_events.c with a custom command
+[339/1912] Generating trace/trace-qapi_commands_uefi_trace_events.h with a custom command
+[340/1912] Generating trace/trace-qapi_commands_ui_trace_events.c with a custom command
+[341/1912] Generating trace/trace-qapi_commands_ui_trace_events.h with a custom command
+[342/1912] Compiling C object ui/libqemuui.a.p/vgafont.c.o
+[343/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-introspect.c.o
+[344/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-authz.c.o
+[345/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-char.c.o
+[346/1912] Compiling C object ui/libqemuui.a.p/input-keymap.c.o
+[347/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-machine-common.c.o
+[348/1912] Compiling C object ui/libqemuui.a.p/spice-module.c.o
+[349/1912] Compiling C object ui/libqemuui.a.p/kbd-state.c.o
+[350/1912] Compiling C object ui/libqemuui.a.p/dmabuf.c.o
+[351/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-block-export.c.o
+[352/1912] Compiling C object ui/libqemuui.a.p/cursor.c.o
+[353/1912] Compiling C object libblock.a.p/block_filter-compress.c.o
+[354/1912] Compiling C object ui/libqemuui.a.p/display-surface.c.o
+[355/1912] Compiling C object libqom.a.p/qom_object_interfaces.c.o
+[356/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-sockets.c.o
+[357/1912] Compiling C object ui/libqemuui.a.p/qemu-pixman.c.o
+[358/1912] Compiling C object libqom.a.p/qom_container.c.o
+[359/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-qom.c.o
+[360/1912] Compiling C object ui/libqemuui.a.p/cp437.c.o
+[361/1912] Compiling C object libblock.a.p/block_copy-on-read.c.o
+[362/1912] Compiling C object ui/libqemuui.a.p/keymaps.c.o
+[363/1912] Compiling C object libblock.a.p/block_dirty-bitmap.c.o
+[364/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-trace.c.o
+[365/1912] Compiling C object ui/libqemuui.a.p/clipboard.c.o
+[366/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands.c.o
+[367/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-trace.c.o
+[368/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-transaction.c.o
+[369/1912] Compiling C object libqom.a.p/qom_compat-properties.c.o
+[370/1912] Compiling C object libqom.a.p/qom_qom-qobject.c.o
+[371/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qom.c.o
+[372/1912] Compiling C object ui/libqemuui.a.p/vt100.c.o
+[373/1912] Compiling C object libevent-loop-base.a.p/event-loop-base.c.o
+[374/1912] Compiling C object libblock.a.p/block_crypto.c.o
+[375/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-qdev.c.o
+[376/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit.c.o
+[377/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-builtin-visit.c.o
+[378/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types.c.o
+[379/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-emit-events.c.o
+[380/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-introspect.c.o
+[381/1912] Compiling C object ui/libqemuui.a.p/console.c.o
+[382/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-virtio.c.o
+[383/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-yank.c.o
+[384/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-authz.c.o
+[385/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-block.c.o
+[386/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-authz.c.o
+[387/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-cryptodev.c.o
+[388/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-error.c.o
+[389/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-builtin-types.c.o
+[390/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-introspect.c.o
+[391/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-introspect.c.o
+[392/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-job.c.o
+[393/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_timer.c.o
+[394/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-block.c.o
+[395/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events.c.o
+[396/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-common.c.o
+[397/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-authz.c.o
+[398/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-block.c.o
+[399/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-vfio.c.o
+[400/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-stats.c.o
+[401/1912] Compiling C object libqemuutil.a.p/stubs_qmp-i386-xen.c.o
+[402/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-cxl.c.o
+[403/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-yank.c.o
+[404/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-init-commands.c.o
+[405/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-error.c.o
+[406/1912] Compiling C object libqemuutil.a.p/stubs_qmp-arm-gic.c.o
+[407/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-audio.c.o
+[408/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-virtio.c.o
+[409/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-sockets.c.o
+[410/1912] Compiling C object libqom.a.p/qom_object.c.o
+[411/1912] Compiling C object libsystem.a.p/stats_stats-qmp-cmds.c.o
+[412/1912] Compiling C object libqemuutil.a.p/stubs_qmp-cpu.c.o
+[413/1912] Compiling C object libqemuutil.a.p/stubs_qmp-i386-sgx.c.o
+[414/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-block-export.c.o
+[415/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-stats.c.o
+[416/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-block.c.o
+[417/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-audio.c.o
+[418/1912] Compiling C object libsystem.a.p/tcg_region.c.o
+[419/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-common.c.o
+[420/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-cxl.c.o
+[421/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-block-export.c.o
+[422/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-block-core.c.o
+[423/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-common.c.o
+[424/1912] Compiling C object libqemuutil.a.p/stubs_hotplug-stubs.c.o
+[425/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-virtio.c.o
+[426/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-block-core.c.o
+[427/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-char.c.o
+[428/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-char.c.o
+[429/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-control.c.o
+[430/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-compat.c.o
+[431/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-block-export.c.o
+[432/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-compat.c.o
+[433/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-common.c.o
+[434/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-compat.c.o
+[435/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-net.c.o
+[436/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-compat.c.o
+[437/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-control.c.o
+[438/1912] Compiling C object libqemuutil.a.p/semihosting_stubs-all.c.o
+[439/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-char.c.o
+[440/1912] Compiling C object libsystem.a.p/stats_stats-hmp-cmds.c.o
+[441/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-crypto.c.o
+[442/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-crypto.c.o
+[443/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-virtio.c.o
+[444/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-control.c.o
+[445/1912] Compiling C object libsystem.a.p/tcg_optimize.c.o
+[446/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-cxl.c.o
+[447/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-crypto.c.o
+[448/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_nvram.c.o
+[449/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-control.c.o
+[450/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-block-core.c.o
+[451/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-stats.c.o
+[452/1912] Compiling C object libqemuutil.a.p/hw_acpi_wdat-ich9-stub.c.o
+[453/1912] Compiling C object libsystem.a.p/tcg_tcg-op-vec.c.o
+[454/1912] Compiling C object libqemuutil.a.p/hw_acpi_ipmi-stub.c.o
+[455/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-dump.c.o
+[456/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-ebpf.c.o
+[457/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-cxl.c.o
+[458/1912] Compiling C object libqemuutil.a.p/hw_acpi_acpi-pci-hotplug-stub.c.o
+[459/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-crypto.c.o
+[460/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-dump.c.o
+[461/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-error.c.o
+[462/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-dump.c.o
+[463/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-ebpf.c.o
+[464/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-dump.c.o
+[465/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_sparc64.c.o
+[466/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-error.c.o
+[467/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_nvme.c.o
+[468/1912] Compiling C object libqemuutil.a.p/accel_stubs_hvf-stub.c.o
+[469/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-ebpf.c.o
+[470/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-job.c.o
+[471/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-introspect.c.o
+[472/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-job.c.o
+[473/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-machine-common.c.o
+[474/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-ebpf.c.o
+[475/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-util.c.o
+[476/1912] Compiling C object libqemuutil.a.p/stubs_replay.c.o
+[477/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-vfio.c.o
+[478/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-machine.c.o
+[479/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-job.c.o
+[480/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-vfio.c.o
+[481/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-qom.c.o
+[482/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-machine-s390x.c.o
+[483/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-machine-s390x.c.o
+[484/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-machine-common.c.o
+[485/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-machine.c.o
+[486/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-machine-common.c.o
+[487/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-migration.c.o
+[488/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-pragma.c.o
+[489/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-machine-s390x.c.o
+[490/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-pragma.c.o
+[491/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-pragma.c.o
+[492/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-misc-arm.c.o
+[493/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-machine.c.o
+[494/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-machine-s390x.c.o
+[495/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-migration.c.o
+[496/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-machine.c.o
+[497/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-net.c.o
+[498/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-misc.c.o
+[499/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-net.c.o
+[500/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-replay.c.o
+[501/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-pragma.c.o
+[502/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-replay.c.o
+[503/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-replay.c.o
+[504/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-misc.c.o
+[505/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-migration.c.o
+[506/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-replay.c.o
+[507/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-run-state.c.o
+[508/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-run-state.c.o
+[509/1912] Compiling C object libsystem.a.p/tcg_tcg.c.o
+[510/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-trace.c.o
+[511/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-run-state.c.o
+[512/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-stats.c.o
+[513/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-block-core.c.o
+[514/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-trace.c.o
+[515/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_nubus.c.o
+[516/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-sockets.c.o
+[517/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_sensor.c.o
+[518/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_ssi.c.o
+[519/1912] Compiling C object libqemuutil.a.p/stubs_qmp-i386-sev.c.o
+[520/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-transaction.c.o
+[521/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-qom.c.o
+[522/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_rtc.c.o
+[523/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_net_can.c.o
+[524/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-vfio.c.o
+[525/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-transaction.c.o
+[526/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_sh4.c.o
+[527/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_virtio.c.o
+[528/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_ufs.c.o
+[529/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-misc.c.o
+[530/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_tpm.c.o
+[531/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-accelerator.c.o
+[532/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-run-state.c.o
+[533/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-transaction.c.o
+[534/1912] Compiling C object libqemuutil.a.p/stubs_sysbus.c.o
+[535/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-yank.c.o
+[536/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-yank.c.o
+[537/1912] Compiling C object libqemuutil.a.p/semihosting_arm-compat-semi-stub.c.o
+[538/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-accelerator.c.o
+[539/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_uefi.c.o
+[540/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_sparc.c.o
+[541/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-acpi.c.o
+[542/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-qdev.c.o
+[543/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-misc.c.o
+[544/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-acpi-hest.c.o
+[545/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-sockets.c.o
+[546/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-acpi.c.o
+[547/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-migration.c.o
+[548/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-accelerator.c.o
+[549/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-acpi.c.o
+[550/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-net.c.o
+[551/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-accelerator.c.o
+[552/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-acpi-hest.c.o
+[553/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-acpi.c.o
+[554/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-cryptodev.c.o
+[555/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-acpi-hest.c.o
+[556/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-audio.c.o
+[557/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_9pfs.c.o
+[558/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-cryptodev.c.o
+[559/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-cryptodev.c.o
+[560/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-acpi-hest.c.o
+[561/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-pci.c.o
+[562/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-misc-arm.c.o
+[563/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-qdev.c.o
+[564/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-pci.c.o
+[565/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-pci.c.o
+[566/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-rocker.c.o
+[567/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-audio.c.o
+[568/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-misc-arm.c.o
+[569/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-rocker.c.o
+[570/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-pci.c.o
+[571/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-crypto.c.o
+[572/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-rocker.c.o
+[573/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-qdev.c.o
+[574/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-misc-i386.c.o
+[575/1912] Compiling C object libsystem.a.p/tcg_tcg-op-gvec.c.o
+[576/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-misc-arm.c.o
+[577/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-tpm.c.o
+[578/1912] Compiling C object libsystem.a.p/tcg_tcg-op-ldst.c.o
+[579/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-misc-i386.c.o
+[580/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-uefi.c.o
+[581/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-misc-i386.c.o
+[582/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-uefi.c.o
+[583/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_adc.c.o
+[584/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-root.c.o
+[585/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-tpm.c.o
+[586/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-rocker.c.o
+[587/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-ui.c.o
+[588/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-uefi.c.o
+[589/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-monitor.c.o
+[590/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-gdbstub.c.o
+[591/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-nbd.c.o
+[592/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-uefi.c.o
+[593/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-tpm.c.o
+[594/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-block.c.o
+[595/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-authz.c.o
+[596/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-backends.c.o
+[597/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-ui.c.o
+[598/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi.c.o
+[599/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-scsi.c.o
+[600/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_acpi.c.o
+[601/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-ui.c.o
+[602/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-accel_hvf.c.o
+[603/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-tools_qemu_vnc.c.o
+[604/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-misc-i386.c.o
+[605/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-accel_kvm.c.o
+[606/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-tpm.c.o
+[607/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-accel_mshv.c.o
+[608/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-chardev.c.o
+[609/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-backends_tpm.c.o
+[610/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_arm.c.o
+[611/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-accel_nitro.c.o
+[612/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-qom.c.o
+[613/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-ebpf.c.o
+[614/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_block.c.o
+[615/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-io.c.o
+[616/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_hexagon.c.o
+[617/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_char.c.o
+[618/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-audio.c.o
+[619/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_fsi.c.o
+[620/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_isa.c.o
+[621/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_dma.c.o
+[622/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_i386_kvm.c.o
+[623/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_i3c.c.o
+[624/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_alpha.c.o
+[625/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_audio.c.o
+[626/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_intc.c.o
+[627/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_input.c.o
+[628/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_i386.c.o
+[629/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_mem.c.o
+[630/1912] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-ui.c.o
+[631/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_display.c.o
+[632/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_misc_macio.c.o
+[633/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_nitro.c.o
+[634/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_i386_xen.c.o
+[635/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_riscv.c.o
+[636/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_hyperv.c.o
+[637/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_ide.c.o
+[638/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_ppc.c.o
+[639/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_net.c.o
+[640/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_mips.c.o
+[641/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_i2c.c.o
+[642/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_sd.c.o
+[643/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_s390x.c.o
+[644/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_misc.c.o
+[645/1912] Compiling C object libqemuutil.a.p/stubs_kvm.c.o
+[646/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_vmapple.c.o
+[647/1912] Compiling C object libqemuutil.a.p/stubs_xen-hw-stub.c.o
+[648/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_pci.c.o
+[649/1912] Compiling C object libqemuutil.a.p/fsdev_qemu-fsdev-dummy.c.o
+[650/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_vfio.c.o
+[651/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_pci_host.c.o
+[652/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-net.c.o
+[653/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_watchdog.c.o
+[654/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_core.c.o
+[655/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_usb.c.o
+[656/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_vfio_user.c.o
+[657/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-system.c.o
+[658/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-migration.c.o
+[659/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-ui.c.o
+[660/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_i386.c.o
+[661/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_scsi.c.o
+[662/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-accel_tcg.c.o
+[663/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_arm.c.o
+[664/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_i386_kvm.c.o
+[665/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_i386_whpx.c.o
+[666/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_s390x.c.o
+[667/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-replay.c.o
+[668/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_gpio.c.o
+[669/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_xen.c.o
+[670/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_s390x_kvm.c.o
+[671/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_remote.c.o
+[672/1912] Compiling C object libqemuutil.a.p/stubs_hmp-cmds-hw-s390x.c.o
+[673/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_sparc.c.o
+[674/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_block_export_trace_events.c.o
+[675/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_net_trace_events.c.o
+[676/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_authz_trace_events.c.o
+[677/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_loongarch.c.o
+[678/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_hppa.c.o
+[679/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_arm_hvf.c.o
+[680/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_mips_tcg.c.o
+[681/1912] Compiling C object libqemuutil.a.p/stubs_hmp-cmds-target-i386.c.o
+[682/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_arm_tcg.c.o
+[683/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_cxl_trace_events.c.o
+[684/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_char_trace_events.c.o
+[685/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_ppc.c.o
+[686/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_common_trace_events.c.o
+[687/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_crypto_trace_events.c.o
+[688/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_error_trace_events.c.o
+[689/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_ebpf_trace_events.c.o
+[690/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_riscv.c.o
+[691/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_block_core_trace_events.c.o
+[692/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_block_trace_events.c.o
+[693/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_job_trace_events.c.o
+[694/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_machine_common_trace_events.c.o
+[695/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_machine_trace_events.c.o
+[696/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_migration_trace_events.c.o
+[697/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_misc_trace_events.c.o
+[698/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_pragma_trace_events.c.o
+[699/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_dump_trace_events.c.o
+[700/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_compat_trace_events.c.o
+[701/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_run_state_trace_events.c.o
+[702/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_control_trace_events.c.o
+[703/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_stats_trace_events.c.o
+[704/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_sockets_trace_events.c.o
+[705/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_vfio_trace_events.c.o
+[706/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_virtio_trace_events.c.o
+[707/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_audio_trace_events.c.o
+[708/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_yank_trace_events.c.o
+[709/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_qom_trace_events.c.o
+[710/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_introspect_trace_events.c.o
+[711/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_machine_s390x_trace_events.c.o
+[712/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_replay_trace_events.c.o
+[713/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_cryptodev_trace_events.c.o
+[714/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_qdev_trace_events.c.o
+[715/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_acpi_hest_trace_events.c.o
+[716/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_rocker_trace_events.c.o
+[717/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_transaction_trace_events.c.o
+[718/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_misc_arm_trace_events.c.o
+[719/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_uefi_trace_events.c.o
+[720/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_trace_trace_events.c.o
+[721/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_acpi_trace_events.c.o
+[722/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_misc_i386_trace_events.c.o
+[723/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_accelerator_trace_events.c.o
+[724/1912] Compiling C object libqemuutil.a.p/qapi_opts-visitor.c.o
+[725/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_pci_trace_events.c.o
+[726/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_ui_trace_events.c.o
+[727/1912] Compiling C object libqemuutil.a.p/qapi_qapi-dealloc-visitor.c.o
+[728/1912] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_tpm_trace_events.c.o
+[729/1912] Compiling C object libqemuutil.a.p/qapi_qobject-output-visitor.c.o
+[730/1912] Compiling C object libqemuutil.a.p/qapi_qapi-forward-visitor.c.o
+[731/1912] Compiling C object libqemuutil.a.p/qapi_qapi-clone-visitor.c.o
+[732/1912] Compiling C object libqemuutil.a.p/qobject_qnull.c.o
+[733/1912] Compiling C object libqemuutil.a.p/qapi_qmp-event.c.o
+[734/1912] Compiling C object libqemuutil.a.p/qapi_qapi-util.c.o
+[735/1912] Compiling C object libqemuutil.a.p/qapi_qapi-visit-core.c.o
+[736/1912] Compiling C object libqemuutil.a.p/qapi_qapi-type-helpers.c.o
+[737/1912] Compiling C object libqemuutil.a.p/qapi_string-input-visitor.c.o
+[738/1912] Compiling C object libqemuutil.a.p/util_osdep.c.o
+[739/1912] Compiling C object libqemuutil.a.p/qobject_qstring.c.o
+[740/1912] Compiling C object libqemuutil.a.p/qobject_json-parser.c.o
+[741/1912] Compiling C object libqemuutil.a.p/qobject_qbool.c.o
+[742/1912] Compiling C object libqemuutil.a.p/qapi_string-output-visitor.c.o
+[743/1912] Compiling C object libqemuutil.a.p/qobject_qnum.c.o
+[744/1912] Compiling C object libqemuutil.a.p/qobject_json-streamer.c.o
+[745/1912] Compiling C object libqemuutil.a.p/qapi_qobject-input-visitor.c.o
+[746/1912] Compiling C object libqemuutil.a.p/qapi_qmp-dispatch.c.o
+[747/1912] Compiling C object libqemuutil.a.p/qapi_qmp-registry.c.o
+[748/1912] Compiling C object libqemuutil.a.p/qobject_json-lexer.c.o
+[749/1912] Compiling C object libqemuutil.a.p/util_fdmon-poll.c.o
+[750/1912] Compiling C object libqemuutil.a.p/qobject_qlist.c.o
+[751/1912] Compiling C object libqemuutil.a.p/qobject_qlit.c.o
+[752/1912] Compiling C object libqemuutil.a.p/qobject_qobject.c.o
+[753/1912] Compiling C object libqemuutil.a.p/qobject_qjson.c.o
+[754/1912] Compiling C object libqemuutil.a.p/qobject_json-writer.c.o
+[755/1912] Compiling C object libqemuutil.a.p/util_qemu-timer-common.c.o
+[756/1912] Compiling C object libqemuutil.a.p/util_unicode.c.o
+[757/1912] Compiling C object libqemuutil.a.p/qobject_qdict.c.o
+[758/1912] Compiling C object libqemuutil.a.p/qobject_block-qdict.c.o
+[759/1912] Compiling C object libqemuutil.a.p/util_compatfd.c.o
+[760/1912] Compiling C object libqemuutil.a.p/util_mmap-alloc.c.o
+[761/1912] Compiling C object libqemuutil.a.p/util_fdmon-epoll.c.o
+[762/1912] Compiling C object libqemuutil.a.p/util_hexdump.c.o
+[763/1912] Compiling C object libqemuutil.a.p/util_event.c.o
+[764/1912] Compiling C object libqemuutil.a.p/util_module.c.o
+[765/1912] Compiling C object libqemuutil.a.p/util_event_notifier-posix.c.o
+[766/1912] Compiling C object libqemuutil.a.p/util_memfd.c.o
+[767/1912] Compiling C object libqemuutil.a.p/util_thread-context.c.o
+[768/1912] Compiling C object libqemuutil.a.p/util_drm.c.o
+[769/1912] Compiling C object libqemuutil.a.p/util_defer-call.c.o
+[770/1912] Compiling C object libqemuutil.a.p/util_datadir.c.o
+[771/1912] Compiling C object libqemuutil.a.p/util_coroutine-ucontext.c.o
+[772/1912] Compiling C object libqemuutil.a.p/util_envlist.c.o
+[773/1912] Compiling C object libqemuutil.a.p/util_path.c.o
+[774/1912] Compiling C object libqemuutil.a.p/util_cacheflush.c.o
+[775/1912] Compiling C object libqemuutil.a.p/util_aio-posix.c.o
+[776/1912] Compiling C object libqemuutil.a.p/util_cutils.c.o
+[777/1912] Compiling C object libqemuutil.a.p/util_host-utils.c.o
+[778/1912] Compiling C object libqemuutil.a.p/util_qtree.c.o
+[779/1912] Compiling C object libqemuutil.a.p/util_bitops.c.o
+[780/1912] Compiling C object libqemuutil.a.p/util_crc32c.c.o
+[781/1912] Compiling C object libqemuutil.a.p/util_qemu-thread-posix.c.o
+[782/1912] Compiling C object libqemuutil.a.p/util_fifo8.c.o
+[783/1912] Compiling C object libqemuutil.a.p/util_qemu-print.c.o
+[784/1912] Compiling C object libqemuutil.a.p/util_notify.c.o
+[785/1912] Compiling C object libqemuutil.a.p/util_qemu-progress.c.o
+[786/1912] Compiling C object libqemuutil.a.p/util_qemu-config.c.o
+[787/1912] Compiling C object libqemuutil.a.p/util_id.c.o
+[788/1912] Compiling C object libqemuutil.a.p/util_getauxval.c.o
+[789/1912] Compiling C object libqemuutil.a.p/util_oslib-posix.c.o
+[790/1912] Compiling C object libqemuutil.a.p/util_error.c.o
+[791/1912] Compiling C object libqemuutil.a.p/util_crc32.c.o
+[792/1912] Compiling C object libqemuutil.a.p/util_uuid.c.o
+[793/1912] Compiling C object libqemuutil.a.p/util_bitmap.c.o
+[794/1912] Compiling C object libqemuutil.a.p/util_keyval.c.o
+[795/1912] Compiling C object libqemuutil.a.p/util_int128.c.o
+[796/1912] Compiling C object libqemuutil.a.p/util_error-report.c.o
+[797/1912] Compiling C object libqemuutil.a.p/util_reserved-region.c.o
+[798/1912] Compiling C object libqemuutil.a.p/util_systemd.c.o
+[799/1912] Compiling C object libqemuutil.a.p/util_transactions.c.o
+[800/1912] Compiling C object libqemuutil.a.p/util_log.c.o
+[801/1912] Compiling C object libqemuutil.a.p/util_memalign.c.o
+[802/1912] Compiling C object libqemuutil.a.p/util_rcu.c.o
+[803/1912] Compiling C object libqemuutil.a.p/util_lockcnt.c.o
+[804/1912] Compiling C object libqemuutil.a.p/util_crc-ccitt.c.o
+[805/1912] Compiling C object libqemuutil.a.p/util_guest-random.c.o
+[806/1912] Compiling C object libqemuutil.a.p/util_dbus.c.o
+[807/1912] Compiling C object libqemuutil.a.p/util_qsp.c.o
+[808/1912] Compiling C object libqemuutil.a.p/util_qemu-coroutine-io.c.o
+[809/1912] Compiling C object libqemuutil.a.p/util_range.c.o
+[810/1912] Compiling C object libqemuutil.a.p/util_base64.c.o
+[811/1912] Compiling C object libqemuutil.a.p/util_qemu-option.c.o
+[812/1912] Compiling C object libqemuutil.a.p/util_qemu-coroutine.c.o
+[813/1912] Compiling C object libqemuutil.a.p/util_qdist.c.o
+[814/1912] Compiling C object libqemuutil.a.p/util_aiocb.c.o
+[815/1912] Compiling C object libqemuutil.a.p/util_qemu-coroutine-lock.c.o
+[816/1912] Compiling C object libqemuutil.a.p/util_interval-tree.c.o
+[817/1912] Compiling C object libqemuutil.a.p/util_userfaultfd.c.o
+[818/1912] Compiling C object libqemuutil.a.p/util_thread-pool.c.o
+[819/1912] Compiling C object libqemuutil.a.p/util_main-loop.c.o
+[820/1912] Compiling C object libqemuutil.a.p/util_aio-wait.c.o
+[821/1912] Compiling C object libqemuutil.a.p/util_buffer.c.o
+[822/1912] Compiling C object libqemuutil.a.p/util_qemu-co-timeout.c.o
+[823/1912] Compiling C object libqemuutil.a.p/util_iova-tree.c.o
+[824/1912] Compiling C object libqemuutil.a.p/util_qemu-coroutine-sleep.c.o
+[825/1912] Compiling C object libqemuutil.a.p/util_qht.c.o
+[826/1912] Compiling C object libqemuutil.a.p/util_qemu-timer.c.o
+[827/1912] Compiling C object libqemuutil.a.p/util_block-helpers.c.o
+[828/1912] Compiling C object libqemuutil.a.p/util_timed-average.c.o
+[829/1912] Compiling C object libqemuutil.a.p/util_readline.c.o
+[830/1912] Compiling C object libqemuutil.a.p/util_iov.c.o
+[831/1912] Compiling C object libqemuutil.a.p/util_filemonitor-inotify.c.o
+[832/1912] Compiling C object libqemuutil.a.p/util_chardev_open.c.o
+[833/1912] Compiling C object libqemuutil.a.p/util_nvdimm-utils.c.o
+[834/1912] Compiling C object libqemuutil.a.p/util_qemu-co-shared-resource.c.o
+[835/1912] Compiling C object libqemuutil.a.p/util_async.c.o
+[836/1912] Compiling C object libqemuutil.a.p/util_bufferiszero.c.o
+[837/1912] Compiling C object libqemuutil.a.p/crypto_init.c.o
+[838/1912] Compiling C object libqemuutil.a.p/crypto_sm4.c.o
+[839/1912] Compiling C object libqemuutil.a.p/util_cpuinfo-i386.c.o
+[840/1912] Compiling C object libqemuutil.a.p/stubs_iothread-lock.c.o
+[841/1912] Compiling C object libqemuutil.a.p/stubs_is-daemonized.c.o
+[842/1912] Compiling C object libqemuutil.a.p/stubs_cpu-get-clock.c.o
+[843/1912] Compiling C object libqemuutil.a.p/stubs_fdset.c.o
+[844/1912] Compiling C object libqemuutil.a.p/stubs_replay-mode.c.o
+[845/1912] Compiling C object libqemuutil.a.p/util_throttle.c.o
+[846/1912] Compiling C object libqemuutil.a.p/crypto_random-platform.c.o
+[847/1912] Compiling C object libqemuutil.a.p/stubs_blk-commit-all.c.o
+[848/1912] Compiling C object libqemuutil.a.p/stubs_bdrv-next-monitor-owned.c.o
+[849/1912] Compiling C object libqemuutil.a.p/stubs_trace-control.c.o
+[850/1912] Compiling C object libqemuutil.a.p/util_yank.c.o
+[851/1912] Compiling C object libqemuutil.a.p/util_vhost-user-server.c.o
+[852/1912] Compiling C object libqemuutil.a.p/stubs_migr-blocker.c.o
+[853/1912] Compiling C object libqemuutil.a.p/crypto_clmul.c.o
+[854/1912] Compiling C object libqemuutil.a.p/trace_qmp.c.o
+[855/1912] Compiling C object libqemuutil.a.p/util_hbitmap.c.o
+[856/1912] Compiling C object libqemuutil.a.p/stubs_change-state-handler.c.o
+[857/1912] Compiling C object libqemuutil.a.p/stubs_blk-exp-close-all.c.o
+[858/1912] Compiling C object libqemuutil.a.p/trace_control.c.o
+[859/1912] Compiling C object libqemuutil.a.p/stubs_physmem.c.o
+[860/1912] Compiling C object libqemuutil.a.p/stubs_ram-block.c.o
+[861/1912] Compiling C object libqemuutil.a.p/stubs_qmp-command-available.c.o
+[862/1912] Compiling C object libqemuutil.a.p/stubs_iothread-lock-block.c.o
+[863/1912] Compiling C object libqemuutil.a.p/stubs_monitor-core.c.o
+[864/1912] Compiling C object libqemuutil.a.p/stubs_runstate-check.c.o
+[865/1912] Compiling C object libqemuutil.a.p/stubs_get-vm-name.c.o
+[866/1912] Compiling C object libqemuutil.a.p/util_qemu-sockets.c.o
+[867/1912] Compiling C object libqemuutil.a.p/stubs_icount.c.o
+[868/1912] Compiling C object libqemuutil.a.p/stubs_graph-lock.c.o
+[869/1912] Compiling C object libqemuutil.a.p/stubs_blockdev-close-all-bdrv-states.c.o
+[870/1912] Compiling C object libqemuutil.a.p/crypto_aes.c.o
+[871/1912] Compiling C object libqemuutil.a.p/stubs_qmp-quit.c.o
+[872/1912] Compiling C object libqemuutil.a.p/stubs_monitor-internal.c.o
+[873/1912] Compiling C object libqemuutil.a.p/stubs_cpus-queue.c.o
+[874/1912] Compiling C object libqemuutil.a.p/stubs_dump.c.o
+[875/1912] Compiling C object libqemuutil.a.p/stubs_uuid.c.o
+[876/1912] Compiling C object libqemuutil.a.p/stubs_win32-kbd-hook.c.o
+[877/1912] Compiling C object libqemuutil.a.p/stubs_cpus-virtual-clock.c.o
+[878/1912] Compiling C object libcommon.a.p/meson-generated_.._gdbstub_gdbstub-xml.c.o
+[879/1912] Compiling C object libqemuutil.a.p/stubs_qmp-i386-rtc.c.o
+[880/1912] Compiling C object libqemuutil.a.p/util_vfio-helpers.c.o
+[881/1912] Compiling C object libqemuutil.a.p/stubs_qemu-timer-notify-cb.c.o
+[882/1912] Compiling C object libqemuutil.a.p/stubs_qmp-cpu-s390x-kvm.c.o
+[883/1912] Compiling C object libqemuutil.a.p/stubs_async-run-on-cpu.c.o
+[884/1912] Compiling C object libqemuutil.a.p/stubs_qtest.c.o
+[885/1912] Compiling C object libqemuutil.a.p/stubs_vm-stop.c.o
+[886/1912] Compiling C object libsystem.a.p/hw_uefi_var-service-siglist.c.o
+[887/1912] Compiling C object libqemuutil.a.p/stubs_hmp-cmd-info_mem.c.o
+[888/1912] Compiling C object libqemuutil.a.p/semihosting_stubs-system.c.o
+[889/1912] Compiling C object libqemuutil.a.p/stubs_vmstate.c.o
+[890/1912] Compiling C object libqemuutil.a.p/stubs_fw_cfg.c.o
+[891/1912] Compiling C object libqemuutil.a.p/stubs_qmp-cpu-s390x.c.o
+[892/1912] Compiling C object libqemuutil.a.p/stubs_replay-tools.c.o
+[893/1912] Compiling C object libqemuutil.a.p/stubs_cmos.c.o
+[894/1912] Compiling C object libcommon.a.p/plugins_loader.c.o
+[895/1912] Compiling C object libqemuutil.a.p/accel_stubs_nitro-stub.c.o
+[896/1912] Compiling C object libsystem.a.p/replay_replay-debugging.c.o
+[897/1912] Compiling C object libqemuutil.a.p/stubs_hmp-cmd-info_tlb.c.o
+[898/1912] Compiling C object libqemuutil.a.p/stubs_hmp-cmd-info_sev.c.o
+[899/1912] Compiling C object libsystem.a.p/ebpf_ebpf_rss-stub.c.o
+[900/1912] Compiling C object libqemuutil.a.p/accel_stubs_nvmm-stub.c.o
+[901/1912] Compiling C object libqemuutil.a.p/net_vhost-user-stub.c.o
+[902/1912] Compiling C object libqemuutil.a.p/accel_stubs_whpx-stub.c.o
+[903/1912] Compiling C object libqemuutil.a.p/accel_stubs_xen-stub.c.o
+[904/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_arch_dump.c.o
+[905/1912] Compiling C object libqemuutil.a.p/migration_vfio-stub.c.o
+[906/1912] Compiling C object libcommon.a.p/disas_disas-host.c.o
+[907/1912] Compiling C object libqemuutil.a.p/hw_arm_smmuv3-accel-stubs.c.o
+[908/1912] Compiling C object libsystem.a.p/plugins_api.c.o
+[909/1912] Compiling C object libqemuutil.a.p/hw_acpi_ghes-stub.c.o
+[910/1912] Compiling C object libqemuutil.a.p/hw_acpi_acpi-mem-hotplug-stub.c.o
+[911/1912] Compiling C object libcommon.a.p/disas_capstone.c.o
+[912/1912] Compiling C object libqemuutil.a.p/accel_stubs_kvm-stub.c.o
+[913/1912] Compiling C object libqemuutil.a.p/net_vhost-vdpa-stub.c.o
+[914/1912] Compiling C object libqemuutil.a.p/hw_acpi_ghes_cper_stub.c.o
+[915/1912] Compiling C object libqemuutil.a.p/hw_s390x_s390-pci-vfio-stubs.c.o
+[916/1912] Compiling C object libqemuutil.a.p/hw_i386_sgx-hmp-stub.c.o
+[917/1912] Compiling C object libqemuutil.a.p/accel_stubs_mshv-stub.c.o
+[918/1912] Compiling C object libqemuutil.a.p/hw_acpi_pci-bridge-stub.c.o
+[919/1912] Compiling C object libqemuutil.a.p/hw_acpi_cxl-stub.c.o
+[920/1912] Compiling C object libqemuutil.a.p/hw_acpi_acpi-stub.c.o
+[921/1912] Compiling C object libqemuutil.a.p/hw_arm_tegra241-cmdqv-stubs.c.o
+[922/1912] Compiling C object libqemuutil.a.p/hw_display_acpi-vga-stub.c.o
+[923/1912] Compiling C object libqemuutil.a.p/hw_mem_cxl_type3_stubs.c.o
+[924/1912] Compiling C object libqemuutil.a.p/hw_acpi_wdat-gwdt-stub.c.o
+[925/1912] Compiling C object libqemuutil.a.p/hw_acpi_acpi-nvdimm-stub.c.o
+[926/1912] Compiling C object libqemuutil.a.p/hw_i386_kvm_xen-stubs.c.o
+[927/1912] Compiling C object libqemuutil.a.p/hw_acpi_acpi-x86-stub.c.o
+[928/1912] Compiling C object libqemuutil.a.p/hw_virtio_virtio-md-stubs.c.o
+[929/1912] Compiling C object libqemuutil.a.p/hw_mem_memory-device-stubs.c.o
+[930/1912] Compiling C object libqemuutil.a.p/hw_intc_arm_gicv3_hvf_stub.c.o
+[931/1912] Compiling C object libqemuutil.a.p/hw_acpi_aml-build-stub.c.o
+[932/1912] Compiling C object libqemuutil.a.p/hw_misc_mos6522-stub.c.o
+[933/1912] Compiling C object libqemuutil.a.p/hw_display_ramfb-stubs.c.o
+[934/1912] Compiling C object libqemuutil.a.p/hw_acpi_acpi-cpu-hotplug-stub.c.o
+[935/1912] Compiling C object libqemuutil.a.p/hw_smbios_smbios-stub.c.o
+[936/1912] Compiling C object libqemuutil.a.p/hw_smbios_smbios_legacy_stub.c.o
+[937/1912] Compiling C object libqemuutil.a.p/hw_pci_pci-stub.c.o
+[938/1912] Compiling C object libqemuutil.a.p/hw_virtio_vhost-stub.c.o
+[939/1912] Compiling C object libqemuutil.a.p/hw_smbios_smbios_type_38-stub.c.o
+[940/1912] Compiling C object libqemuutil.a.p/hw_net_rocker_rocker-stubs.c.o
+[941/1912] Compiling C object libqemuutil.a.p/hw_usb_bus-stub.c.o
+[942/1912] Compiling C object libqemuutil.a.p/hw_virtio_virtio-stub.c.o
+[943/1912] Compiling C object libqemuutil.a.p/hw_vfio_iommufd-stubs.c.o
+[944/1912] Compiling C object libqemuutil.a.p/hw_net_vhost_net-stub.c.o
+[945/1912] Compiling C object libauthz.a.p/authz_base.c.o
+[946/1912] Compiling C object libqemuutil.a.p/hw_virtio_vhost-user-stub.c.o
+[947/1912] Compiling C object libcrypto.a.p/crypto_tlscredsx509.c.o
+[948/1912] Compiling C object libcrypto.a.p/crypto_akcipher.c.o
+[949/1912] Compiling C object libauthz.a.p/authz_simple.c.o
+[950/1912] Compiling C object libqemuutil.a.p/hw_vfio_kvm-stubs.c.o
+[951/1912] Compiling C object libqemuutil.a.p/hw_cxl_cxl-host-stubs.c.o
+[952/1912] Compiling C object libcrypto.a.p/crypto_afsplit.c.o
+[953/1912] Compiling C object libcrypto.a.p/crypto_ivgen.c.o
+[954/1912] Compiling C object libcrypto.a.p/crypto_block.c.o
+[955/1912] Compiling C object libcrypto.a.p/crypto_hmac.c.o
+[956/1912] Compiling C object libcrypto.a.p/crypto_ivgen-essiv.c.o
+[957/1912] Compiling C object libcrypto.a.p/crypto_block-qcow.c.o
+[958/1912] Compiling C object libauthz.a.p/authz_list.c.o
+[959/1912] Compiling C object libqemuutil.a.p/hw_vfio_igd-stubs.c.o
+[960/1912] Compiling C object libcrypto.a.p/crypto_ivgen-plain64.c.o
+[961/1912] Compiling C object libcrypto.a.p/crypto_cipher.c.o
+[962/1912] Compiling C object libauthz.a.p/authz_listfile.c.o
+[963/1912] Compiling C object libcrypto.a.p/crypto_hash.c.o
+[964/1912] Compiling C object libcrypto.a.p/crypto_der.c.o
+[965/1912] Compiling C object libcrypto.a.p/crypto_secret_common.c.o
+[966/1912] Compiling C object libcrypto.a.p/crypto_ivgen-plain.c.o
+[967/1912] Compiling C object libcrypto.a.p/crypto_secret.c.o
+[968/1912] Compiling C object libcrypto.a.p/crypto_pbkdf.c.o
+[969/1912] Compiling C object libio.a.p/io_channel-buffer.c.o
+[970/1912] Compiling C object libcrypto.a.p/crypto_tlscredsanon.c.o
+[971/1912] Compiling C object libcrypto.a.p/crypto_tlssession.c.o
+[972/1912] Compiling C object libcrypto.a.p/crypto_hmac-glib.c.o
+[973/1912] Compiling C object libcrypto.a.p/crypto_tlscreds.c.o
+[974/1912] Compiling C object libcrypto.a.p/crypto_pbkdf-stub.c.o
+[975/1912] Compiling C object libcrypto.a.p/crypto_hash-glib.c.o
+[976/1912] Compiling C object libio.a.p/io_channel-null.c.o
+[977/1912] Compiling C object libcrypto.a.p/crypto_tlscredspsk.c.o
+[978/1912] Compiling C object libcrypto.a.p/crypto_rsakey.c.o
+[979/1912] Compiling C object libio.a.p/io_channel-util.c.o
+[980/1912] Linking static target libqemuutil.a
+[981/1912] Compiling C object libio.a.p/io_channel-watch.c.o
+[982/1912] Compiling C object libio.a.p/io_channel-command.c.o
+[983/1912] Compiling C object libio.a.p/io_channel-tls.c.o
+[984/1912] Compiling C object libcrypto.a.p/crypto_secret_keyring.c.o
+[985/1912] Compiling C object libio.a.p/io_task.c.o
+[986/1912] Compiling C object libio.a.p/io_channel-socket.c.o
+[987/1912] Compiling C object libio.a.p/io_channel-file.c.o
+[988/1912] Compiling C object libcrypto.a.p/crypto_block-luks.c.o
+[989/1912] Compiling C object libio.a.p/io_channel-websock.c.o
+[990/1912] Compiling C object libio.a.p/io_dns-resolver.c.o
+[991/1912] Compiling C object libmigration.a.p/migration_yank_functions.c.o
+[992/1912] Compiling C object libmigration.a.p/migration_page_cache.c.o
+[993/1912] Compiling C object libmigration.a.p/migration_migration-stats.c.o
+[994/1912] Compiling C object libmigration.a.p/migration_vmstate.c.o
+[995/1912] Compiling C object libmigration.a.p/migration_vmstate-types.c.o
+[996/1912] Compiling C object libblockdev.a.p/block_export_export.c.o
+[997/1912] Compiling C object libio.a.p/io_net-listener.c.o
+[998/1912] Compiling C object libio.a.p/io_channel.c.o
+[999/1912] Compiling C object libmigration.a.p/migration_qemu-file.c.o
+[1000/1912] Compiling C object libblockdev.a.p/block_export_virtio-blk-handler.c.o
+[1001/1912] Compiling C object libblock.a.p/scsi_utils.c.o
+[1002/1912] Compiling C object libblock.a.p/replication.c.o
+[1003/1912] Compiling C object libblock.a.p/nbd_common.c.o
+[1004/1912] Compiling C object libblock.a.p/scsi_pr-manager.c.o
+[1005/1912] Compiling C object libblock.a.p/job.c.o
+[1006/1912] Compiling C object libblock.a.p/block_backup.c.o
+[1007/1912] Compiling C object libblock.a.p/block_graph-lock.c.o
+[1008/1912] Compiling C object libblock.a.p/block_accounting.c.o
+[1009/1912] Compiling C object libblock.a.p/nbd_client-connection.c.o
+[1010/1912] Compiling C object libblock.a.p/blockjob.c.o
+[1011/1912] Compiling C object libblock.a.p/block_blklogwrites.c.o
+[1012/1912] Compiling C object libblock.a.p/block_aio_task.c.o
+[1013/1912] Compiling C object libblock.a.p/block_amend.c.o
+[1014/1912] Compiling C object libmigration.a.p/migration_xbzrle.c.o
+[1015/1912] Compiling C object libblock.a.p/block_blkverify.c.o
+[1016/1912] Compiling C object libblock.a.p/scsi_pr-manager-helper.c.o
+[1017/1912] Compiling C object libblock.a.p/qemu-io-cmds.c.o
+[1018/1912] Compiling C object libblock.a.p/block_commit.c.o
+[1019/1912] Compiling C object libblock.a.p/block_copy-before-write.c.o
+[1020/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_kvm-cpu.c.o
+[1021/1912] Compiling C object libblock.a.p/block_block-copy.c.o
+[1022/1912] Compiling C object libblock.a.p/block_create.c.o
+[1023/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_tdx-quote-generator.c.o
+[1024/1912] Compiling C object libblock.a.p/nbd_client.c.o
+[1025/1912] Compiling C object libblock.a.p/block_blkdebug.c.o
+[1026/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_hyperv.c.o
+[1027/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_vmsr_energy.c.o
+[1028/1912] Compiling C object libblock.a.p/block_null.c.o
+[1029/1912] Compiling C object libblock.a.p/block_mirror.c.o
+[1030/1912] Compiling C object libblock.a.p/block_preallocate.c.o
+[1031/1912] Compiling C object libblock.a.p/block_progress_meter.c.o
+[1032/1912] Compiling C object libblock.a.p/meson-generated_.._block_block-gen.c.o
+[1033/1912] Compiling C object libblock.a.p/block_qapi.c.o
+[1034/1912] Compiling C object libblock.a.p/block_qcow2-threads.c.o
+[1035/1912] Compiling C object libblock.a.p/block_nbd.c.o
+[1036/1912] Compiling C object libblock.a.p/block_reqlist.c.o
+[1037/1912] Compiling C object libblock.a.p/block_qcow2-cache.c.o
+[1038/1912] Compiling C object libblock.a.p/block_qcow2-snapshot.c.o
+[1039/1912] Compiling C object libblock.a.p/block_snapshot-access.c.o
+[1040/1912] Compiling C object libblock.a.p/block_throttle.c.o
+[1041/1912] Compiling C object libblock.a.p/block_write-threshold.c.o
+[1042/1912] Compiling C object libblock.a.p/block_snapshot.c.o
+[1043/1912] Compiling C object libblock.a.p/block_qcow2-bitmap.c.o
+[1044/1912] Compiling C object libblock.a.p/block_raw-format.c.o
+[1045/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_xen-emu.c.o
+[1046/1912] Compiling C object libblock.a.p/block_vhdx-endian.c.o
+[1047/1912] Compiling C object libblock.a.p/block_io.c.o
+[1048/1912] Compiling C object libblock.a.p/block_quorum.c.o
+[1049/1912] Compiling C object libblock.a.p/block_qcow.c.o
+[1050/1912] Compiling C object libblock.a.p/block_vhdx-log.c.o
+[1051/1912] Compiling C object libblock.a.p/block_cloop.c.o
+[1052/1912] Compiling C object libblock.a.p/block_throttle-groups.c.o
+[1053/1912] Compiling C object libblock.a.p/block_vdi.c.o
+[1054/1912] Compiling C object libblock.a.p/block_qcow2-refcount.c.o
+[1055/1912] Compiling C object libblock.a.p/block_bochs.c.o
+[1056/1912] Compiling C object libblock.a.p/block_qcow2-cluster.c.o
+[1057/1912] Compiling C object libblock.a.p/block_block-backend.c.o
+[1058/1912] Compiling C object libblock.a.p/block_qed-cluster.c.o
+[1059/1912] Compiling C object libblock.a.p/block_qed-check.c.o
+[1060/1912] Compiling C object libblock.a.p/block_dmg.c.o
+[1061/1912] Compiling C object libblock.a.p/block_vpc.c.o
+[1062/1912] Compiling C object libblock.a.p/block_qed-l2-cache.c.o
+[1063/1912] Compiling C object libblock.a.p/block_stream.c.o
+[1064/1912] Compiling C object libblock.a.p/block_qed-table.c.o
+[1065/1912] Compiling C object libblock.a.p/block_vhdx.c.o
+[1066/1912] Compiling C object libblock.a.p/block_replication.c.o
+[1067/1912] Compiling C object libblock.a.p/block_parallels-ext.c.o
+[1068/1912] Compiling C object libblock.a.p/block_parallels.c.o
+[1069/1912] Compiling C object libblock.a.p/block_qed.c.o
+[1070/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_kvm.c.o
+[1071/1912] Compiling C object libblockdev.a.p/block_export_vhost-user-blk-server.c.o
+[1072/1912] Compiling C object libblockdev.a.p/block_export_vduse-blk.c.o
+[1073/1912] Compiling C object libblock.a.p/block.c.o
+[1074/1912] Compiling C object libchardev.a.p/chardev_char-file.c.o
+[1075/1912] Compiling C object libblock.a.p/block_monitor_bitmap-qmp-cmds.c.o
+[1076/1912] Compiling C object libblockdev.a.p/job-qmp.c.o
+[1077/1912] Compiling C object libqmp.a.p/qom_qom-qmp-cmds.c.o
+[1078/1912] Compiling C object libblock.a.p/block_nvme.c.o
+[1079/1912] Compiling C object libblockdev.a.p/iothread.c.o
+[1080/1912] Compiling C object libblockdev.a.p/os-posix.c.o
+[1081/1912] Compiling C object libhwcore.a.p/hw_core_gpio.c.o
+[1082/1912] Compiling C object libchardev.a.p/chardev_char-io.c.o
+[1083/1912] Compiling C object libblockdev.a.p/blockdev-nbd.c.o
+[1084/1912] Compiling C object libhwcore.a.p/hw_core_bus.c.o
+[1085/1912] Compiling C object libchardev.a.p/chardev_char-hub.c.o
+[1086/1912] Compiling C object libqmp.a.p/monitor_qmp.c.o
+[1087/1912] Compiling C object libchardev.a.p/chardev_char-null.c.o
+[1088/1912] Compiling C object libblock.a.p/block_qcow2.c.o
+[1089/1912] Compiling C object libchardev.a.p/chardev_char-mux.c.o
+[1090/1912] Compiling C object libchardev.a.p/chardev_char-pipe.c.o
+[1091/1912] Compiling C object libchardev.a.p/chardev_char-serial.c.o
+[1092/1912] Compiling C object libchardev.a.p/chardev_char-stdio.c.o
+[1093/1912] Compiling C object libchardev.a.p/chardev_char-udp.c.o
+[1094/1912] Compiling C object libblock.a.p/block_vmdk.c.o
+[1095/1912] Compiling C object libqmp.a.p/monitor_qmp-cmds-control.c.o
+[1096/1912] Compiling C object libchardev.a.p/chardev_char-parallel.c.o
+[1097/1912] Compiling C object libchardev.a.p/chardev_char-fd.c.o
+[1098/1912] Compiling C object libchardev.a.p/chardev_char-pty.c.o
+[1099/1912] Compiling C object libchardev.a.p/chardev_char-ringbuf.c.o
+[1100/1912] Compiling C object libhwcore.a.p/hw_core_resetcontainer.c.o
+[1101/1912] Compiling C object libchardev.a.p/chardev_char-fe.c.o
+[1102/1912] Compiling C object libqmp.a.p/monitor_monitor.c.o
+[1103/1912] Compiling C object libhwcore.a.p/hw_core_resettable.c.o
+[1104/1912] Compiling C object libhwcore.a.p/hw_core_vmstate-if.c.o
+[1105/1912] Compiling C object libqemuaudio.a.p/audio_audio-be.c.o
+[1106/1912] Compiling C object libchardev.a.p/chardev_char-socket.c.o
+[1107/1912] Compiling C object libqemuaudio.a.p/audio_audio.c.o
+[1108/1912] Compiling C object libhwcore.a.p/hw_core_clock.c.o
+[1109/1912] Compiling C object libsystem.a.p/trace_control-target.c.o
+[1110/1912] Compiling C object libhwcore.a.p/hw_core_irq.c.o
+[1111/1912] Compiling C object libqemuaudio.a.p/audio_noaudio.c.o
+[1112/1912] Compiling C object libhwcore.a.p/hw_core_qdev-clock.c.o
+[1113/1912] Compiling C object libqemuaudio.a.p/audio_wavaudio.c.o
+[1114/1912] Compiling C object libblock.a.p/block_file-posix.c.o
+[1115/1912] Compiling C object libsystem.a.p/qom_qom-hmp-cmds.c.o
+[1116/1912] Compiling C object libhwcore.a.p/hw_core_qdev-properties.c.o
+[1117/1912] Compiling C object libsystem.a.p/trace_trace-hmp-cmds.c.o
+[1118/1912] Compiling C object libqemuaudio.a.p/audio_ossaudio.c.o
+[1119/1912] Compiling C object libqemuaudio.a.p/audio_mixeng.c.o
+[1120/1912] Compiling C object libqemuaudio.a.p/audio_dbusaudio.c.o
+[1121/1912] Compiling C object libhwcore.a.p/hw_core_qdev.c.o
+[1122/1912] Compiling C object libsystem.a.p/ui_dbus-module.c.o
+[1123/1912] Compiling C object libchardev.a.p/chardev_char.c.o
+[1124/1912] Compiling C object libsystem.a.p/ui_input.c.o
+[1125/1912] Compiling C object libsystem.a.p/ui_input-barrier.c.o
+[1126/1912] Compiling C object libsystem.a.p/ui_udmabuf.c.o
+[1127/1912] Compiling C object libsystem.a.p/ui_console-vc.c.o
+[1128/1912] Compiling C object libsystem.a.p/ui_ui-qmp-cmds.c.o
+[1129/1912] Compiling C object libsystem.a.p/ui_vnc-palette.c.o
+[1130/1912] Compiling C object libsystem.a.p/ui_util.c.o
+[1131/1912] Compiling C object libsystem.a.p/ui_ui-hmp-cmds.c.o
+[1132/1912] Compiling C object libblockdev.a.p/nbd_server.c.o
+[1133/1912] Compiling C object libsystem.a.p/ui_vnc-auth-vencrypt.c.o
+[1134/1912] Compiling C object libblock.a.p/block_vvfat.c.o
+[1135/1912] Compiling C object libsystem.a.p/ui_vnc-enc-hextile.c.o
+[1136/1912] Compiling C object libblockdev.a.p/blockdev.c.o
+[1137/1912] Compiling C object libsystem.a.p/ui_input-linux.c.o
+[1138/1912] Compiling C object libsystem.a.p/ui_vnc-jobs.c.o
+[1139/1912] Compiling C object libsystem.a.p/audio_wavcapture.c.o
+[1140/1912] Compiling C object libsystem.a.p/fsdev_qemu-fsdev-opts.c.o
+[1141/1912] Compiling C object libsystem.a.p/chardev_wctablet.c.o
+[1142/1912] Compiling C object libsystem.a.p/ui_vnc-ws.c.o
+[1143/1912] Compiling C object libsystem.a.p/chardev_testdev.c.o
+[1144/1912] Compiling C object libsystem.a.p/fsdev_9p-marshal.c.o
+[1145/1912] Compiling C object libsystem.a.p/fsdev_9p-iov-marshal.c.o
+[1146/1912] Compiling C object libsystem.a.p/ui_vnc-enc-zlib.c.o
+[1147/1912] Compiling C object libsystem.a.p/ui_vnc-system.c.o
+[1148/1912] Compiling C object libsystem.a.p/chardev_msmouse.c.o
+[1149/1912] Compiling C object libsystem.a.p/fsdev_qemu-fsdev-throttle.c.o
+[1150/1912] Compiling C object libsystem.a.p/audio_audio-hmp-cmds.c.o
+[1151/1912] Compiling C object libsystem.a.p/chardev_char-hmp-cmds.c.o
+[1152/1912] Compiling C object libsystem.a.p/ui_vnc-clipboard.c.o
+[1153/1912] Compiling C object libsystem.a.p/ui_vnc-enc-tight.c.o
+[1154/1912] Compiling C object libsystem.a.p/dump_dump-hmp-cmds.c.o
+[1155/1912] Compiling C object libsystem.a.p/fsdev_qemu-fsdev.c.o
+[1156/1912] Compiling C object libqemuaudio.a.p/audio_audio-mixeng-be.c.o
+[1157/1912] Compiling C object libsystem.a.p/accel_accel-qmp.c.o
+[1158/1912] Compiling C object libsystem.a.p/accel_accel-blocker.c.o
+[1159/1912] Compiling C object libsystem.a.p/accel_tcg_cpu-exec-common.c.o
+[1160/1912] Compiling C object libsystem.a.p/accel_tcg_tcg-all.c.o
+[1161/1912] Compiling C object libsystem.a.p/accel_tcg_tcg-stats.c.o
+[1162/1912] Compiling C object libsystem.a.p/accel_tcg_tb-maint.c.o
+[1163/1912] Compiling C object libsystem.a.p/accel_accel-system.c.o
+[1164/1912] Compiling C object libsystem.a.p/accel_accel-irq.c.o
+[1165/1912] Compiling C object libsystem.a.p/accel_tcg_monitor.c.o
+[1166/1912] Compiling C object libsystem.a.p/ui_vnc-enc-zrle.c.o
+[1167/1912] Compiling C object libsystem.a.p/accel_tcg_cpu-exec.c.o
+[1168/1912] Compiling C object libsystem.a.p/accel_tcg_tcg-accel-ops.c.o
+[1169/1912] Compiling C object libsystem.a.p/accel_tcg_icount-common.c.o
+[1170/1912] Compiling C object libsystem.a.p/accel_tcg_translate-all.c.o
+[1171/1912] Compiling C object libsystem.a.p/accel_tcg_watchpoint.c.o
+[1172/1912] Compiling C object libsystem.a.p/accel_tcg_tcg-accel-ops-rr.c.o
+[1173/1912] Compiling C object libsystem.a.p/accel_mshv_irq.c.o
+[1174/1912] Compiling C object libsystem.a.p/accel_mshv_mem.c.o
+[1175/1912] Compiling C object libsystem.a.p/accel_tcg_tcg-accel-ops-icount.c.o
+[1176/1912] Compiling C object libsystem.a.p/accel_dummy-cpus.c.o
+[1177/1912] Compiling C object libsystem.a.p/backends_cryptodev-builtin.c.o
+[1178/1912] Compiling C object libsystem.a.p/accel_mshv_mshv-all.c.o
+[1179/1912] Compiling C object libsystem.a.p/backends_cryptodev-hmp-cmds.c.o
+[1180/1912] Compiling C object libsystem.a.p/backends_cryptodev.c.o
+[1181/1912] Compiling C object libsystem.a.p/backends_hostmem-ram.c.o
+[1182/1912] Compiling C object libsystem.a.p/backends_rng-egd.c.o
+[1183/1912] Compiling C object libsystem.a.p/backends_hostmem.c.o
+[1184/1912] Compiling C object libsystem.a.p/accel_nitro_nitro-accel.c.o
+[1185/1912] Compiling C object libsystem.a.p/backends_rng.c.o
+[1186/1912] Compiling C object libsystem.a.p/backends_rng-builtin.c.o
+[1187/1912] Compiling C object libsystem.a.p/accel_tcg_tcg-accel-ops-mttcg.c.o
+[1188/1912] Compiling C object libsystem.a.p/accel_tcg_translator.c.o
+[1189/1912] Compiling C object libsystem.a.p/backends_confidential-guest-support.c.o
+[1190/1912] Compiling C object libsystem.a.p/backends_rng-random.c.o
+[1191/1912] Compiling C object libsystem.a.p/backends_host_iommu_device.c.o
+[1192/1912] Compiling C object libsystem.a.p/backends_hostmem-shm.c.o
+[1193/1912] Compiling C object libsystem.a.p/ui_vnc.c.o
+[1194/1912] Compiling C object libsystem.a.p/backends_hostmem-file.c.o
+[1195/1912] Compiling C object libsystem.a.p/backends_hostmem-memfd.c.o
+[1196/1912] Compiling C object libsystem.a.p/backends_vhost-user.c.o
+[1197/1912] Compiling C object libsystem.a.p/dump_dump.c.o
+[1198/1912] Compiling C object libsystem.a.p/backends_cryptodev-vhost-user.c.o
+[1199/1912] Compiling C object libsystem.a.p/backends_tpm_tpm_backend.c.o
+[1200/1912] Compiling C object libsystem.a.p/backends_tpm_tpm_util.c.o
+[1201/1912] Compiling C object libsystem.a.p/backends_tpm_tpm_passthrough.c.o
+[1202/1912] Compiling C object libsystem.a.p/accel_tcg_tcg-runtime.c.o
+[1203/1912] Compiling C object libsystem.a.p/backends_cryptodev-vhost.c.o
+[1204/1912] Compiling C object libsystem.a.p/backends_spdm-socket.c.o
+[1205/1912] Compiling C object libsystem.a.p/backends_hostmem-epc.c.o
+[1206/1912] Compiling C object libsystem.a.p/migration_block-active.c.o
+[1207/1912] Compiling C object libsystem.a.p/backends_tpm_tpm_emulator.c.o
+[1208/1912] Compiling C object libsystem.a.p/migration_channel-block.c.o
+[1209/1912] Compiling C object libsystem.a.p/migration_channel.c.o
+[1210/1912] Compiling C object libsystem.a.p/accel_tcg_plugin-gen.c.o
+[1211/1912] Compiling C object libsystem.a.p/disas_disas-mon.c.o
+[1212/1912] Compiling C object libsystem.a.p/backends_iommufd.c.o
+[1213/1912] Compiling C object libsystem.a.p/migration_block-dirty-bitmap.c.o
+[1214/1912] Compiling C object libsystem.a.p/migration_exec.c.o
+[1215/1912] Compiling C object libsystem.a.p/migration_cpr-transfer.c.o
+[1216/1912] Compiling C object libsystem.a.p/migration_cpu-throttle.c.o
+[1217/1912] Compiling C object libsystem.a.p/migration_fd.c.o
+[1218/1912] Compiling C object libsystem.a.p/migration_cpr-exec.c.o
+[1219/1912] Compiling C object libsystem.a.p/migration_file.c.o
+[1220/1912] Compiling C object libsystem.a.p/migration_multifd-device-state.c.o
+[1221/1912] Compiling C object libsystem.a.p/migration_dirtyrate.c.o
+[1222/1912] Compiling C object libsystem.a.p/migration_multifd-zero-page.c.o
+[1223/1912] Compiling C object libsystem.a.p/migration_global_state.c.o
+[1224/1912] Compiling C object libsystem.a.p/migration_multifd-zlib.c.o
+[1225/1912] Compiling C object libsystem.a.p/meson-generated_.._ui_dbus-display1.c.o
+[1226/1912] Compiling C object libsystem.a.p/migration_cpr.c.o
+[1227/1912] Compiling C object libsystem.a.p/migration_socket.c.o
+[1228/1912] Compiling C object libsystem.a.p/migration_multifd.c.o
+[1229/1912] Compiling C object libsystem.a.p/migration_tls.c.o
+[1230/1912] Compiling C object libsystem.a.p/migration_multifd-nocomp.c.o
+[1231/1912] Compiling C object libsystem.a.p/migration_vfio.c.o
+[1232/1912] Compiling C object libsystem.a.p/monitor_fds.c.o
+[1233/1912] Compiling C object libsystem.a.p/migration_migration-hmp-cmds.c.o
+[1234/1912] Compiling C object libsystem.a.p/migration_colo-failover.c.o
+[1235/1912] Compiling C object libsystem.a.p/migration_multifd-zstd.c.o
+[1236/1912] Compiling C object libsystem.a.p/migration_multifd-colo.c.o
+[1237/1912] Compiling C object libsystem.a.p/migration_colo.c.o
+[1238/1912] Compiling C object libsystem.a.p/migration_options.c.o
+[1239/1912] Compiling C object libsystem.a.p/net_checksum.c.o
+[1240/1912] Compiling C object libsystem.a.p/accel_tcg_tcg-runtime-gvec.c.o
+[1241/1912] Compiling C object libsystem.a.p/monitor_qemu-config-qmp.c.o
+[1242/1912] Compiling C object libsystem.a.p/monitor_qmp-cmds.c.o
+[1243/1912] Compiling C object libsystem.a.p/backends_dbus-vmstate.c.o
+[1244/1912] Compiling C object libsystem.a.p/net_dump.c.o
+[1245/1912] Compiling C object libsystem.a.p/net_announce.c.o
+[1246/1912] Compiling C object libsystem.a.p/net_filter-mirror.c.o
+[1247/1912] Compiling C object libsystem.a.p/migration_postcopy-ram.c.o
+[1248/1912] Compiling C object libsystem.a.p/net_hub.c.o
+[1249/1912] Compiling C object libsystem.a.p/net_filter-buffer.c.o
+[1250/1912] Compiling C object libsystem.a.p/monitor_hmp.c.o
+[1251/1912] Compiling C object libsystem.a.p/net_eth.c.o
+[1252/1912] Compiling C object libsystem.a.p/net_filter.c.o
+[1253/1912] Compiling C object libsystem.a.p/monitor_hmp-cmds.c.o
+[1254/1912] Compiling C object libsystem.a.p/migration_ram.c.o
+[1255/1912] Compiling C object libsystem.a.p/net_queue.c.o
+[1256/1912] Compiling C object libsystem.a.p/net_stream_data.c.o
+[1257/1912] Compiling C object libsystem.a.p/net_net-hmp-cmds.c.o
+[1258/1912] Compiling C object libsystem.a.p/net_dgram.c.o
+[1259/1912] Compiling C object libsystem.a.p/net_stream.c.o
+[1260/1912] Compiling C object libsystem.a.p/net_socket.c.o
+[1261/1912] Compiling C object libsystem.a.p/net_util.c.o
+[1262/1912] Compiling C object libsystem.a.p/migration_migration.c.o
+[1263/1912] Compiling C object libsystem.a.p/net_l2tpv3.c.o
+[1264/1912] Compiling C object libsystem.a.p/net_colo.c.o
+[1265/1912] Compiling C object libsystem.a.p/net_filter-replay.c.o
+[1266/1912] Compiling C object libsystem.a.p/net_filter-rewriter.c.o
+[1267/1912] Compiling C object libsystem.a.p/migration_savevm.c.o
+[1268/1912] Compiling C object libsystem.a.p/net_vhost-user.c.o
+[1269/1912] Compiling C object libsystem.a.p/net_can_can_host.c.o
+[1270/1912] Compiling C object libsystem.a.p/net_colo-compare.c.o
+[1271/1912] Compiling C object libsystem.a.p/net_net.c.o
+[1272/1912] Compiling C object libsystem.a.p/accel_tcg_cputlb.c.o
+[1273/1912] Compiling C object libsystem.a.p/net_tap-linux.c.o
+[1274/1912] Compiling C object libsystem.a.p/net_can_can_core.c.o
+[1275/1912] Compiling C object libsystem.a.p/net_can_can_socketcan.c.o
+[1276/1912] Compiling C object libsystem.a.p/replay_replay-time.c.o
+[1277/1912] Compiling C object libsystem.a.p/replay_replay-input.c.o
+[1278/1912] Compiling C object libsystem.a.p/net_passt.c.o
+[1279/1912] Compiling C object libsystem.a.p/replay_replay-char.c.o
+[1280/1912] Compiling C object libsystem.a.p/replay_replay-snapshot.c.o
+[1281/1912] Compiling C object libsystem.a.p/replay_replay.c.o
+[1282/1912] Compiling C object libsystem.a.p/net_vhost-vdpa.c.o
+[1283/1912] Compiling C object libsystem.a.p/replay_replay-audio.c.o
+[1284/1912] Compiling C object libsystem.a.p/tcg_tcg-common.c.o
+[1285/1912] Compiling C object libsystem.a.p/net_tap.c.o
+[1286/1912] Compiling C object libsystem.a.p/replay_replay-events.c.o
+[1287/1912] Compiling C object libcommon.a.p/disas_disas-target.c.o
+[1288/1912] Compiling C object libsystem.a.p/tcg_perf.c.o
+[1289/1912] Compiling C object libsystem.a.p/replay_replay-random.c.o
+[1290/1912] Compiling C object libsystem.a.p/replay_replay-internal.c.o
+[1291/1912] Compiling C object libsystem.a.p/plugins_system.c.o
+[1292/1912] Compiling C object libcommon.a.p/disas_disas-common.c.o
+[1293/1912] Compiling C object libsystem.a.p/replay_replay-net.c.o
+[1294/1912] Compiling C object libsystem.a.p/hw_remote_message.c.o
+[1295/1912] Compiling C object libsystem.a.p/plugins_api-system.c.o
+[1296/1912] Compiling C object libsystem.a.p/hw_remote_machine.c.o
+[1297/1912] Compiling C object libsystem.a.p/hw_remote_vfio-user-obj-stub.c.o
+[1298/1912] Compiling C object libsystem.a.p/hw_remote_mpqemu-link.c.o
+[1299/1912] Compiling C object libsystem.a.p/hw_remote_iommu.c.o
+[1300/1912] Compiling C object libsystem.a.p/hw_9pfs_9p-util-generic.c.o
+[1301/1912] Compiling C object libsystem.a.p/hw_9pfs_9p-xattr-user.c.o
+[1302/1912] Compiling C object libsystem.a.p/hw_9pfs_9p-posix-acl.c.o
+[1303/1912] Compiling C object libsystem.a.p/hw_remote_remote-obj.c.o
+[1304/1912] Compiling C object libsystem.a.p/hw_remote_iohub.c.o
+[1305/1912] Compiling C object libsystem.a.p/hw_9pfs_coth.c.o
+[1306/1912] Compiling C object libsystem.a.p/hw_9pfs_codir.c.o
+[1307/1912] Compiling C object libsystem.a.p/hw_remote_proxy.c.o
+[1308/1912] Compiling C object libsystem.a.p/hw_9pfs_9p-xattr.c.o
+[1309/1912] Compiling C object libsystem.a.p/hw_9pfs_cofs.c.o
+[1310/1912] Compiling C object libsystem.a.p/hw_9pfs_9p-util-linux.c.o
+[1311/1912] Compiling C object libsystem.a.p/hw_9pfs_cofile.c.o
+[1312/1912] Compiling C object libsystem.a.p/hw_9pfs_9p-synth.c.o
+[1313/1912] Compiling C object libsystem.a.p/hw_9pfs_coxattr.c.o
+[1314/1912] Compiling C object libsystem.a.p/plugins_core.c.o
+[1315/1912] Compiling C object libsystem.a.p/hw_9pfs_virtio-9p-device.c.o
+[1316/1912] Compiling C object libsystem.a.p/hw_acpi_bios-linker-loader.c.o
+[1317/1912] Compiling C object libsystem.a.p/hw_9pfs_9p-local.c.o
+[1318/1912] Compiling C object libsystem.a.p/hw_acpi_core.c.o
+[1319/1912] Compiling C object libsystem.a.p/hw_acpi_vmclock.c.o
+[1320/1912] Compiling C object libsystem.a.p/hw_acpi_memory_hotplug.c.o
+[1321/1912] Compiling C object libsystem.a.p/hw_acpi_utils.c.o
+[1322/1912] Compiling C object libsystem.a.p/hw_9pfs_xen-9p-backend.c.o
+[1323/1912] Compiling C object libsystem.a.p/hw_acpi_hmat.c.o
+[1324/1912] Compiling C object libsystem.a.p/hw_acpi_generic_event_device.c.o
+[1325/1912] Compiling C object libsystem.a.p/hw_acpi_vmgenid.c.o
+[1326/1912] Compiling C object libsystem.a.p/hw_acpi_pci-bridge.c.o
+[1327/1912] Compiling C object libsystem.a.p/hw_acpi_pci.c.o
+[1328/1912] Compiling C object libsystem.a.p/hw_acpi_viot.c.o
+[1329/1912] Compiling C object libsystem.a.p/hw_acpi_cxl.c.o
+[1330/1912] Compiling C object libsystem.a.p/hw_acpi_wdat-ich9.c.o
+[1331/1912] Compiling C object libsystem.a.p/hw_acpi_ipmi.c.o
+[1332/1912] Compiling C object libsystem.a.p/hw_acpi_ich9.c.o
+[1333/1912] Compiling C object libsystem.a.p/hw_acpi_acpi-qmp-cmds.c.o
+[1334/1912] Compiling C object libsystem.a.p/hw_acpi_nvdimm.c.o
+[1335/1912] Compiling C object libsystem.a.p/hw_acpi_cpu.c.o
+[1336/1912] Compiling C object libsystem.a.p/hw_audio_model.c.o
+[1337/1912] Compiling C object libsystem.a.p/hw_acpi_piix4.c.o
+[1338/1912] Compiling C object libsystem.a.p/hw_acpi_pcihp.c.o
+[1339/1912] Compiling C object libsystem.a.p/hw_acpi_ich9_tco.c.o
+[1340/1912] Compiling C object libsystem.a.p/hw_acpi_ich9_timer.c.o
+[1341/1912] Compiling C object libsystem.a.p/hw_9pfs_9p.c.o
+[1342/1912] Compiling C object libsystem.a.p/hw_acpi_acpi_interface.c.o
+[1343/1912] Compiling C object libsystem.a.p/hw_input_virtio-input.c.o
+[1344/1912] Compiling C object libsystem.a.p/hw_audio_gusemu_hal.c.o
+[1345/1912] Compiling C object libsystem.a.p/hw_acpi_tpm.c.o
+[1346/1912] Compiling C object libsystem.a.p/hw_acpi_erst.c.o
+[1347/1912] Compiling C object libsystem.a.p/hw_audio_fmopl.c.o
+[1348/1912] Compiling C object libsystem.a.p/hw_input_virtio-input-host.c.o
+[1349/1912] Compiling C object libsystem.a.p/hw_audio_ac97.c.o
+[1350/1912] Compiling C object libsystem.a.p/hw_audio_cs4231a.c.o
+[1351/1912] Compiling C object libsystem.a.p/hw_audio_gusemu_mixer.c.o
+[1352/1912] Compiling C object libsystem.a.p/hw_audio_pcspk.c.o
+[1353/1912] Compiling C object libsystem.a.p/hw_audio_adlib.c.o
+[1354/1912] Compiling C object libsystem.a.p/hw_block_cdrom.c.o
+[1355/1912] Compiling C object libsystem.a.p/hw_audio_gus.c.o
+[1356/1912] Compiling C object libsystem.a.p/hw_block_hd-geometry.c.o
+[1357/1912] Compiling C object libsystem.a.p/hw_audio_intel-hda.c.o
+[1358/1912] Compiling C object libsystem.a.p/hw_block_block.c.o
+[1359/1912] Compiling C object libsystem.a.p/hw_audio_es1370.c.o
+[1360/1912] Compiling C object libsystem.a.p/hw_acpi_aml-build.c.o
+[1361/1912] Compiling C object libsystem.a.p/hw_audio_virtio-snd.c.o
+[1362/1912] Compiling C object libsystem.a.p/hw_block_virtio-blk-common.c.o
+[1363/1912] Compiling C object libsystem.a.p/hw_char_ipoctal232.c.o
+[1364/1912] Compiling C object libsystem.a.p/hw_audio_virtio-snd-pci.c.o
+[1365/1912] Compiling C object libsystem.a.p/hw_block_vhost-user-blk.c.o
+[1366/1912] Compiling C object libsystem.a.p/hw_block_pflash_cfi01.c.o
+[1367/1912] Compiling C object libsystem.a.p/hw_block_fdc-isa.c.o
+[1368/1912] Compiling C object libsystem.a.p/hw_block_fdc.c.o
+[1369/1912] Compiling C object libsystem.a.p/hw_char_serial-pci.c.o
+[1370/1912] Compiling C object libsystem.a.p/hw_char_parallel-isa.c.o
+[1371/1912] Compiling C object libsystem.a.p/hw_audio_hda-codec.c.o
+[1372/1912] Compiling C object libsystem.a.p/hw_char_parallel.c.o
+[1373/1912] Compiling C object libsystem.a.p/hw_char_debugcon.c.o
+[1374/1912] Compiling C object libsystem.a.p/hw_char_virtio-console.c.o
+[1375/1912] Compiling C object libsystem.a.p/hw_audio_sb16.c.o
+[1376/1912] Compiling C object libsystem.a.p/tcg_tcg-op.c.o
+[1377/1912] Compiling C object libsystem.a.p/hw_block_virtio-blk.c.o
+[1378/1912] Compiling C object libsystem.a.p/hw_char_serial-isa.c.o
+[1379/1912] Compiling C object libsystem.a.p/hw_char_intel-apl-uart-5ac0.c.o
+[1380/1912] Compiling C object libsystem.a.p/hw_char_intel-apl-uart-5abc.c.o
+[1381/1912] Compiling C object libsystem.a.p/hw_core_register.c.o
+[1382/1912] Compiling C object libsystem.a.p/hw_char_intel-apl-uart-5aee.c.o
+[1383/1912] Compiling C object libsystem.a.p/hw_char_virtio-serial-bus.c.o
+[1384/1912] Compiling C object libsystem.a.p/hw_core_fw-path-provider.c.o
+[1385/1912] Compiling C object libsystem.a.p/hw_char_serial-pci-multi.c.o
+[1386/1912] Compiling C object libsystem.a.p/hw_char_serial.c.o
+[1387/1912] Compiling C object libsystem.a.p/hw_core_hotplug.c.o
+[1388/1912] Compiling C object libsystem.a.p/hw_core_cpu-system.c.o
+[1389/1912] Compiling C object libsystem.a.p/hw_char_xen_console.c.o
+[1390/1912] Compiling C object libsystem.a.p/hw_block_xen-block.c.o
+[1391/1912] Compiling C object libsystem.a.p/hw_core_generic-loader.c.o
+[1392/1912] Compiling C object libsystem.a.p/hw_core_nmi.c.o
+[1393/1912] Compiling C object libsystem.a.p/hw_core_guest-loader.c.o
+[1394/1912] Compiling C object libsystem.a.p/hw_core_null-machine.c.o
+[1395/1912] Compiling C object libsystem.a.p/hw_core_machine-qmp-cmds.c.o
+[1396/1912] Compiling C object libsystem.a.p/hw_cpu_core.c.o
+[1397/1912] Compiling C object libsystem.a.p/hw_core_numa.c.o
+[1398/1912] Compiling C object libsystem.a.p/hw_core_reset.c.o
+[1399/1912] Compiling C object libsystem.a.p/hw_core_qdev-fw.c.o
+[1400/1912] Compiling C object libsystem.a.p/hw_core_vm-change-state-handler.c.o
+[1401/1912] Compiling C object libsystem.a.p/hw_cxl_cxl-device-utils.c.o
+[1402/1912] Compiling C object libsystem.a.p/hw_core_qdev-hotplug.c.o
+[1403/1912] Compiling C object libsystem.a.p/hw_core_machine-hmp-cmds.c.o
+[1404/1912] Compiling C object libsystem.a.p/hw_core_clock-vmstate.c.o
+[1405/1912] Compiling C object libsystem.a.p/hw_cxl_cxl-cdat.c.o
+[1406/1912] Compiling C object libsystem.a.p/hw_core_machine.c.o
+[1407/1912] Compiling C object libsystem.a.p/hw_core_sysbus.c.o
+[1408/1912] Compiling C object libsystem.a.p/hw_core_loader.c.o
+[1409/1912] Compiling C object libsystem.a.p/hw_cxl_cxl-events.c.o
+[1410/1912] Compiling C object libsystem.a.p/hw_cxl_cxl-host.c.o
+[1411/1912] Compiling C object libsystem.a.p/hw_display_i2c-ddc.c.o
+[1412/1912] Compiling C object libsystem.a.p/hw_display_ramfb-standalone.c.o
+[1413/1912] Compiling C object libsystem.a.p/hw_cxl_cxl-component-utils.c.o
+[1414/1912] Compiling C object libsystem.a.p/hw_display_edid-region.c.o
+[1415/1912] Compiling C object libsystem.a.p/hw_display_cirrus_vga_isa.c.o
+[1416/1912] Compiling C object libsystem.a.p/hw_display_edid-generate.c.o
+[1417/1912] Compiling C object libsystem.a.p/hw_cxl_switch-mailbox-cci.c.o
+[1418/1912] Compiling C object libsystem.a.p/hw_display_virtio-dmabuf.c.o
+[1419/1912] Compiling C object libsystem.a.p/hw_display_bochs-display.c.o
+[1420/1912] Compiling C object libsystem.a.p/hw_display_vga-pci.c.o
+[1421/1912] Compiling C object libsystem.a.p/hw_display_xenfb.c.o
+[1422/1912] Compiling C object libsystem.a.p/hw_display_ramfb.c.o
+[1423/1912] Compiling C object libsystem.a.p/hw_core_qdev-properties-system.c.o
+[1424/1912] Compiling C object libsystem.a.p/hw_display_vga-isa.c.o
+[1425/1912] Compiling C object libsystem.a.p/hw_display_acpi-vga.c.o
+[1426/1912] Compiling C object libsystem.a.p/hw_hyperv_hyperv_testdev.c.o
+[1427/1912] Compiling C object libsystem.a.p/hw_display_ati_2d.c.o
+[1428/1912] Compiling C object libsystem.a.p/hw_display_ati_dbg.c.o
+[1429/1912] Compiling C object libsystem.a.p/hw_hyperv_hv-balloon-page_range_tree.c.o
+[1430/1912] Compiling C object libsystem.a.p/hw_hyperv_syndbg.c.o
+[1431/1912] Compiling C object libsystem.a.p/hw_hyperv_hyperv.c.o
+[1432/1912] Compiling C object libsystem.a.p/hw_i2c_smbus_slave.c.o
+[1433/1912] Compiling C object libsystem.a.p/hw_i2c_smbus_master.c.o
+[1434/1912] Compiling C object libsystem.a.p/hw_hyperv_hv-balloon-our_range_memslots.c.o
+[1435/1912] Compiling C object libsystem.a.p/hw_i2c_bitbang_i2c.c.o
+[1436/1912] Compiling C object libsystem.a.p/hw_dma_i8257.c.o
+[1437/1912] Compiling C object libsystem.a.p/hw_i2c_designware_i2c.c.o
+[1438/1912] Compiling C object libsystem.a.p/hw_i2c_intel-apl-i2c-pci.c.o
+[1439/1912] Compiling C object libsystem.a.p/hw_i2c_core.c.o
+[1440/1912] Compiling C object libsystem.a.p/hw_i2c_smbus_eeprom.c.o
+[1441/1912] Compiling C object libsystem.a.p/hw_ide_ich.c.o
+[1442/1912] Compiling C object libsystem.a.p/hw_i2c_smbus_ich9.c.o
+[1443/1912] Compiling C object libsystem.a.p/hw_ide_cf.c.o
+[1444/1912] Compiling C object libsystem.a.p/hw_display_ati.c.o
+[1445/1912] Compiling C object libsystem.a.p/hw_hyperv_vmbus.c.o
+[1446/1912] Compiling C object libsystem.a.p/hw_i2c_pm_smbus.c.o
+[1447/1912] Compiling C object libsystem.a.p/hw_ide_isa.c.o
+[1448/1912] Compiling C object libsystem.a.p/hw_ide_ide-dev.c.o
+[1449/1912] Compiling C object libsystem.a.p/hw_ide_ide-bus.c.o
+[1450/1912] Compiling C object libsystem.a.p/hw_input_hid.c.o
+[1451/1912] Compiling C object libsystem.a.p/hw_ide_ioport.c.o
+[1452/1912] Compiling C object libsystem.a.p/hw_ide_pci.c.o
+[1453/1912] Compiling C object libsystem.a.p/hw_intc_intc.c.o
+[1454/1912] Compiling C object libsystem.a.p/hw_input_virtio-input-hid.c.o
+[1455/1912] Compiling C object libsystem.a.p/hw_ide_piix.c.o
+[1456/1912] Compiling C object libsystem.a.p/hw_hyperv_hv-balloon.c.o
+[1457/1912] Compiling C object libsystem.a.p/hw_intc_kvm_irqcount.c.o
+[1458/1912] Compiling C object libsystem.a.p/hw_intc_i8259_common.c.o
+[1459/1912] Compiling C object libsystem.a.p/hw_input_pckbd.c.o
+[1460/1912] Compiling C object libsystem.a.p/hw_ide_atapi.c.o
+[1461/1912] Compiling C object libsystem.a.p/hw_intc_ioapic_common.c.o
+[1462/1912] Compiling C object libsystem.a.p/hw_input_ps2.c.o
+[1463/1912] Compiling C object libsystem.a.p/hw_ipack_ipack.c.o
+[1464/1912] Compiling C object libsystem.a.p/hw_cxl_cxl-mailbox-utils.c.o
+[1465/1912] Compiling C object libsystem.a.p/hw_ide_ahci.c.o
+[1466/1912] Compiling C object libsystem.a.p/hw_intc_i8259.c.o
+[1467/1912] Compiling C object libsystem.a.p/hw_ipmi_isa_ipmi_kcs.c.o
+[1468/1912] Compiling C object libsystem.a.p/hw_ipack_tpci200.c.o
+[1469/1912] Compiling C object libsystem.a.p/hw_ipmi_ipmi_bt.c.o
+[1470/1912] Compiling C object libsystem.a.p/hw_ide_core.c.o
+[1471/1912] Compiling C object libsystem.a.p/hw_ipmi_ipmi_bmc_extern.c.o
+[1472/1912] Compiling C object libsystem.a.p/hw_ipmi_ipmi_kcs.c.o
+[1473/1912] Compiling C object libsystem.a.p/hw_ipmi_ipmi.c.o
+[1474/1912] Compiling C object libsystem.a.p/hw_isa_apm.c.o
+[1475/1912] Compiling C object libsystem.a.p/hw_display_vga.c.o
+[1476/1912] Compiling C object libsystem.a.p/hw_isa_isa-bus.c.o
+[1477/1912] Compiling C object libsystem.a.p/hw_mem_pc-dimm.c.o
+[1478/1912] Compiling C object libsystem.a.p/hw_isa_piix.c.o
+[1479/1912] Compiling C object libsystem.a.p/hw_mem_sp-mem.c.o
+[1480/1912] Compiling C object libsystem.a.p/hw_ipmi_pci_ipmi_kcs.c.o
+[1481/1912] Compiling C object libsystem.a.p/hw_mem_memory-device.c.o
+[1482/1912] Compiling C object libsystem.a.p/hw_ipmi_isa_ipmi_bt.c.o
+[1483/1912] Compiling C object libsystem.a.p/hw_ipmi_smbus_ipmi.c.o
+[1484/1912] Compiling C object libsystem.a.p/hw_ipmi_pci_ipmi_bt.c.o
+[1485/1912] Compiling C object libsystem.a.p/hw_misc_debugexit.c.o
+[1486/1912] Compiling C object libsystem.a.p/hw_misc_edu.c.o
+[1487/1912] Compiling C object libsystem.a.p/hw_mem_nvdimm.c.o
+[1488/1912] Compiling C object libsystem.a.p/hw_misc_vmcoreinfo.c.o
+[1489/1912] Compiling C object libsystem.a.p/hw_misc_pc-testdev.c.o
+[1490/1912] Compiling C object libsystem.a.p/hw_vfio_container-legacy.c.o
+[1491/1912] Compiling C object libsystem.a.p/hw_misc_iommu-testdev.c.o
+[1492/1912] Compiling C object libsystem.a.p/hw_misc_applesmc.c.o
+[1493/1912] Compiling C object libsystem.a.p/hw_misc_pvpanic-isa.c.o
+[1494/1912] Compiling C object libsystem.a.p/hw_misc_pvpanic-pci.c.o
+[1495/1912] Compiling C object libsystem.a.p/hw_misc_i2c-echo.c.o
+[1496/1912] Compiling C object libsystem.a.p/hw_misc_pci-testdev.c.o
+[1497/1912] Compiling C object libsystem.a.p/hw_net_ne2000.c.o
+[1498/1912] Compiling C object libsystem.a.p/hw_misc_pvpanic.c.o
+[1499/1912] Compiling C object libsystem.a.p/hw_misc_ivshmem-flat.c.o
+[1500/1912] Compiling C object libsystem.a.p/hw_net_pcnet-pci.c.o
+[1501/1912] Compiling C object libsystem.a.p/hw_net_ne2000-pci.c.o
+[1502/1912] Compiling C object libsystem.a.p/hw_ipmi_ipmi_bmc_sim.c.o
+[1503/1912] Compiling C object libsystem.a.p/hw_net_e1000x_common.c.o
+[1504/1912] Compiling C object libsystem.a.p/hw_net_xen_nic.c.o
+[1505/1912] Compiling C object libsystem.a.p/hw_misc_ivshmem-pci.c.o
+[1506/1912] Compiling C object libsystem.a.p/hw_net_eepro100.c.o
+[1507/1912] Compiling C object libsystem.a.p/hw_net_net_tx_pkt.c.o
+[1508/1912] Compiling C object libsystem.a.p/hw_net_pcnet.c.o
+[1509/1912] Compiling C object libsystem.a.p/hw_net_ne2000-isa.c.o
+[1510/1912] Compiling C object libsystem.a.p/hw_net_net_rx_pkt.c.o
+[1511/1912] Compiling C object libsystem.a.p/hw_net_e1000e.c.o
+[1512/1912] Compiling C object libsystem.a.p/hw_net_igb.c.o
+[1513/1912] Compiling C object libsystem.a.p/hw_net_igbvf.c.o
+[1514/1912] Compiling C object libsystem.a.p/hw_mem_cxl_type3.c.o
+[1515/1912] Compiling C object libsystem.a.p/hw_net_vhost_net.c.o
+[1516/1912] Compiling C object libsystem.a.p/hw_net_rocker_rocker_fp.c.o
+[1517/1912] Compiling C object libsystem.a.p/hw_net_tulip.c.o
+[1518/1912] Compiling C object libsystem.a.p/hw_net_rocker_rocker_world.c.o
+[1519/1912] Compiling C object libsystem.a.p/hw_net_e1000.c.o
+[1520/1912] Compiling C object libsystem.a.p/hw_net_rocker_rocker_desc.c.o
+[1521/1912] Compiling C object libsystem.a.p/hw_net_can_can_kvaser_pci.c.o
+[1522/1912] Compiling C object libsystem.a.p/hw_net_can_can_pcm3680_pci.c.o
+[1523/1912] Compiling C object libsystem.a.p/hw_net_can_can_sja1000.c.o
+[1524/1912] Compiling C object libsystem.a.p/hw_net_rtl8139.c.o
+[1525/1912] Compiling C object libsystem.a.p/hw_net_rocker_rocker.c.o
+[1526/1912] Compiling C object libsystem.a.p/hw_net_rocker_rocker-hmp-cmds.c.o
+[1527/1912] Compiling C object libsystem.a.p/hw_net_can_can_mioe3680_pci.c.o
+[1528/1912] Compiling C object libsystem.a.p/hw_nitro_nitro-vsock-bus.c.o
+[1529/1912] Compiling C object libsystem.a.p/hw_nitro_serial-vsock.c.o
+[1530/1912] Compiling C object libsystem.a.p/hw_net_vmxnet3.c.o
+[1531/1912] Compiling C object libsystem.a.p/hw_nitro_heartbeat.c.o
+[1532/1912] Compiling C object libsystem.a.p/hw_net_can_ctucan_core.c.o
+[1533/1912] Compiling C object libsystem.a.p/hw_net_can_ctucan_pci.c.o
+[1534/1912] Compiling C object libsystem.a.p/hw_net_rocker_rocker_of_dpa.c.o
+[1535/1912] Compiling C object libsystem.a.p/hw_nitro_machine.c.o
+[1536/1912] Compiling C object libsystem.a.p/hw_nvram_fw_cfg-interface.c.o
+[1537/1912] Compiling C object libsystem.a.p/hw_nvme_subsys.c.o
+[1538/1912] Compiling C object libsystem.a.p/hw_nvme_nguid.c.o
+[1539/1912] Compiling C object libsystem.a.p/hw_nvram_eeprom93xx.c.o
+[1540/1912] Compiling C object libsystem.a.p/hw_nvram_fw_cfg-acpi.c.o
+[1541/1912] Compiling C object libsystem.a.p/hw_nvme_dif.c.o
+[1542/1912] Compiling C object libsystem.a.p/hw_pci_msi.c.o
+[1543/1912] Compiling C object libsystem.a.p/hw_pci_pcie_port.c.o
+[1544/1912] Compiling C object libsystem.a.p/hw_net_virtio-net.c.o
+[1545/1912] Compiling C object libsystem.a.p/hw_pci_pcie_host.c.o
+[1546/1912] Compiling C object libsystem.a.p/hw_pci_msix.c.o
+[1547/1912] Compiling C object libsystem.a.p/hw_net_e1000e_core.c.o
+[1548/1912] Compiling C object libsystem.a.p/hw_nvme_ns.c.o
+[1549/1912] Compiling C object libsystem.a.p/hw_pci_pci-hmp-cmds.c.o
+[1550/1912] Compiling C object libsystem.a.p/hw_pci_pci_host.c.o
+[1551/1912] Compiling C object libsystem.a.p/hw_pci_pci_bridge.c.o
+[1552/1912] Compiling C object libsystem.a.p/hw_pci_pcie_sriov.c.o
+[1553/1912] Compiling C object libsystem.a.p/hw_net_igb_core.c.o
+[1554/1912] Compiling C object libsystem.a.p/hw_nvram_fw_cfg.c.o
+[1555/1912] Compiling C object libsystem.a.p/hw_pci_shpc.c.o
+[1556/1912] Compiling C object libsystem.a.p/hw_pci_pci-qmp-cmds.c.o
+[1557/1912] Compiling C object libsystem.a.p/hw_pci_slotid_cap.c.o
+[1558/1912] Compiling C object libsystem.a.p/hw_pci-bridge_pci_bridge_dev.c.o
+[1559/1912] Compiling C object libsystem.a.p/hw_pci-bridge_pcie_root_port.c.o
+[1560/1912] Compiling C object libsystem.a.p/hw_pci_pcie_doe.c.o
+[1561/1912] Compiling C object libsystem.a.p/hw_pci_pcie.c.o
+[1562/1912] Compiling C object libsystem.a.p/hw_pci-bridge_pci_expander_bridge.c.o
+[1563/1912] Compiling C object libsystem.a.p/hw_pci-bridge_cxl_root_port.c.o
+[1564/1912] Compiling C object libsystem.a.p/hw_pci-bridge_i82801b11.c.o
+[1565/1912] Compiling C object libsystem.a.p/hw_pci_pcie_aer.c.o
+[1566/1912] Compiling C object libsystem.a.p/hw_pci-bridge_ioh3420.c.o
+[1567/1912] Compiling C object libsystem.a.p/hw_pci-bridge_pcie_pci_bridge.c.o
+[1568/1912] Compiling C object libsystem.a.p/hw_pci-host_pam.c.o
+[1569/1912] Compiling C object libsystem.a.p/hw_pci-bridge_cxl_upstream.c.o
+[1570/1912] Compiling C object libsystem.a.p/hw_scsi_emulation.c.o
+[1571/1912] Compiling C object libsystem.a.p/hw_pci_pci.c.o
+[1572/1912] Compiling C object libsystem.a.p/hw_pci-host_gpex.c.o
+[1573/1912] Compiling C object libsystem.a.p/hw_pci-bridge_xio3130_upstream.c.o
+[1574/1912] Compiling C object libsystem.a.p/hw_pci-bridge_gen_pcie_root_port.c.o
+[1575/1912] Compiling C object libsystem.a.p/hw_pci-host_remote.c.o
+[1576/1912] Compiling C object libsystem.a.p/hw_pci-bridge_cxl_downstream.c.o
+[1577/1912] Compiling C object libsystem.a.p/hw_pci-bridge_xio3130_downstream.c.o
+[1578/1912] Compiling C object libsystem.a.p/hw_pci-host_i440fx.c.o
+[1579/1912] Compiling C object libsystem.a.p/hw_scsi_esp-pci.c.o
+[1580/1912] Compiling C object libsystem.a.p/hw_pci-host_gpex-acpi.c.o
+[1581/1912] Compiling C object libsystem.a.p/hw_scsi_scsi-generic.c.o
+[1582/1912] Compiling C object libsystem.a.p/hw_pci-host_q35.c.o
+[1583/1912] Compiling C object libsystem.a.p/hw_scsi_esp.c.o
+[1584/1912] Compiling C object libsystem.a.p/hw_rtc_mc146818rtc.c.o
+[1585/1912] Compiling C object libsystem.a.p/hw_scsi_vhost-scsi.c.o
+[1586/1912] Compiling C object libsystem.a.p/hw_scsi_mptendian.c.o
+[1587/1912] Compiling C object libsystem.a.p/hw_scsi_vhost-user-scsi.c.o
+[1588/1912] Compiling C object libsystem.a.p/hw_scsi_scsi-disk.c.o
+[1589/1912] Compiling C object libsystem.a.p/hw_scsi_vmw_pvscsi.c.o
+[1590/1912] Compiling C object libsystem.a.p/hw_scsi_virtio-scsi-dataplane.c.o
+[1591/1912] Compiling C object libsystem.a.p/hw_sd_sdhci-pci.c.o
+[1592/1912] Compiling C object libsystem.a.p/hw_scsi_mptsas.c.o
+[1593/1912] Compiling C object libsystem.a.p/hw_scsi_mptconfig.c.o
+[1594/1912] Compiling C object libsystem.a.p/hw_sd_core.c.o
+[1595/1912] Compiling C object libsystem.a.p/hw_scsi_vhost-scsi-common.c.o
+[1596/1912] Compiling C object libsystem.a.p/hw_scsi_lsi53c895a.c.o
+[1597/1912] Compiling C object libsystem.a.p/hw_smbios_smbios_legacy.c.o
+[1598/1912] Compiling C object libsystem.a.p/hw_scsi_virtio-scsi.c.o
+[1599/1912] Compiling C object libsystem.a.p/hw_smbios_smbios_type_38.c.o
+[1600/1912] Compiling C object libsystem.a.p/hw_ssi_ssi.c.o
+[1601/1912] Compiling C object libsystem.a.p/hw_tpm_tpm_tis_isa.c.o
+[1602/1912] Compiling C object libsystem.a.p/hw_smbios_smbios.c.o
+[1603/1912] Compiling C object libsystem.a.p/hw_timer_i8254_common.c.o
+[1604/1912] Compiling C object libsystem.a.p/hw_timer_i8254.c.o
+[1605/1912] Compiling C object libsystem.a.p/hw_tpm_tpm_tis_common.c.o
+[1606/1912] Compiling C object libsystem.a.p/hw_uefi_hardware-info.c.o
+[1607/1912] Compiling C object libsystem.a.p/hw_sd_sdhci.c.o
+[1608/1912] Compiling C object libsystem.a.p/hw_tpm_tpm_ppi.c.o
+[1609/1912] Compiling C object libsystem.a.p/hw_timer_hpet.c.o
+[1610/1912] Compiling C object libsystem.a.p/hw_scsi_scsi-bus.c.o
+[1611/1912] Compiling C object libsystem.a.p/hw_usb_combined-packet.c.o
+[1612/1912] Compiling C object libsystem.a.p/hw_sd_sd.c.o
+[1613/1912] Compiling C object libsystem.a.p/hw_ssi_intel-apl-spi.c.o
+[1614/1912] Compiling C object libsystem.a.p/hw_tpm_tpm_crb.c.o
+[1615/1912] Compiling C object libsystem.a.p/hw_usb_pcap.c.o
+[1616/1912] Compiling C object libsystem.a.p/hw_scsi_megasas.c.o
+[1617/1912] Compiling C object libsystem.a.p/hw_usb_libhw.c.o
+[1618/1912] Compiling C object libsystem.a.p/hw_usb_bus.c.o
+[1619/1912] Compiling C object libsystem.a.p/hw_uefi_ovmf-log.c.o
+[1620/1912] Compiling C object libsystem.a.p/hw_usb_core.c.o
+[1621/1912] Compiling C object libsystem.a.p/hw_ufs_lu.c.o
+[1622/1912] Compiling C object libsystem.a.p/hw_usb_desc-msos.c.o
+[1623/1912] Compiling C object libsystem.a.p/hw_usb_hcd-xhci-nec.c.o
+[1624/1912] Compiling C object libsystem.a.p/hw_usb_desc.c.o
+[1625/1912] Compiling C object libsystem.a.p/hw_usb_hcd-xhci-pci.c.o
+[1626/1912] Compiling C object libsystem.a.p/hw_ufs_ufs.c.o
+[1627/1912] Compiling C object libsystem.a.p/hw_usb_hcd-xhci-sysbus.c.o
+[1628/1912] Compiling C object libsystem.a.p/hw_usb_dev-hid.c.o
+[1629/1912] Compiling C object libsystem.a.p/hw_usb_dev-hub.c.o
+[1630/1912] Compiling C object libsystem.a.p/hw_usb_dev-wacom.c.o
+[1631/1912] Compiling C object libsystem.a.p/hw_usb_dev-storage-bot.c.o
+[1632/1912] Compiling C object libsystem.a.p/hw_usb_dev-storage-classic.c.o
+[1633/1912] Compiling C object libsystem.a.p/hw_usb_hcd-ohci-pci.c.o
+[1634/1912] Compiling C object libsystem.a.p/hw_usb_hcd-ehci-pci.c.o
+[1635/1912] Compiling C object libsystem.a.p/hw_usb_dev-storage.c.o
+[1636/1912] Compiling C object libsystem.a.p/hw_usb_dev-network.c.o
+[1637/1912] Compiling C object libsystem.a.p/hw_usb_dev-audio.c.o
+[1638/1912] Compiling C object libsystem.a.p/hw_usb_dev-uas.c.o
+[1639/1912] Compiling C object libsystem.a.p/hw_usb_dev-serial.c.o
+[1640/1912] Compiling C object libsystem.a.p/hw_usb_hcd-uhci.c.o
+[1641/1912] Compiling C object libsystem.a.p/hw_vfio_container.c.o
+[1642/1912] Compiling C object libsystem.a.p/hw_usb_hcd-ehci.c.o
+[1643/1912] Compiling C object libsystem.a.p/hw_usb_dev-smartcard-reader.c.o
+[1644/1912] Compiling C object libsystem.a.p/hw_vfio_kvm-helpers.c.o
+[1645/1912] Compiling C object libsystem.a.p/hw_usb_hcd-xhci.c.o
+[1646/1912] Compiling C object libsystem.a.p/hw_vfio_helpers.c.o
+[1647/1912] Compiling C object libsystem.a.p/hw_usb_dev-mtp.c.o
+[1648/1912] Compiling C object libsystem.a.p/hw_usb_u2f.c.o
+[1649/1912] Compiling C object libsystem.a.p/hw_nvme_ctrl.c.o
+[1650/1912] Compiling C object libsystem.a.p/hw_usb_u2f-passthru.c.o
+[1651/1912] Compiling C object libsystem.a.p/hw_vfio_cpr.c.o
+[1652/1912] Compiling C object libsystem.a.p/hw_vfio_igd.c.o
+[1653/1912] Compiling C object libsystem.a.p/hw_vfio_cpr-legacy.c.o
+[1654/1912] Compiling C object libsystem.a.p/hw_vfio_device.c.o
+[1655/1912] Compiling C object libsystem.a.p/hw_vfio_region.c.o
+[1656/1912] Compiling C object libsystem.a.p/hw_vfio-user_container.c.o
+[1657/1912] Compiling C object libsystem.a.p/hw_usb_hcd-ohci.c.o
+[1658/1912] Compiling C object libsystem.a.p/hw_vfio_cpr-iommufd.c.o
+[1659/1912] Compiling C object libsystem.a.p/hw_vfio_pci-quirks.c.o
+[1660/1912] Compiling C object libsystem.a.p/hw_vfio_migration-multifd.c.o
+[1661/1912] Compiling C object libsystem.a.p/hw_vfio_display.c.o
+[1662/1912] Compiling C object libsystem.a.p/hw_virtio_iothread-vq-mapping.c.o
+[1663/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-bus.c.o
+[1664/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-vsock-common.c.o
+[1665/1912] Compiling C object libsystem.a.p/hw_vfio-user_proxy.c.o
+[1666/1912] Compiling C object libsystem.a.p/hw_vfio-user_pci.c.o
+[1667/1912] Compiling C object libsystem.a.p/hw_virtio_vdpa-dev.c.o
+[1668/1912] Compiling C object libsystem.a.p/hw_vfio_migration.c.o
+[1669/1912] Compiling C object libsystem.a.p/hw_vfio_pci.c.o
+[1670/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-config-io.c.o
+[1671/1912] Compiling C object libsystem.a.p/hw_vfio-user_device.c.o
+[1672/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-qmp.c.o
+[1673/1912] Compiling C object libsystem.a.p/hw_vfio_listener.c.o
+[1674/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-kernel.c.o
+[1675/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-iova-tree.c.o
+[1676/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-iommu.c.o
+[1677/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-gpio.c.o
+[1678/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-rng.c.o
+[1679/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-input.c.o
+[1680/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-mmio.c.o
+[1681/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-crypto.c.o
+[1682/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-rtc.c.o
+[1683/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-spi.c.o
+[1684/1912] Compiling C object libsystem.a.p/hw_vfio_iommufd.c.o
+[1685/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-snd.c.o
+[1686/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-test-device.c.o
+[1687/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-gpio-pci.c.o
+[1688/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-base.c.o
+[1689/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-i2c.c.o
+[1690/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-rng-pci.c.o
+[1691/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-snd-pci.c.o
+[1692/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-i2c-pci.c.o
+[1693/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user.c.o
+[1694/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-rtc.c.o
+[1695/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-shadow-virtqueue.c.o
+[1696/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-test-device-pci.c.o
+[1697/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-rng.c.o
+[1698/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-input-pci.c.o
+[1699/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-spi-pci.c.o
+[1700/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-vsock.c.o
+[1701/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-rtc-pci.c.o
+[1702/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-pmem.c.o
+[1703/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-vsock.c.o
+[1704/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-vsock-pci.c.o
+[1705/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-pci.c.o
+[1706/1912] Compiling C object libsystem.a.p/hw_virtio_virtio.c.o
+[1707/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-fs-pci.c.o
+[1708/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-balloon.c.o
+[1709/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-scsi-pci.c.o
+[1710/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-input-host-pci.c.o
+[1711/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-fs.c.o
+[1712/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-vsock-pci.c.o
+[1713/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-crypto-pci.c.o
+[1714/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-rng-pci.c.o
+[1715/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-balloon-pci.c.o
+[1716/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-rtc-pci.c.o
+[1717/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-scsi-pci.c.o
+[1718/1912] Compiling C object libsystem.a.p/hw_virtio_vhost.c.o
+[1719/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-blk-pci.c.o
+[1720/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-blk-pci.c.o
+[1721/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-user-scsi-pci.c.o
+[1722/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-pmem-pci.c.o
+[1723/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-iommu-pci.c.o
+[1724/1912] Compiling C object libsystem.a.p/hw_virtio_vdpa-dev-pci.c.o
+[1725/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-mem-pci.c.o
+[1726/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-input-pci.c.o
+[1727/1912] Compiling C object libsystem.a.p/hw_watchdog_watchdog.c.o
+[1728/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-hmp-cmds.c.o
+[1729/1912] Compiling C object libsystem.a.p/hw_watchdog_wdt_ib700.c.o
+[1730/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-9p-pci.c.o
+[1731/1912] Compiling C object libsystem.a.p/hw_xen_xen-backend.c.o
+[1732/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-net-pci.c.o
+[1733/1912] Compiling C object libsystem.a.p/hw_xen_xen-bus-helper.c.o
+[1734/1912] Compiling C object libsystem.a.p/hw_xen_xen_devconfig.c.o
+[1735/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-serial-pci.c.o
+[1736/1912] Compiling C object libsystem.a.p/hw_virtio_vhost-vdpa.c.o
+[1737/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-acpi.c.o
+[1738/1912] Compiling C object libsystem.a.p/hw_xen_xen_pvdev.c.o
+[1739/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-mem.c.o
+[1740/1912] Compiling C object libsystem.a.p/hw_virtio_virtio-md-pci.c.o
+[1741/1912] Compiling C object libsystem.a.p/gdbstub_syscalls.c.o
+[1742/1912] Compiling C object libsystem.a.p/hw_xen_xen-legacy-backend.c.o
+[1743/1912] Compiling C object libsystem.a.p/hw_xen_xen_stubs.c.o
+[1744/1912] Compiling C object libsystem.a.p/cpu-target.c.o
+[1745/1912] Compiling C object libsystem.a.p/system_balloon.c.o
+[1746/1912] Compiling C object libsystem.a.p/system_arch_init.c.o
+[1747/1912] Compiling C object libsystem.a.p/block_blkreplay.c.o
+[1748/1912] Compiling C object libsystem.a.p/hw_watchdog_wdt_i6300esb.c.o
+[1749/1912] Compiling C object libsystem.a.p/gdbstub_system.c.o
+[1750/1912] Compiling C object libsystem.a.p/block_block-ram-registrar.c.o
+[1751/1912] Compiling C object libsystem.a.p/system_exit-with-parent.c.o
+[1752/1912] Compiling C object libsystem.a.p/block_qapi-system.c.o
+[1753/1912] Compiling C object libsystem.a.p/system_bootdevice.c.o
+[1754/1912] Compiling C object libsystem.a.p/system_cpu-timers.c.o
+[1755/1912] Compiling C object libsystem.a.p/system_dirtylimit.c.o
+[1756/1912] Compiling C object libsystem.a.p/system_ioport.c.o
+[1757/1912] Compiling C object libsystem.a.p/hw_xen_xen-bus.c.o
+[1758/1912] Compiling C object libsystem.a.p/system_memory_mapping.c.o
+[1759/1912] Compiling C object libsystem.a.p/system_dma-helpers.c.o
+[1760/1912] Compiling C object libsystem.a.p/system_runstate-action.c.o
+[1761/1912] Compiling C object libsystem.a.p/system_ram-block-attributes.c.o
+[1762/1912] Compiling C object libsystem.a.p/system_globals.c.o
+[1763/1912] Compiling C object libsystem.a.p/system_rtc.c.o
+[1764/1912] Compiling C object libsystem.a.p/system_ram-discard-manager.c.o
+[1765/1912] Compiling C object libsystem.a.p/system_tpm.c.o
+[1766/1912] Compiling C object libsystem.a.p/system_qtest.c.o
+[1767/1912] Compiling C object libsystem.a.p/system_qdev-monitor.c.o
+[1768/1912] Compiling C object libsystem.a.p/system_async-teardown.c.o
+[1769/1912] Compiling C object libsystem.a.p/gdbstub_gdbstub.c.o
+[1770/1912] Compiling C object libsystem.a.p/system_watchpoint.c.o
+[1771/1912] Compiling C object libsystem.a.p/system_runstate-hmp-cmds.c.o
+[1772/1912] Compiling C object libsystem.a.p/page-vary-system.c.o
+[1773/1912] Compiling C object libsystem.a.p/target-info-qom.c.o
+[1774/1912] Compiling C object libsystem.a.p/block_monitor_block-hmp-cmds.c.o
+[1775/1912] Compiling C object libsystem.a.p/ui_dbus-chardev.c.o
+[1776/1912] Compiling C object libsystem.a.p/system_tpm-hmp-cmds.c.o
+[1777/1912] Compiling C object libsystem.a.p/ui_dbus-listener.c.o
+[1778/1912] Compiling C object libsystem.a.p/hw_display_virtio-gpu-base.c.o
+[1779/1912] Compiling C object libsystem.a.p/ui_dbus.c.o
+[1780/1912] Compiling C object libsystem.a.p/ui_dbus-error.c.o
+[1781/1912] Compiling C object libsystem.a.p/hw_display_virtio-gpu-udmabuf.c.o
+[1782/1912] Compiling C object libsystem.a.p/accel_qtest_qtest.c.o
+[1783/1912] Compiling C object libsystem.a.p/system_runstate.c.o
+[1784/1912] Compiling C object libsystem.a.p/system_memory.c.o
+[1785/1912] Compiling C object libsystem.a.p/ui_dbus-clipboard.c.o
+[1786/1912] Compiling C object libsystem.a.p/hw_display_vhost-user-gpu.c.o
+[1787/1912] Compiling C object libsystem.a.p/hw_display_virtio-gpu-pci.c.o
+[1788/1912] Compiling C object libsystem.a.p/ui_dbus-console.c.o
+[1789/1912] Compiling C object libsystem.a.p/hw_display_virtio-vga.c.o
+[1790/1912] Compiling C object libsystem.a.p/system_physmem.c.o
+[1791/1912] Compiling C object libsystem.a.p/hw_uefi_var-service-core.c.o
+[1792/1912] Compiling C object libsystem.a.p/system_device_tree.c.o
+[1793/1912] Compiling C object libsystem.a.p/hw_uefi_var-service-pcap.c.o
+[1794/1912] Compiling C object libsystem.a.p/hw_display_vhost-user-gpu-pci.c.o
+[1795/1912] Compiling C object libsystem.a.p/system_cpus.c.o
+[1796/1912] Compiling C object libsystem.a.p/hw_uefi_var-service-auth.c.o
+[1797/1912] Compiling C object libsystem.a.p/hw_uefi_var-service-utils.c.o
+[1798/1912] Compiling C object libsystem.a.p/hw_uefi_var-service-vars.c.o
+[1799/1912] Compiling C object libsystem.a.p/hw_uefi_var-service-guid.c.o
+[1800/1912] Compiling C object libsystem.a.p/hw_uefi_var-service-policy.c.o
+[1801/1912] Compiling C object libsystem.a.p/hw_uefi_var-service-json.c.o
+[1802/1912] Compiling C object libsystem.a.p/hw_uefi_var-service-pkcs7-stub.c.o
+[1803/1912] Compiling C object libcommon.a.p/disas_objdump.c.o
+[1804/1912] Compiling C object libcommon.a.p/target-info.c.o
+[1805/1912] Compiling C object libsystem.a.p/system_vl.c.o
+[1806/1912] Compiling C object libcommon.a.p/hw_core_cpu-common.c.o
+[1807/1912] Compiling C object libcommon.a.p/page-vary-common.c.o
+[1808/1912] Compiling C object libcommon.a.p/cpu-common.c.o
+[1809/1912] Compiling C object libcommon.a.p/hw_core_machine-smp.c.o
+[1810/1912] Compiling C object libsystem.a.p/hw_uefi_var-service-sysbus.c.o
+[1811/1912] Compiling C object libsystem.a.p/hw_display_vhost-user-vga.c.o
+[1812/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_machine.c.o
+[1813/1912] Compiling C object libcommon.a.p/accel_accel-common.c.o
+[1814/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_arch_memory_mapping.c.o
+[1815/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_monitor.c.o
+[1816/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_bpt_helper.c.o
+[1817/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_excp_helper.c.o
+[1818/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_fpu_helper.c.o
+[1819/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_cpu-apic.c.o
+[1820/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_cpu-system.c.o
+[1821/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_tdx.c.o
+[1822/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_tcg-cpu.c.o
+[1823/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_emulate_x86_mmu.c.o
+[1824/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_seg_helper.c.o
+[1825/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_emulate_x86_helpers.c.o
+[1826/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_sev.c.o
+[1827/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_multiboot.c.o
+[1828/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_emulate_x86_flags.c.o
+[1829/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_svm_helper.c.o
+[1830/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_mshv_msr.c.o
+[1831/1912] Compiling C object libsystem.a.p/hw_display_virtio-gpu.c.o
+[1832/1912] Compiling C object libsystem.a.p/hw_display_cirrus_vga.c.o
+[1833/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_monitor.c.o
+[1834/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_e820_memory_layout.c.o
+[1835/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_mshv_mshv-cpu.c.o
+[1836/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_fw_cfg.c.o
+[1837/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_misc_helper.c.o
+[1838/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_x86.c.o
+[1839/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_x86-iommu.c.o
+[1840/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_vmmouse.c.o
+[1841/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_microvm-dt.c.o
+[1842/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_emulate_x86_decode.c.o
+[1843/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_emulate_x86_emu.c.o
+[1844/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_smm_helper.c.o
+[1845/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_acpi-microvm.c.o
+[1846/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_x86-cpu.c.o
+[1847/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_isapc.c.o
+[1848/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_microvm.c.o
+[1849/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_intel_iommu_accel.c.o
+[1850/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_pc_q35.c.o
+[1851/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_x86-common.c.o
+[1852/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_amd_iommu.c.o
+[1853/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_vapic.c.o
+[1854/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_xen_gnttab.c.o
+[1855/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_port92.c.o
+[1856/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_acpi-common.c.o
+[1857/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_tdvf-hob.c.o
+[1858/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_pc_sysfw.c.o
+[1859/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_pc_sysfw_ovmf.c.o
+[1860/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_sgx.c.o
+[1861/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_sgx-epc.c.o
+[1862/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_tdvf.c.o
+[1863/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_i8259.c.o
+[1864/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_ioapic.c.o
+[1865/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_xen_overlay.c.o
+[1866/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_pc_piix.c.o
+[1867/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_apic.c.o
+[1868/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_i8254.c.o
+[1869/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_clock.c.o
+[1870/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_xen_primary_console.c.o
+[1871/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_confidential-guest.c.o
+[1872/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_acpi-build.c.o
+[1873/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_vmport.c.o
+[1874/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_cpu-dump.c.o
+[1875/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_xen_xen_platform.c.o
+[1876/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_gdbstub.c.o
+[1877/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_access.c.o
+[1878/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_xsave_helper.c.o
+[1879/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_host-cpu.c.o
+[1880/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target-info-stub.c.o
+[1881/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_xen_evtchn.c.o
+[1882/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_helper.c.o
+[1883/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_bpt_helper.c.o
+[1884/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_tcg-cpu.c.o
+[1885/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_pc.c.o
+[1886/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_cc_helper.c.o
+[1887/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_xen_xenstore.c.o
+[1888/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_mpx_helper.c.o
+[1889/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_misc_helper.c.o
+[1890/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_xenstore_impl.c.o
+[1891/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_intel_iommu.c.o
+[1892/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_excp_helper.c.o
+[1893/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_int_helper.c.o
+[1894/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_remote_memory.c.o
+[1895/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_mem_helper.c.o
+[1896/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_remote_proxy-memory-listener.c.o
+[1897/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_block_dataplane_xen-block.c.o
+[1898/1912] Compiling C object libqemu-x86_64-softmmu.a.p/dump_win_dump-x86.c.o
+[1899/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_intc_apic_common.c.o
+[1900/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_intc_apic.c.o
+[1901/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_isa_lpc_ich9.c.o
+[1902/1912] Compiling C object libqemu-x86_64-softmmu.a.p/accel_kvm_kvm-accel-ops.c.o
+[1903/1912] Compiling C object libqemu-x86_64-softmmu.a.p/hw_intc_ioapic.c.o
+[1904/1912] Compiling C object qemu-system-x86_64.p/system_main.c.o
+[1905/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_seg_helper.c.o
+[1906/1912] Compiling C object libqemu-x86_64-softmmu.a.p/accel_kvm_kvm-all.c.o
+[1907/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_cpu.c.o
+[1908/1912] Compiling C object libsystem.a.p/hw_display_vmware_vga.c.o
+[1909/1912] Compiling C object libcommon.a.p/fpu_softfloat.c.o
+[1910/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_fpu_helper.c.o
+[1911/1912] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_translate.c.o
+[1912/1912] Linking target qemu-system-x86_64
+4338e982d1b935e01c20ce1a5ac6d2e7cca006d33305c19b0b249be99610748e  tmp/gr86-emmc-batch/pc-vtd-spi/qemu-system-x86_64-vmvga-uart5aee-5ac0-5abc-tx-readback-emmc-batch-classified-handshake-irq-madt-pc-vtd-spi
+=== runtime.sh (podman) ===
+tmp/vmvga-runtime-20261217/dxvk-native-2.7.1-steamrt-sniper.tar.gz.part: OK
+tmp/vmvga-runtime-20261217/dxvk-native-2.7.1-steamrt-sniper.tar.gz: OK
+Using existing local image gr86-vmvga-emmc-probe:local
+QNX host loader and DXVK dependencies verified
+=== artifact sha256 ===
+4338e982d1b935e01c20ce1a5ac6d2e7cca006d33305c19b0b249be99610748e  tmp/gr86-emmc-batch/pc-vtd-spi/qemu-system-x86_64-vmvga-uart5aee-5ac0-5abc-tx-readback-emmc-batch-classified-handshake-irq-madt-pc-vtd-spi
+BUILD_ALL_DONE

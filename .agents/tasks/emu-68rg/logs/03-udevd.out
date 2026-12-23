@@ -1,0 +1,9 @@
+
+===== CMD 0: /lib/systemd/systemd-udevd --daemon --children-max=11; sleep 2; udevadm trigger --action=add --subsystem-match=block; udevadm settle -t 20; echo UDEV_START_OK =====
+/lib/systemd/systemd-udevd --daemon --children-max=11; sleep 2; udevadm  trigger --action=add --subsystem-match=block; udevadm settle -t 20; echo UDEV_ST ART_OK
+starting version 230
+echo R3M0""X
+UDEV_START_OK
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# 

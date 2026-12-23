@@ -1,0 +1,7 @@
+{
+  "task_id": "task-wireless-session-step9",
+  "task_description": "Plan step 9 (wireless CarPlay session bring-up) in bench/emulation only: prove a scripted phone-class peer completes SoftAP join, DHCP, Bonjour resolve, pair-setup/pair-verify (with a shimmed libipod-auth MFi boundary and a bench certificate), and AirPlay session setup to the stock AirPlay core on TCP :7000, with the steps 1-8 plumbing live; probe iAP2-over-CarPlay plugin activation, media/touch construction, and stock carplayd liveness in the factory runtime; deliver EVIDENCE.md, a mergeable step-9 status section, and an explicit carried [GAP] list. Additive bench files only; all ten existing wireless-carplay benches must stay green.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}

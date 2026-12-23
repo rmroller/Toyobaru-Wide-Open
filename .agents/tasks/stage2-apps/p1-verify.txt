@@ -1,0 +1,93 @@
+﻿run 2026-12-22T02:17:15
+== process cmdlines containing Toyobaru-Open-Headunit (excluding foreign robocopy 5544):
+== emulator processes launched from DEST:
+5544 Robocopy.exe old-path-in-cmdline=True
+460 python.exe old-path-in-cmdline=False
+54552 python.exe old-path-in-cmdline=False
+27772 wsl.exe old-path-in-cmdline=False
+50304 wsl.exe old-path-in-cmdline=False
+44596 qemu-system-x86_64.exe old-path-in-cmdline=False
+17124 A14Panel.exe old-path-in-cmdline=False
+== podman container mounts:
+gr86-whpx-c47875916b42473c86a6aa3633b44980
+== active-path grep for Toyobaru-Open-Headunit (files scanned: 1061):
+\.agents\tasks\emu-cluster-1to1\work\boot1.out:2
+\.agents\tasks\emu-cluster-1to1\work\boot1.out:3
+\.agents\tasks\emu-cluster-1to1\work\boot2.out:2
+\.agents\tasks\emu-cluster-1to1\work\boot2.out:3
+\.agents\tasks\emu-cluster-1to1\work\boot3.out:2
+\.agents\tasks\emu-cluster-1to1\work\boot3.out:3
+\.agents\tasks\emu-cluster-1to1\work\boot4.out:2
+\.agents\tasks\emu-cluster-1to1\work\boot4.out:3
+\.agents\tasks\emu-cluster-1to1\work\boot5.out:2
+\.agents\tasks\emu-cluster-1to1\work\boot5.out:3
+\.agents\tasks\emu-cluster-1to1\work\boot6.out:2
+\.agents\tasks\emu-cluster-1to1\work\boot6.out:3
+\.agents\tasks\emu-cluster-1to1\work\nav-stage.err:2
+\.agents\tasks\emu-cluster-1to1\work\nav-stage.err:4
+\.agents\tasks\emu-cluster-1to1\work\r-redo.log:511
+\.agents\tasks\emu-cluster-1to1\work\r-redo.log:862
+\.agents\tasks\emu-cluster-1to1\work\r-redo.log:1179
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:1
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:2
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:3
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:4
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:5
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:6
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:7
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:8
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:9
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:10
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:11
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:12
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:13
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:14
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:15
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:16
+\.agents\tasks\emu-cluster-1to1\work\r-redo.ps1:17
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.log:13
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.log:586
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.log:676
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.log:683
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.ps1:1
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.ps1:2
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.ps1:3
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.ps1:4
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.ps1:5
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.ps1:6
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.ps1:7
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.ps1:8
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.ps1:9
+\.agents\tasks\emu-cluster-1to1\work\r-redo2.ps1:10
+\.agents\tasks\emu-cluster-1to1\work\x-all.err.log:6
+\.agents\tasks\emu-cluster-1to1\work\x-all.err.log:9
+\.agents\tasks\emu-cluster-1to1\work\x-all.err.log:18
+\.agents\tasks\emu-cluster-1to1\work\x-boot.out.txt:2
+\.agents\tasks\emu-cluster-1to1\work\x-boot.out.txt:3
+\.agents\tasks\emu-cluster-1to1\work\x2-boot.out.txt:2
+\.agents\tasks\emu-cluster-1to1\work\x2-boot.out.txt:3
+== stale <repo>\local-data layout refs in active code:
+\.agents\tasks\emu-cluster-1to1\work\field_reconcile.json:3: "metercore": "local-data\\firmware\\us\\a14\\extracted\\qnx_fs\\early\\usr\\bin\\MeterCore",
+\.agents\tasks\emu-cluster-1to1\work\metcore.py:13: METERCORE = REPO / "local-data/firmware/us/a14/extracted/qnx_fs/early/usr/bin/MeterCore"
+\.agents\tasks\emu-cluster-1to1\work\met_dispatch.json:2: "binary": "local-data\\firmware\\us\\a14\\extracted\\qnx_fs\\early\\usr\\bin\\MeterCore",
+\.agents\tasks\emu-cluster-1to1\work\readers.py:12: MIDDRAW = WORK.parents[3] / "local-data/firmware/us/a14/extracted/qnx_fs/early/usr/bin/MIDDraw"
+== shortcuts:
+Launch GR86 Emulator with Cluster (Wide-Open).lnk: -NoLogo -NoProfile -File "D:\Downloads\Kiro WorkSpaces\Toyobaru-Wide-Open\headunit-emu\paired-a14\Start-HeadunitWithCluster.WideOpen.ps1" | D:\Downloads\Kiro WorkSpaces\Toyobaru-Wide-Open\headunit-emu\paired-a14
+Launch GR86 Emulator with Cluster.lnk: -NoLogo -NoProfile -File "D:\Downloads\Kiro WorkSpaces\Toyobaru-Wide-Open\headunit-emu\paired-a14\Start-HeadunitWithCluster.ps1" | D:\Downloads\Kiro WorkSpaces\Toyobaru-Wide-Open\headunit-emu\paired-a14
+== tests:
+py : ....
+At D:\Downloads\Kiro WorkSpaces\Toyobaru-Wide-Open\.agents\tasks\stage2-apps\p1-verify.ps1:31 char:6
++ Log (py -3.12 -B -m unittest test_native_meter 2>&1); Log "unittest r ...
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (....:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 4 tests in 0.931s
+
+OK
+unittest rc=0
+py_compile firmware_vm.py rc=0
+sh -n prepare_stock_linux_pair_disks.sh rc=0
+cluster-page.ps1 -List page count: 49
+done

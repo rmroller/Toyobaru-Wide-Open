@@ -1,0 +1,7 @@
+{
+  "task_id": "task-iap2-identification-shim",
+  "task_description": "Build and bench-verify (NO hardware) gr86_cp_ident_shim.so, an LD_PRELOAD shim for ipod-player.service (/bin/iPodPlayerCore.out, sole caller of iAP2ServiceDeviceDiscovered, verified from dump RE) that replaces the accessory iAP2 identification record at device-discovery time: ported 68RG identification.c/registration.c/player.c logic against the stock libipod-iap2-session.so ABI, a fail-closed readiness adapter (AP profile probe + gr86_ap_answerer readiness marker + wireless_id 0x0300 with live-record collision guard), and an additive Unicorn bench (verify_cp_ident_shim.py) proving not-ready pass-through, ready-path extended-record parseability by the stock parse functions, memory safety, and construction-failure fallback. The 0x5702->0x5703 flow stays bound to the existing gr86_ap_answerer process (design decision: NOT the 68RG in-player phone.c callback model). All 18 QEMU bench runners and 5 host Unicorn benches stay green. No hardware; local commits only, never push.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}

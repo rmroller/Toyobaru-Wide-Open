@@ -1,0 +1,7 @@
+{
+  "task_id": "task-wireless-bt-handoff",
+  "task_description": "Execute plan step 8 (Bluetooth discovery + WiFi credential handoff) for wireless CarPlay on the GR86 68RG head unit, in bench/emulation only. Build the mandatory BlueZ co-agent (risk3: production BT advertisement has no Apple record) serving the recovered 'Wireless iAP' SDP record verbatim on stock BlueZ 5.41, prove a peer controller completes browse -> pair -> RFCOMM-connect in the btvirt bench; resolve sub-gap (a) CSR co-drive (BlueZ alongside proc_tel on ttyS1) as far as emulation allows, delivering a verdict plus a written runtime-only hardware test procedure; resolve sub-gap (b) RFCOMM-to-gateway wiring by analyzing libaaam.so framing on both sides of /tmp/AAAM_plugin_sock, documenting the join design and prototyping it in the bench; map the RequestAccessoryWiFiConfigurationInformation (0x5702) credential answer to the steps 1-7 AP profile. Done = GR86_COAGENT_RFCOMM_VERIFIED in the btvirt bench plus the documented gateway-join design with explicit remaining [GAP]s. Steps 9/10 out of scope. No hardware access; hardware steps are written procedures only. Local commits only, never push.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004"],
+  "blocked_reason": null
+}

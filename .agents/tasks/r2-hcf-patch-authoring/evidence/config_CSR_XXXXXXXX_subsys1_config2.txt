@@ -1,0 +1,12 @@
+﻿subsys=1 config=2 records=11 len=176
+  @0x0008 id=0x2495 len=2   data=81 ff
+  @0x000e id=0x249b len=22  data=82 02 0a 06 82 fc fc 82 fc fc 82 32 10 82 ee ee 82 ee ee 82 ee ee
+  @0x0028 id=0x01ea len=4   data=0e 82 10 00
+  @0x0030 id=0x019a len=6   data=82 03 fd 82 b0 00
+  @0x003a id=0x01bf len=3   data=82 08 2e
+  @0x0042 id=0x0003 len=2   data=34 00
+  @0x0048 id=0x0017 len=1   data=03
+  @0x004e id=0x0021 len=1   data=00
+  @0x0054 id=0x241b len=65  data=82 40 42 00 82 40 4b 82 01 40 82 f3 00 82 40 68 00 82 40 77 82 01 40 82 f7 00 82 40 a5 00 82 40 be 82 01 40 82 fb 00 82 41 05 00 82 41 2b 82 01 40 82 ff 00 82 41 9e 00 82 41 db 82 01 40 82 03 00
+  @0x009a id=0x00ef len=12  data=82 ff ff 82 fe 8f 82 ff 9b 82 87 5b
+  @0x00aa id=0x00da len=1   data=07

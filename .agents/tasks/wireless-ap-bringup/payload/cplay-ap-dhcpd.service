@@ -1,0 +1,18 @@
+[Unit]
+Description=Dynamic Host Configuration Protocol (DHCP) for wireless LAN
+After=syslog.target network.target cplay-ap.service
+Conflicts=dhcpd.service
+
+[Service]
+Type=forking
+PIDFile=/var/run/dhcpd.pid
+Environment="WLAN_INTERFACE=wlan0"
+KillSignal=SIGQUIT
+ExecStartPre=/bin/mkdir -p /var/ADIT/persistent/carplay
+ExecStartPre=/sbin/ifconfig $WLAN_INTERFACE up 10.0.0.1 netmask 255.255.255.0
+ExecStartPre=/bin/touch /var/ADIT/persistent/carplay/dhcpd.leases
+ExecStartPre=/bin/sleep 1
+ExecStart=/usr/sbin/dhcpd -cf /etc/hostapd/cplay-dhcpd.conf -lf /var/ADIT/persistent/carplay/dhcpd.leases -q $WLAN_INTERFACE
+
+[Install]
+WantedBy=multi-user.target

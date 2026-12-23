@@ -1,0 +1,33 @@
+
+===== CMD 0: rm -rf /tmp/prcm; LD_LIBRARY_PATH=/usr/lib64:/usr/lib nohup /usr/bin/prcm > /tmp/prcm.log 2>&1 & =====
+rm -rf /tmp/prcm; LD_LIBRARY_PATH=/usr/lib64:/usr/lib nohup /usr/bin/prc m > /tmp/prcm.log 2>&1 &
+[6] 756
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# 
+===== CMD 1: sleep 20; ls /tmp/prcm/ /tmp/prcm/current_phase/ 2>/dev/null; echo PRCM_OK =====
+sleep 20; ls /tmp/prcm/ /tmp/prcm/current_phase/ 2>/dev/null; echo PRCM_ OK
+echo R3M1""X
+/tmp/prcm/:
+componentPhaseInfo  current_phase
+
+/tmp/prcm/current_phase/:
+1
+PRCM_OK
+sh-3.2# echo R3M1""X
+R3M1X
+sh-3.2# 
+===== CMD 2: printf 'TG1CMM160-770' > /usr/etc/version/linux/msoc_ver; LD_LIBRARY_PATH=/usr/lib64:/usr/lib HOME=/home/ivilinux nohup su ivilinux -c '/usr/bin/soft_vup' > /tmp/sv.log 2>&1 & =====
+printf 'TG1CMM160-770' > /usr/etc/version/linux/msoc_ver; LD_LIBRARY_PAT H=/usr/lib64:/usr/lib HOME=/home/ivilinux nohup su ivilinux -c '/usr/bin/soft_vu p' > /tmp/sv.log 2>&1 &
+[7] 772
+sh-3.2# echo R3M2""X
+R3M2X
+sh-3.2# 
+===== CMD 3: sleep 8; SVPID=$(pgrep -f /usr/bin/soft_vup | head -1); echo SVPID=$SVPID; ps aux | grep soft_vup | grep -v grep =====
+sleep 8; SVPID=$(pgrep -f /usr/bin/soft_vup | head -1); echo SVPID=$SVPI D; ps aux | grep soft_vup | grep -v grep
+echo R3M3""X
+SVPID=772
+ivilinux   772 77.5  1.2 881872 36352 ?        Sl   08:34   0:07 /usr/bin/soft_vup
+sh-3.2# echo R3M3""X
+R3M3X
+sh-3.2# 

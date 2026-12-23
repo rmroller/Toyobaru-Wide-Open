@@ -1,0 +1,7 @@
+{
+  "task_id": "task-wireless-ap-bringup",
+  "task_description": "Execute and validate steps 1-7 of the GR86 wireless CarPlay enablement plan in emulation only: offline AP_CFG validation against the dump's unifi_sdio.ko, SoftAP bring-up procedure (iwpriv sapconfig/sapstart, no module reload), wlan0 interface naming sequenced before mdnsd registration, stock cplay-dhcpd.conf DHCP on 10.0.0.1/24, CarPlay firewall block with a persistent re-apply service sequenced after tcf_network_manager, Bonjour _airplay._tcp on wlan0, and the one-line carplay.cfg delta (uncomment extended-features-1 vocoderInfo). Final validation: in the hwsim/btvirt bench guest a peer station associates, obtains a 10.0.0.0/24 DHCP lease, resolves _airplay._tcp and opens TCP to :7000, with per-hop evidence and documented emulation boundaries. Steps 8 and 10 are out of scope. No hardware access; local commits only, never push.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}

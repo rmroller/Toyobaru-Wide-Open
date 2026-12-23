@@ -1,0 +1,33 @@
+images/board.py:124:    run('podman', 'run', '--rm', '--pull', 'never', '--network', 'none', '--read-only',
+=== import proof (dies at prepare_qnx_update_card import without the module) ===
+IMPORT_OK build_card: <function build_card at 0x7a35799f00d0>
+=== prepare.py --stock-only (ROOT=/mnt/d/pv68rg) ===
+Release ZIP SHA-256 matched
+Verified tmp/a14/QNX_rfs.img
+Verified tmp/linux/rb_update_2025_GR86_HU_A_14/TG1CMM/Linux_rfs.img
+Verified tmp/a14/NAVIHVOS_linux.config_1.sign.bin
+Verified tmp/a14/NAVIHVOS_linux.config_6.bin
+Verified tmp/a14/NAVIHVOS_bzImage.sign.bin
+Verified tmp/a14/NAVIHVOS_linux.config_2.sign.bin
+Verified tmp/a14/NAVIHVOS_linux.config_4.bin
+Verified tmp/a14/hvImage_abl_emmc.img
+Verified tmp/a14/NAVIHVOS_linux.config_3.sign.bin
+Verified tmp/a14/NAVIHVOS_mount_qnxrootfs_1.sh.bin
+Verified tmp/a14/NAVIHVOS_linux.config_5.sign.bin
+Verified tmp/gr86-kernel
+Verified tmp/a14/NAVIHVOS_linux.config_2.bin
+Verified tmp/a14/NAVIHVOS_linux.config_3.bin
+Verified tmp/a14/NAVIHVOS_linux.config_6.sign.bin
+Verified tmp/a14/NAVIHVOS_linux.config_4.sign.bin
+Verified tmp/a14/NAVIHVOS_mount_qnxrootfs_2.sh.bin
+Verified tmp/a14/NAVIHVOS_linux.config_1.bin
+Verified tmp/a14/NAVIHVOS_linux.config_5.bin
+Verified tmp/graphics-qnx-fhi-sd-raw.ifs
+Verified tmp/a14/ifs/3.img
+Verified tmp/a14/disassembly/16458-psm-67e23cc688.elf
+Verified tmp/a14/disassembly/16687-libPSM_Manifest.so-5b60c1d651.elf
+Verified tmp/a14/disassembly/16684-libPBM_Manifest.so-75e01a0fee.elf
+Verified tmp/a14/ifs/31.img
+Verified tmp/a14/hv-ifs.img
+Stock A14 boot inputs verified. Keep tmp/ private.
+SUBSTITUTION_DEMO_DONE

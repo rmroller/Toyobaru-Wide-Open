@@ -1,0 +1,7 @@
+{
+  "task_id": "task-wireless-carplay-fw-rewrite",
+  "task_description": "Rewrite the GR86 Denso head-unit WLAN driver to bring up a dedicated AP-type VIF at boot/wifi-on (primary vector), and package it with the already-built iAP2 CarPlay identification shim, wireless SSH, and wired SSH into one dealer-style two-group ALLUPD-NAVI.pkg, with emulation-verified driver behavior, structure-validated package, and a report documenting the honest offline limits and the next on-car session's steps. All work is offline; no SSH/SSM/live-hardware action.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}

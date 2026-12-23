@@ -1,0 +1,8 @@
+
+===== CMD 0: mount -t proc proc /proc; mount -t sysfs sysfs /sys; echo 100 > /proc/sys/fs/mqueue/msg_max; mkdir -p /var/volatile/tmp /var/volatile/log; chmod 1777 /var/volatile/tmp; mkdir -p /tmp/shared/dlt /dev/shm /dev/mqueue; mount -t tmpfs tmpfs /dev/shm; mount -t mqueue none /dev/mqueue; mkdir -p /run/udev /media; mount -t tmpfs tmpfs /run/udev; mkdir -p /run/udev/rules.d; echo BASICS_OK =====
+mount -t proc proc /proc; mount -t sysfs sysfs /sys; echo 100 > /proc/sy s/fs/mqueue/msg_max; mkdir -p /var/volatile/tmp /var/volatile/log; chmod 1777 /v ar/volatile/tmp; mkdir -p /tmp/shared/dlt /dev/shm /dev/mqueue; mount -t tmpfs t mpfs /dev/shm; mount -t mqueue none /dev/mqueue; mkdir -p /run/udev /media; moun t -t tmpfs tmpfs /run/udev; mkdir -p /run/udev/rules.d; echo BASICS_OK
+echo R3M0""X
+BASICS_OK
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# 

@@ -1,0 +1,32 @@
+{
+  "project_type": "Firmware reverse-engineering research repo (GR86/Denso head unit, x86_64 Linux HMI). No compiled product; deliverables are analysis docs plus additive emulation benches.",
+  "language": "Python 3 analysis/bench scripts, bash guest scripts, systemd units, one small C shim",
+  "build_system": "No build system. Benches are Python runners under emulation/experiments/wireless-carplay/ booting cached QEMU guests (radio/hwsim guest at local-data/emulation/linux-hmi/bench/radio-*, factory full-systemd runtime at local-data/emulation/linux-hmi/bench/factory). RE analysis uses pyelftools 0.33 + capstone 5.0.7 + unicorn 2.1.4 from D:\\Downloads\\Kiro WorkSpaces\\.kiro\\.venv.",
+  "test_framework": "Self-checking bench runners printing GR86_*_VERIFIED markers and *_BENCH_EXIT=0 lines to a serial/host log",
+  "build_command": "No build. RE scripts: & \"D:\\Downloads\\Kiro WorkSpaces\\.kiro\\.venv\\Scripts\\python.exe\" -B <script> (foreground-safe).",
+  "test_command": "Benches: uv run --no-project --with unicorn==2.1.4 --with pyelftools python -B emulation/experiments/wireless-carplay/<runner>.py (or the .kiro venv python) from the repo root D:\\Downloads\\Kiro WorkSpaces\\Toyobaru-Open-Headunit. ALWAYS detached: Start-Process with redirected output + poll (Windows foreground commands are killed at ~2-3 min). Regression set: run_bench.py, run_bonjour_bench.py, run_sdp_bench.py, run_coagent_bench.py, run_relay_bench.py, run_credential_bench.py, run_ap_chain_bench.py, run_firewall_bench.py — markers documented in research/connectivity/projection/README.md and wireless-bt-handoff/step-8-status.md.",
+  "verification_instructions": "Each FEAT's verification runs its own scripts/benches. Payload shell scripts: wsl -d Ubuntu -- bash -n <file>; systemd units: wsl -d Ubuntu -- systemd-analyze verify <file>. Grep checks are not verification.",
+  "snapshot_or_generated_files": "None checked in. Raw bench logs, AP credentials (ap-profile.json, ap-cfg.txt), and analysis scripts live in git-ignored local-data/ (local-data/wireless-bt-stock-radio/ for this task's logs; local-data/wireless-plan-extract/ for RE scripts). Docs cite sha256 digests, never raw credentials or identifiers.",
+  "environment_constraints": "Windows host, PowerShell. Foreground commands killed after ~2-3 min — run benches detached (Start-Process + redirected output, poll). Containers: PODMAN ONLY in WSL Ubuntu 22.04 (no Docker). No hardware access — hardware procedures are written, never run. No git pushes/PRs; local commits only. RE tooling only pyelftools/capstone/unicorn (no ghidra/binutils).",
+  "contribution_requirements": "AGENTS.md conventions: [V]/[I]/[GAP] tags on every claim, preserve corrections, keep firmware binaries/keys/credentials/raw identifiers in ignored local-data and cite digests, update reference/provenance/research-sources.md when importing research. 68RG snapshot at .agents/tasks/build-from-68rg/reference/68rg is READ-ONLY source of truth (verify against the 2023 unit's dump on divergence). Additive-only benches: never modify an existing bench file's behavior.",
+  "key_patterns": "Bench runners mirror radio_bench.verify_radio_guest boot path (cached runtime + kernel .deb hash check + overlay modules) or factory_runtime.prepare (full stock systemd boot, payload tar, marker assertions in serial log, poweroff). Analysis scripts are small pyelftools/capstone one-offs kept uncommitted in local-data/wireless-plan-extract/ with .out.txt outputs beside them. Prelinked x86_64 vaddrs: libwcm base 0x30168xxxxx region, libaaam/libiapad base 0x302f000000/0x3027c00000, factory lib 0x389f800000.",
+  "relevant_files": [
+    ".agents/tasks/wireless-bt-stock-radio/plan.md (THE plan: Q1-Q3 cited conclusions, Q4 architecture, items 1-9, Digest)",
+    ".agents/tasks/wireless-bt-handoff/csr-codrive.md (FEAT-002 verdict: hydra ownership chain, architectures A/B/C, hardware procedure style)",
+    ".agents/tasks/wireless-bt-handoff/rfcomm-gateway-wiring.md (gateway framing, conrq pointer 0x3027e19900, accept-leg, GAP-2 trigger)",
+    ".agents/tasks/wireless-bt-handoff/credential-handoff.md (0x5702 stub, 0x5703 injection, AP profile digests, 68RG broker pattern)",
+    ".agents/tasks/wireless-bt-handoff/step-8-status.md (status doc style + existing bench marker list)",
+    ".agents/tasks/resolve-wireless-risks/risk3-bt-advertisement.md (SDP record set, factory record template, accept plumbing)",
+    ".agents/tasks/resolve-wireless-risks/risk5-bt-ap-coexistence.md (iwpriv SAP path, coexistence, hardware procedure rules)",
+    ".agents/tasks/build-from-68rg/reference/68rg/README.md (physical-unit claim, vendor hints)",
+    ".agents/tasks/build-from-68rg/reference/68rg/headunit-emu/CARPLAY.md (live harness = external BT bond, emulator substitute)",
+    ".agents/tasks/build-from-68rg/reference/68rg/headunit-emu/tools/graphics/radio_peer/src/sdp.rs (phone-side SDP probe UUIDs: HFP 0x111e, iap2 decafade, CarPlay d31fbf50)",
+    ".agents/tasks/build-from-68rg/reference/68rg/headunit-emu/tools/ap_bridge/wifi_5703_host.py (guarded 0x5703 broker, G86W framing)",
+    "local-data/wireless-plan-extract/sd_register_disasm.py (planning-produced disasm of CsrBtSdRegister* handlers)",
+    "local-data/wireless-plan-extract/ptest_scan.py + rootfs-extras/usr/lib64/libptest.so (in-dump registration caller example, SendResRegisterService)",
+    "local-data/wireless-plan-extract/wcm_records.py (SDP record parser to reuse for record-byte validation)",
+    "local-data/hu-dump-2026-12-20/rootfs.tar.gz (sha256-verified dump; tel.service at lib/systemd/system/tel.service)",
+    "emulation/experiments/wireless-carplay/verify_csr_ap_config.py (Unicorn harness pattern), run_firewall_bench.py (factory-runtime bench pattern)"
+  ],
+  "directory_structure": "Repo root D:\\Downloads\\Kiro WorkSpaces\\Toyobaru-Open-Headunit: .agents/tasks/<task>/ (task artifacts incl. this one), emulation/experiments/wireless-carplay/ (benches), research/ and reference/ (curated docs), local-data/ (git-ignored: hu-dump-2026-12-20 dump, wireless-plan-extract RE extracts+scripts, wireless-ap-bringup AP profile, wireless-bt-stock-radio for this task's logs), tools/."
+}

@@ -1,0 +1,25 @@
+
+===== CMD 0: pgrep -a systemd-udevd; echo UDEVD_RUNNING =====
+pgrep -a systemd-udevd; echo UDEVD_RUNNING
+620 /lib/systemd/systemd-udevd --daemon --children-max=11
+UDEVD_RUNNING
+sh-3.2# echo R3M0""X
+R3M0X
+sh-3.2# 
+===== CMD 1: udevadm info --query=property --name=/dev/sda1 | grep -E 'dir_name|TAGS|DEVNAME'; echo INFO_DONE =====
+udevadm info --query=property --name=/dev/sda1 | grep -E 'dir_name|TAGS| DEVNAME'; echo INFO_DONE
+DEVNAME=/dev/sda1
+TAGS=:systemd:
+dir_name=usb-sda1-2-2-1
+INFO_DONE
+sh-3.2# echo R3M1""X
+R3M1X
+sh-3.2# 
+===== CMD 2: mount | grep /media; cat /tmp/usb_path 2>/dev/null; echo MOUNT_DONE =====
+mount | grep /media; cat /tmp/usb_path 2>/dev/null; echo MOUNT_DONE
+/dev/sda1 on /media/usb-sda1-2-2-1 type vfat (ro,relatime,gid=7000,fmask=0000,dmask=0000,allow_utime=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro)
+/media/usb-sda1-2-2-1
+MOUNT_DONEecho R3M
+sh-3.2# echo R3M2""X
+R3M2X
+sh-3.2# 

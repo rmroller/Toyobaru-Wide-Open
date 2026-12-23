@@ -1,0 +1,7 @@
+{
+  "task_id": "task-stage2-apps",
+  "task_description": "Phase 3 / Stage 2: bring every GR86 A14 center-display app toward 1:1 on the paired emulator with realistic injected mocks, fixing the HOME/Radio/Media navigation gaps first, then Phone, Apps, Settings, Maintenance, Dealer, Factory; evidence with opened screenshots and an honest [GAP] list. Plan: D:\\Downloads\\Kiro WorkSpaces\\Toyobaru-Wide-Open\\.agents\\tasks\\stage2-apps\\phase3-plan.md",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004"],
+  "blocked_reason": null
+}

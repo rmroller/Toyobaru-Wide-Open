@@ -1,0 +1,7 @@
+{
+  "task_id": "task-wireless-bt-stock-radio",
+  "task_description": "Redesign plan step 8 (BT discovery + WiFi credential handoff for wireless CarPlay) to run on the stock CSR BT/WiFi radio with no second radio: register the Apple 'Wireless iAP' SDP record inside the production CSR stack (libwcm in proc_tel) via an in-process shim or record-table patch, ride the verified stock accept leg into /tmp/AAAM_plugin_sock, keep the FEAT-004 0x5703 injection and steps 1-7 AP. Produce findings.md (Q1-Q3), step-8-architecture.md (Q4, superseding the second-radio design), step-8-status.md, additive bench evidence (GR86_*_VERIFIED markers), a runtime-only hardware procedure, and an explicit remaining-GAP list.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}

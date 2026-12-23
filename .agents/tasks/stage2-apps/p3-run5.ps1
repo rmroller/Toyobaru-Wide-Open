@@ -1,0 +1,19 @@
+$step = Join-Path $PSScriptRoot 'p3-step.ps1'
+& (Join-Path $PSScriptRoot 'p3-bg.ps1') -Name p3-mock-start5 -Features 'director,radio,media,audioapp'
+& $step -Name p3-r5-home -Key HOME -Wait 8
+& $step -Name p3-radio-tile -Nav RADIO -Wait 14
+& $step -Name p3-r5-home2 -Key HOME -Wait 8
+& $step -Name p3-media-tile -Nav MEDIA -Wait 14
+& $step -Name p3-r5-fm -Key RADIO -Wait 10
+& $step -Name p3-radio-seekup -Key SEEKUP -Wait 8
+& $step -Name p3-radio-tuneup -Key TUNEUP -Wait 8
+& $step -Name p3-radio-stationlist -Tap 707,277 -Wait 12
+& $step -Name p3-r5-fm2 -Key RADIO -Wait 10
+& $step -Name p3-radio-scan -Tap 701,171 -Wait 12
+& $step -Name p3-radio-sound -Key SOUND -Wait 12
+& $step -Name p3-r5-usb -Key MEDIA -Wait 10
+& $step -Name p3-media-browse -Tap 701,171 -Wait 12
+& $step -Name p3-media-bt -Key BT -Wait 12
+& $step -Name p3-media-ipod -Key IPOD -Wait 12
+& $step -Name p3-media-aux -Key AUX -Wait 12
+& $step -Name p3-r5-end -Key HOME -Wait 8
