@@ -1,0 +1,10 @@
+{
+  "_note": "Fixture data (fake). security/signal/relationship are raw connectionservice enum values; their names are not in the guest, so the values are chosen by experiment (evidence.md Phase 3 > Settings).",
+  "networks": [
+    {"ssid": "Hachiroku Garage", "mac": "02:86:00:00:00:01", "security": 3, "signal": 4, "channel": 6},
+    {"ssid": "Boxer-4 Guest", "mac": "02:86:00:00:00:02", "security": 0, "signal": 3, "channel": 11},
+    {"ssid": "TrackDay-Paddock", "mac": "02:86:00:00:00:03", "security": 3, "signal": 3, "channel": 1},
+    {"ssid": "Cafe Redline", "mac": "02:86:00:00:00:04", "security": 2, "signal": 2, "channel": 36},
+    {"ssid": "FA24 Tuning Shop", "mac": "02:86:00:00:00:05", "security": 3, "signal": 1, "channel": 149}
+  ]
+}

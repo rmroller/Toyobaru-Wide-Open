@@ -1,0 +1,358 @@
+{
+  "modules": [
+    "virtio_ring",
+    "virtio",
+    "virtio_pci",
+    "failover",
+    "net_failover",
+    "virtio_net",
+    "virtio_console",
+    "llc",
+    "stp",
+    "bridge",
+    "rfkill",
+    "cfg80211",
+    "libarc4",
+    "mac80211",
+    "mac80211_hwsim",
+    "libaes",
+    "ecc",
+    "ecdh_generic",
+    "crc16",
+    "bluetooth",
+    "hci_vhci",
+    "ccm",
+    "cmac",
+    "ctr",
+    "aes_generic",
+    "rng_core",
+    "virtio_rng",
+    "af_alg",
+    "algif_skcipher",
+    "algif_hash",
+    "ecb"
+  ],
+  "packages": {
+    "bluez": {
+      "Filename": "pool/main/b/bluez/bluez_5.55-3.1+deb11u1_amd64.deb",
+      "SHA256": "e7c9d8853b659de8efad874990bbfd522523821bf63d2bee9d808ce6cc1d926f",
+      "files": {
+        "./bin/hciconfig": "bin/hciconfig",
+        "./usr/bin/hcitool": "bin/hcitool"
+      }
+    },
+    "bluez-test-tools": {
+      "Filename": "pool/main/b/bluez/bluez-test-tools_5.55-3.1+deb11u1_amd64.deb",
+      "SHA256": "5abf8ac5d4fe2283dd53dbbfccb899bb5f32c2947aa185d86e3fcd1151a9a795",
+      "files": {
+        "./usr/bin/btvirt": "bin/btvirt"
+      }
+    },
+    "busybox-static": {
+      "Filename": "pool/main/b/busybox/busybox-static_1.30.1-6+b3_amd64.deb",
+      "SHA256": "8ce5bf3d1c6dbb964325e99f319e40cd8e0e995323481942080bd17d5d5acf89",
+      "files": {
+        "./bin/busybox": "bin/busybox"
+      }
+    },
+    "hostapd": {
+      "Filename": "pool/main/w/wpa/hostapd_2.9.0-21+deb11u2_amd64.deb",
+      "SHA256": "019d40823ec898e1493763ae2dac4aea6821a3a4f145f33554bfdf00d8f0983e",
+      "files": {
+        "./usr/sbin/hostapd": "bin/hostapd"
+      }
+    },
+    "iproute2": {
+      "Filename": "pool/main/i/iproute2/iproute2_5.10.0-4_amd64.deb",
+      "SHA256": "bad652452612c81b8cfdca1411a036a768f5fa3461a04d6662f1ee0807ea3791",
+      "files": {
+        "./bin/ip": "sbin/ip"
+      }
+    },
+    "iw": {
+      "Filename": "pool/main/i/iw/iw_5.9-3_amd64.deb",
+      "SHA256": "12b9a76c747a9d591955bb69226116d081e15c06d5f6b1b1ba217e1ab30112d5",
+      "files": {
+        "./sbin/iw": "bin/iw"
+      }
+    },
+    "libbpf0": {
+      "Filename": "pool/main/libb/libbpf/libbpf0_0.3-2_amd64.deb",
+      "SHA256": "21775f2ae3e1221dab6b9cbb7743df54f751b831e89e005a6f3ce951ba3a30b9",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libbpf.so.0.3.0": "lib/libbpf.so.0"
+      }
+    },
+    "libbsd0": {
+      "Filename": "pool/main/libb/libbsd/libbsd0_0.11.3-1+deb11u1_amd64.deb",
+      "SHA256": "6ec5a08a4bb32c0dc316617f4bbefa8654c472d1cd4412ab8995f3955491f4a8",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libbsd.so.0.11.3": "lib/libbsd.so.0"
+      }
+    },
+    "libc6": {
+      "Filename": "pool/main/g/glibc/libc6_2.31-13+deb11u11_amd64.deb",
+      "SHA256": "05f7264da867b37f4c5ce49266b558ea1e81e05a9464f623152fca70f3550282",
+      "files": {
+        "./lib/x86_64-linux-gnu/ld-2.31.so": "lib64/ld-linux-x86-64.so.2",
+        "./lib/x86_64-linux-gnu/libc-2.31.so": "lib/libc.so.6",
+        "./lib/x86_64-linux-gnu/libpthread-2.31.so": "lib/libpthread.so.0",
+        "./lib/x86_64-linux-gnu/librt-2.31.so": "lib/librt.so.1",
+        "./lib/x86_64-linux-gnu/libdl-2.31.so": "lib/libdl.so.2",
+        "./lib/x86_64-linux-gnu/libm-2.31.so": "lib/libm.so.6",
+        "./lib/x86_64-linux-gnu/libutil-2.31.so": "lib/libutil.so.1",
+        "./lib/x86_64-linux-gnu/libresolv-2.31.so": "lib/libresolv.so.2"
+      }
+    },
+    "libcap2": {
+      "Filename": "pool/main/libc/libcap2/libcap2_2.44-1_amd64.deb",
+      "SHA256": "7a3ae3e97d0d403a4c54663c0bb48e9341d98822420a4ab808c6dc8e8474558f",
+      "files": {
+        "./lib/x86_64-linux-gnu/libcap.so.2.44": "lib/libcap.so.2"
+      }
+    },
+    "libcom-err2": {
+      "Filename": "pool/main/e/e2fsprogs/libcom-err2_1.46.2-2_amd64.deb",
+      "SHA256": "d478f132871f4ab8352d39becf936d0ad74db905398bf98465d8fe3da6fb1126",
+      "files": {
+        "./lib/x86_64-linux-gnu/libcom_err.so.2.1": "lib/libcom_err.so.2"
+      }
+    },
+    "libdbus-1-3": {
+      "Filename": "pool/main/d/dbus/libdbus-1-3_1.12.28-0+deb11u1_amd64.deb",
+      "SHA256": "fc7c43086fd5330fef47eb9bd6b50972a0b351fa5d08a1e075ddbc4101e2c4a2",
+      "files": {
+        "./lib/x86_64-linux-gnu/libdbus-1.so.3.19.17": "lib/libdbus-1.so.3"
+      }
+    },
+    "libelf1": {
+      "Filename": "pool/main/e/elfutils/libelf1_0.183-1_amd64.deb",
+      "SHA256": "e1ad132d502b255023c222d0cae1d02ca941f6b68fd0e9b908c6004cc326592c",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libelf-0.183.so": "lib/libelf.so.1"
+      }
+    },
+    "libgcrypt20": {
+      "Filename": "pool/main/libg/libgcrypt20/libgcrypt20_1.8.7-6_amd64.deb",
+      "SHA256": "7a2e0eef8e0c37f03f3a5fcf7102a2e3dc70ba987f696ab71949f9abf36f35ef",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libgcrypt.so.20.2.8": "lib/libgcrypt.so.20"
+      }
+    },
+    "libgpg-error0": {
+      "Filename": "pool/main/libg/libgpg-error/libgpg-error0_1.38-2_amd64.deb",
+      "SHA256": "16a507fb20cc58b5a524a0dc254a9cb1df02e1ce758a2d8abde0bc4a3c9b7c26",
+      "files": {
+        "./lib/x86_64-linux-gnu/libgpg-error.so.0.29.0": "lib/libgpg-error.so.0"
+      }
+    },
+    "libgssapi-krb5-2": {
+      "Filename": "pool/main/k/krb5/libgssapi-krb5-2_1.18.3-6+deb11u5_amd64.deb",
+      "SHA256": "f7edf1381e11c3ff63f2a6669101c09b2d0b0c56c782bd3b3b60bd02cacb0066",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2.2": "lib/libgssapi_krb5.so.2"
+      }
+    },
+    "libk5crypto3": {
+      "Filename": "pool/main/k/krb5/libk5crypto3_1.18.3-6+deb11u5_amd64.deb",
+      "SHA256": "51b242c8423244fd661cdc91213aa870998e29d078930f303d5881537ae4f15e",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libk5crypto.so.3.1": "lib/libk5crypto.so.3"
+      }
+    },
+    "libkeyutils1": {
+      "Filename": "pool/main/k/keyutils/libkeyutils1_1.6.1-2_amd64.deb",
+      "SHA256": "f01060b434d8cad3c58d5811d2082389f11b3db8152657d6c22c1d298953f2a5",
+      "files": {
+        "./lib/x86_64-linux-gnu/libkeyutils.so.1.9": "lib/libkeyutils.so.1"
+      }
+    },
+    "libkrb5-3": {
+      "Filename": "pool/main/k/krb5/libkrb5-3_1.18.3-6+deb11u5_amd64.deb",
+      "SHA256": "198cd5a8616a98464283ab46fce7f86c5bb807a51257881cce81b05cc1f6d5fe",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libkrb5.so.3.3": "lib/libkrb5.so.3"
+      }
+    },
+    "libkrb5support0": {
+      "Filename": "pool/main/k/krb5/libkrb5support0_1.18.3-6+deb11u5_amd64.deb",
+      "SHA256": "5ef1bac55f8e8f0736ee554429c77c2cb7c0d03773d6b60a16b552c185aa490f",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libkrb5support.so.0.1": "lib/libkrb5support.so.0"
+      }
+    },
+    "liblz4-1": {
+      "Filename": "pool/main/l/lz4/liblz4-1_1.9.3-2_amd64.deb",
+      "SHA256": "79ac6e9ca19c483f2e8effcc3401d723dd9dbb3a4ae324714de802adb21a8117",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/liblz4.so.1.9.3": "lib/liblz4.so.1"
+      }
+    },
+    "liblzma5": {
+      "Filename": "pool/main/x/xz-utils/liblzma5_5.2.5-2.1~deb11u1_amd64.deb",
+      "SHA256": "1c79a02415ca5ee7234ac60502fb33ee94fa70b02d1c329a6a14178f8329c435",
+      "files": {
+        "./lib/x86_64-linux-gnu/liblzma.so.5.2.5": "lib/liblzma.so.5"
+      }
+    },
+    "libmd0": {
+      "Filename": "pool/main/libm/libmd/libmd0_1.0.3-3_amd64.deb",
+      "SHA256": "9e425b3c128b69126d95e61998e1b5ef74e862dd1fc953d91eebcc315aea62ea",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libmd.so.0.0.4": "lib/libmd.so.0"
+      }
+    },
+    "libmnl0": {
+      "Filename": "pool/main/libm/libmnl/libmnl0_1.0.4-3_amd64.deb",
+      "SHA256": "4581f42e3373cb72f9ea4e88163b17873afca614a6c6f54637e95aa75983ea7c",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libmnl.so.0.2.0": "lib/libmnl.so.0"
+      }
+    },
+    "libnl-3-200": {
+      "Filename": "pool/main/libn/libnl3/libnl-3-200_3.4.0-1+b1_amd64.deb",
+      "SHA256": "851ddb0b2e15bb0be44d2d96ffda9c6b824b14b7302c1ee95ff0be72a5cee803",
+      "files": {
+        "./lib/x86_64-linux-gnu/libnl-3.so.200.26.0": "lib/libnl-3.so.200"
+      }
+    },
+    "libnl-genl-3-200": {
+      "Filename": "pool/main/libn/libnl3/libnl-genl-3-200_3.4.0-1+b1_amd64.deb",
+      "SHA256": "1e84614273d082a1a03d09542fce91bd99048c30db92d0f963118fa74f3c80e6",
+      "files": {
+        "./lib/x86_64-linux-gnu/libnl-genl-3.so.200.26.0": "lib/libnl-genl-3.so.200"
+      }
+    },
+    "libnl-route-3-200": {
+      "Filename": "pool/main/libn/libnl3/libnl-route-3-200_3.4.0-1+b1_amd64.deb",
+      "SHA256": "69d7b87e8acc048b4e17ae4c9ca38cf10e2e6f5659862f9664bf9af1a8cd396e",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libnl-route-3.so.200.26.0": "lib/libnl-route-3.so.200"
+      }
+    },
+    "libnsl2": {
+      "Filename": "pool/main/libn/libnsl/libnsl2_1.3.0-2_amd64.deb",
+      "SHA256": "c0d83437fdb016cb289436f49f28a36be44b3e8f1f2498c7e3a095f709c0d6f8",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libnsl.so.2.0.1": "lib/libnsl.so.2"
+      }
+    },
+    "libpcsclite1": {
+      "Filename": "pool/main/p/pcsc-lite/libpcsclite1_1.9.1-1_amd64.deb",
+      "SHA256": "161de6471fac01ecf5184b83bc72801069f551ceaf046c7e1d11703bf65fd3c9",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libpcsclite.so.1.0.0": "lib/libpcsclite.so.1"
+      }
+    },
+    "libssl1.1": {
+      "Filename": "pool/main/o/openssl/libssl1.1_1.1.1w-0+deb11u1_amd64.deb",
+      "SHA256": "aadf8b4b197335645b230c2839b4517aa444fd2e8f434e5438c48a18857988f7",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libcrypto.so.1.1": "lib/libcrypto.so.1.1",
+        "./usr/lib/x86_64-linux-gnu/libssl.so.1.1": "lib/libssl.so.1.1"
+      }
+    },
+    "libsystemd0": {
+      "Filename": "pool/main/s/systemd/libsystemd0_247.3-7+deb11u5_amd64.deb",
+      "SHA256": "b6f43b910f2dff96b50626357712881895891f9559c7fdd62c4b649e400f733d",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libsystemd.so.0.30.0": "lib/libsystemd.so.0"
+      }
+    },
+    "libtirpc3": {
+      "Filename": "pool/main/libt/libtirpc/libtirpc3_1.3.1-1+deb11u1_amd64.deb",
+      "SHA256": "86b216d59b6efcd07d56d14b8f4281d5c47f24e9c962f46bbaf02fce762c5e6a",
+      "files": {
+        "./lib/x86_64-linux-gnu/libtirpc.so.3.0.0": "lib/libtirpc.so.3"
+      }
+    },
+    "libudev1": {
+      "Filename": "pool/main/s/systemd/libudev1_247.3-7+deb11u5_amd64.deb",
+      "SHA256": "1db2b4498ae8fc80aaf06e3cf3adc479ae415d0ece1b475e86544de165931865",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libudev.so.1.7.0": "lib/libudev.so.1"
+      }
+    },
+    "libwrap0": {
+      "Filename": "pool/main/t/tcp-wrappers/libwrap0_7.6.q-31_amd64.deb",
+      "SHA256": "c6aa9c653857d807cff31682b5158722e8b16eeb3cec443d34d6eba52312e701",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libwrap.so.0.7.6": "lib/libwrap.so.0"
+      }
+    },
+    "libzstd1": {
+      "Filename": "pool/main/libz/libzstd/libzstd1_1.4.8+dfsg-2.1_amd64.deb",
+      "SHA256": "5dcadfbb743bfa1c1c773bff91c018f835e8e8c821d423d3836f3ab84773507b",
+      "files": {
+        "./usr/lib/x86_64-linux-gnu/libzstd.so.1.4.8": "lib/libzstd.so.1"
+      }
+    },
+    "linux-image-5.10.0-32-amd64": {
+      "Filename": "pool/main/l/linux-signed-amd64/linux-image-5.10.0-32-amd64_5.10.223-1_amd64.deb",
+      "SHA256": "86a6792f3a03ab15a643f385830cdaa921f15e3e9c8bf63aa55a9243c62fc797",
+      "files": {
+        "./boot/vmlinuz-5.10.0-32-amd64": "vmlinuz",
+        "./lib/modules/5.10.0-32-amd64/kernel/drivers/virtio/virtio_ring.ko": "modules/virtio_ring.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/drivers/virtio/virtio.ko": "modules/virtio.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/drivers/virtio/virtio_pci.ko": "modules/virtio_pci.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/net/core/failover.ko": "modules/failover.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/drivers/net/net_failover.ko": "modules/net_failover.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/drivers/net/virtio_net.ko": "modules/virtio_net.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/drivers/char/virtio_console.ko": "modules/virtio_console.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/net/llc/llc.ko": "modules/llc.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/net/802/stp.ko": "modules/stp.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/net/bridge/bridge.ko": "modules/bridge.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/net/rfkill/rfkill.ko": "modules/rfkill.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/net/wireless/cfg80211.ko": "modules/cfg80211.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/lib/crypto/libarc4.ko": "modules/libarc4.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/net/mac80211/mac80211.ko": "modules/mac80211.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/drivers/net/wireless/mac80211_hwsim.ko": "modules/mac80211_hwsim.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/lib/crypto/libaes.ko": "modules/libaes.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/crypto/ecc.ko": "modules/ecc.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/crypto/ecdh_generic.ko": "modules/ecdh_generic.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/lib/crc16.ko": "modules/crc16.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/net/bluetooth/bluetooth.ko": "modules/bluetooth.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/drivers/bluetooth/hci_vhci.ko": "modules/hci_vhci.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/crypto/ccm.ko": "modules/ccm.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/crypto/cmac.ko": "modules/cmac.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/crypto/ctr.ko": "modules/ctr.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/crypto/aes_generic.ko": "modules/aes_generic.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/drivers/char/hw_random/rng-core.ko": "modules/rng_core.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/drivers/char/hw_random/virtio-rng.ko": "modules/virtio_rng.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/crypto/af_alg.ko": "modules/af_alg.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/crypto/algif_skcipher.ko": "modules/algif_skcipher.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/crypto/algif_hash.ko": "modules/algif_hash.ko",
+        "./lib/modules/5.10.0-32-amd64/kernel/crypto/ecb.ko": "modules/ecb.ko"
+      }
+    },
+    "socat": {
+      "Filename": "pool/main/s/socat/socat_1.7.4.1-3_amd64.deb",
+      "SHA256": "581fe34e64be64958d37480dc989a4fadbce313023fa2b4c3fa369c6e6f8b10d",
+      "files": {
+        "./usr/bin/socat": "bin/socat"
+      }
+    },
+    "wireless-regdb": {
+      "Filename": "pool/main/w/wireless-regdb/wireless-regdb_2022.04.08-2~deb11u1_all.deb",
+      "SHA256": "9ea7ecfefac66358ea008cf04496f83c706794598265fafbcf838c07e92707bd",
+      "files": {
+        "./lib/firmware/regulatory.db-upstream": "lib/firmware/regulatory.db",
+        "./lib/firmware/regulatory.db.p7s-upstream": "lib/firmware/regulatory.db.p7s"
+      }
+    },
+    "wpasupplicant": {
+      "Filename": "pool/main/w/wpa/wpasupplicant_2.9.0-21+deb11u2_amd64.deb",
+      "SHA256": "6cd2ccf04e6d63c44e3d815fb5296e4bc5e70d9ce69a8e0973ce17c1e91eb636",
+      "files": {
+        "./sbin/wpa_supplicant": "bin/wpa_supplicant"
+      }
+    },
+    "zlib1g": {
+      "Filename": "pool/main/z/zlib/zlib1g_1.2.11.dfsg-2+deb11u2_amd64.deb",
+      "SHA256": "03d2ab2174af76df6f517b854b77460fbdafc3dac0dca979317da67538159a3e",
+      "files": {
+        "./lib/x86_64-linux-gnu/libz.so.1.2.11": "lib/libz.so.1"
+      }
+    }
+  }
+}

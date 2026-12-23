@@ -1,0 +1,4 @@
+GR86_CP_IDENT_1 {
+    global: iAP2ServiceDeviceDiscovered;
+    local: *;
+};

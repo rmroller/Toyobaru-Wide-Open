@@ -1,0 +1,10 @@
+[Unit]
+Description=GR86 bench: verify the CarPlay firewall block is re-applied after a simulated tcf clobber
+After=gr86-cplay-firewall.service firewall.service tcf_network_manager.service tcf_smartphone_networkmanager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/firewall_bench_check.sh
+
+[Install]
+WantedBy=multi-user.target

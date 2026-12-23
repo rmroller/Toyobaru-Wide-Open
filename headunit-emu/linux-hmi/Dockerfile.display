@@ -1,0 +1,6 @@
+FROM alpine:3.17.10 AS runtime
+RUN apk add --no-cache weston weston-clients weston-backend-x11 weston-shell-fullscreen xvfb xkbcomp xkeyboard-config \
+    && tar czf /weston-runtime.tar.gz bin etc lib sbin usr var
+
+FROM scratch
+COPY --from=runtime /weston-runtime.tar.gz /

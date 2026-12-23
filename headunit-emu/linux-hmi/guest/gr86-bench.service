@@ -1,0 +1,14 @@
+[Unit]
+Description=GR86 local VM serial console
+After=basic.target
+Conflicts=serial-getty@ttyS0.service
+
+[Service]
+Type=simple
+ExecStart=/bin/sh /opt/gr86-bench/console.sh
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/ttyS0
+# Interactive shells wait for a terminal hangup during shutdown.
+SendSIGHUP=yes

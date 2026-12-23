@@ -1,0 +1,1224 @@
+--- a/images/board.py
++++ b/images/board.py
+@@ -121,7 +121,7 @@
+     run(sys.executable, '-IB', ADAPTER/'read_psm_board.py', work)
+     paths = sorted({v[2] for v in SPECS.values() if v[1] == 'sdk'})
+     (work/'sdk.files').write_text(''.join(v+'\n' for v in paths))
+-    run('docker', 'run', '--rm', '--pull', 'never', '--network', 'none', '--read-only',
++    run(os.environ.get('GR86_CONTAINER_ENGINE', 'docker'), 'run', '--rm', '--pull', 'never', '--network', 'none', '--read-only',
+         '--tmpfs', '/tmp:rw,exec', '--cap-drop', 'ALL', '--security-opt=no-new-privileges',
+         '-v', f'{GFX}:/src:ro', '-v', f'{wf}:/wf:ro', '-v', f'{work}:/out:rw',
+         '-v', f'{HERE}/build-board.sh:/build-board.sh:ro', sdk, 'bash', '/build-board.sh')
+--- a/images/build-board.sh
++++ b/images/build-board.sh
+@@ -11,7 +11,7 @@
+     cp -L "$QNX_TARGET/x86_64/$name" "/out/sdk/$name"
+ done < /out/sdk.files
+ cp /src/stock_boot_adapter/*.c /src/stock_boot_adapter/*.h /src/stock_boot_adapter/psm_board.cpp .
+-cp /src/qnx_screen_display_inventory.c /src/qnx_meter_egl2_probe.c /out/psm_stock.inc .
++cp /src/qnx_screen_display_inventory.c /src/qnx_meter_egl2_probe.c /src/etc2_rgba8.h /out/psm_stock.inc .
+ opts=(-Vgcc_ntox86_64 -Wall -Wextra -Werror -O2)
+ function board_shared {
+     name="$1"
+--- a/images/prepare.py
++++ b/images/prepare.py
+@@ -163,7 +163,7 @@
+     extract(args.zip.resolve(strict=True))
+     if args.stock_only:
+         return
+-    for tool in ('docker','mcopy','mkfs.vfat','debugfs','qemu-img','gcc','g++','git'):
++    for tool in (os.environ.get('GR86_CONTAINER_ENGINE', 'docker'),'mcopy','mkfs.vfat','debugfs','qemu-img','gcc','g++','git'):
+         if shutil.which(tool) is None:
+             cli.error('Required tool missing: ' + tool)
+     checkpoint('graphics', graphics)
+--- a/qemu/runtime.Dockerfile
++++ b/qemu/runtime.Dockerfile
+@@ -1,4 +1,4 @@
+-FROM debian:trixie-slim
++FROM docker.io/library/debian:trixie-slim
+ ENV DEBIAN_FRONTEND=noninteractive
+ RUN apt-get update && apt-get install --no-install-recommends -y \
+     python3 ca-certificates libpng16-16t64 libpixman-1-0 libglib2.0-0t64 \
+--- a/qemu/runtime.sh
++++ b/qemu/runtime.sh
+@@ -3,6 +3,7 @@
+ set -euo pipefail
+ root=$(cd "$(dirname "$0")/.." && pwd)
+ cd "$root"
++engine=${GR86_CONTAINER_ENGINE:-docker}
+ tag=gr86-vmvga-emmc-probe:local
+ host=tmp/gr86-emmc-batch/pc-vtd-spi/qemu-system-x86_64-vmvga-uart5aee-5ac0-5abc-tx-readback-emmc-batch-classified-handshake-irq-madt-pc-vtd-spi
+ libs=tmp/qemu-vmvga-emmc-runtime
+@@ -22,12 +23,14 @@
+ mkdir -p "$deps/dxvk"
+ tar -xzf "$deps/$archive" --no-same-owner -C "$deps/dxvk" usr/lib
+ test -r "$deps/dxvk/usr/lib/libdxvk_d3d9.so"
+-if ! docker image inspect "$tag" >/dev/null 2>&1; then
+-    docker build --tag "$tag" - < qemu/runtime.Dockerfile
++if ! "$engine" image inspect "$tag" >/dev/null 2>&1; then
++    context=$(mktemp -d "$deps/build-context.XXXXXXXX")
++    trap 'rmdir "$context"' EXIT
++    "$engine" build --tag "$tag" -f "$root/qemu/runtime.Dockerfile" "$context"
+ else
+     echo "Using existing local image $tag"
+ fi
+-docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
++"$engine" run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+    --env LD_LIBRARY_PATH=/opt/gr86lib:/opt/dxvk \
+    -v "$root/$host:/opt/qemu:ro" -v "$root/$libs:/opt/gr86lib:ro" \
+    -v "$root/$deps/dxvk/usr/lib:/opt/dxvk:ro" "$tag" \
+--- a/tools/graphics/A14Panel.cs
++++ b/tools/graphics/A14Panel.cs
+@@ -1,6 +1,7 @@
+ // Native, local companion for the left-only A14 QEMU window.
+ // No hotkeys, keyboard capture, phone APIs or network listeners.
+ using System;
++using System.Collections.Generic;
+ using System.Diagnostics;
+ using System.Drawing;
+ using System.IO;
+@@ -8,7 +9,7 @@
+ using System.Text;
+ using System.Windows.Forms;
+ 
+-sealed class A14Panel : Form {
++sealed class A14Panel : Form, IMessageFilter {
+     readonly string root;
+     readonly Process guest;
+     readonly Timer timer = new Timer();
+@@ -17,6 +18,9 @@
+     readonly Stopwatch pending = new Stopwatch();
+     readonly Stopwatch modeClick = new Stopwatch();
+     string lastMode;
++    string heldSwitch;
++    readonly List<Button> faceplate = new List<Button>();
++    readonly Queue<string> turns = new Queue<string>();
+     readonly Color ink = Color.FromArgb(229, 234, 243);
+     [StructLayout(LayoutKind.Sequential)] struct Rect { public int Left, Top, Right, Bottom; }
+     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr window, out Rect bounds);
+@@ -55,25 +59,115 @@
+         BackColor = Color.FromArgb(21, 25, 34);
+         ForeColor = ink;
+         Font = new Font("Segoe UI", 10);
+-        ClientSize = new Size(228, 280);
++        ClientSize = new Size(244, 458);
+         DoubleBuffered = true;
+         Padding = new Padding(12);
+-        var home = Key("Home", 12, 12, 98, 50, delegate { Press("HOME"); });
++        var home = Key("Home", 12, 12, 106, 40, delegate { Press("HOME"); });
+         home.BackColor = Color.FromArgb(17, 93, 159);
+         home.Font = new Font("Segoe UI Semibold", 11);
+-        Key("Back", 118, 12, 98, 50, delegate { Press("BACK"); });
++        Key("Back", 126, 12, 106, 40, delegate { Press("BACK"); });
+         var titles = new [] { "Phone", "Apps", "Radio", "Media", "Settings" };
+         for (int i=0; i<titles.Length; ++i) {
+             string name = titles[i];
+-            Key(name, 12 + 106*(i%2), 76 + 50*(i/2), i==4 ? 204 : 98, 42,
++            Key(name, 12 + 114*(i%2), 60 + 41*(i/2), i==4 ? 220 : 106, 35,
+                 delegate { Press(name.ToUpperInvariant()); });
+         }
+-        Key("Factory", 12, 226, 98, 42, delegate { Press("FACTORY"); });
+-        Key("Dealer", 118, 226, 98, 42, delegate { Press("DEALER"); });
++        Knob("Power / Volume", "VOL", "POWER", "P", 185);
++        Knob("Tune / Scroll", "TUNE", "TUNE", "T", 260);
++        SwitchKey("Seek down", "SEEKDOWN", "S", 12, 340, 106);
++        SwitchKey("Seek up", "SEEKUP", "U", 126, 340, 106);
++        Key("Dealer menu", 12, 402, 106, 40, delegate { Press("DEALER"); });
++        Key("Factory menu", 126, 402, 106, 40, delegate { Press("FACTORY"); });
+         timer.Interval = 120;
+         timer.Tick += delegate { RefreshState(); };
+-        Shown += delegate { RefreshState(); timer.Start(); };
+-        FormClosed += delegate { timer.Dispose(); };
++        Shown += delegate { RefreshState(); Application.AddMessageFilter(this); timer.Start(); };
++        FormClosed += delegate { Application.RemoveMessageFilter(this); ReleaseSwitch(); timer.Dispose(); };
++    }
++
++    void Knob(string title, string axis, string push, string code, int y) {
++        var label = new Label { Text=title, Tag=axis, TextAlign=ContentAlignment.MiddleLeft };
++        label.SetBounds(12, y, 220, 23);
++        Controls.Add(label);
++        var less = Key("−", 12, y+26, 49, 38, delegate { Turn(axis+"DOWN"); });
++        var more = Key("+", 183, y+26, 49, 38, delegate { Turn(axis+"UP"); });
++        var press = SwitchKey("Push", push, code, 67, y+26, 110);
++        less.AccessibleName = title + " decrease";
++        more.AccessibleName = title + " increase";
++        press.AccessibleName = title + " push";
++        less.Tag = more.Tag = press.Tag = axis;
++        faceplate.Add(less);
++        faceplate.Add(more);
++    }
++
++    int wheelDelta;
++    string wheelAxis;
++    public bool PreFilterMessage(ref Message message) {
++        if (message.Msg != 0x020A || !Enabled) return false; // WM_MOUSEWHEEL
++        var target = GetChildAtPoint(PointToClient(Cursor.Position));
++        string axis = target == null ? null : target.Tag as string;
++        if (axis == null || !target.Enabled) return false;
++        if (wheelAxis != axis) { wheelAxis = axis; wheelDelta = 0; }
++        wheelDelta += (short)(message.WParam.ToInt64() >> 16);
++        while (Math.Abs(wheelDelta) >= SystemInformation.MouseWheelScrollDelta) {
++            int direction = Math.Sign(wheelDelta);
++            Turn(axis + (direction > 0 ? "UP" : "DOWN"));
++            wheelDelta -= direction * SystemInformation.MouseWheelScrollDelta;
++        }
++        return true;
++    }
++
++    Button SwitchKey(string title, string command, string code, int x, int y, int w) {
++        bool mousePress = false;
++        var button = Key(title, x, y, w, 38, delegate {
++            if (!mousePress) Physical(command); // keyboard or accessibility invocation
++            mousePress = false;
++        });
++        button.MouseDown += delegate(object sender, MouseEventArgs e) {
++            if (e.Button != MouseButtons.Left) return;
++            mousePress = true;
++            if (!Idle() || heldSwitch != null) return;
++            try {
++                File.WriteAllText(Path.Combine(root, "panel", "hold"), code, Encoding.ASCII);
++                heldSwitch = code;
++                if (!Physical(command)) ReleaseSwitch();
++            } catch (IOException) { ReleaseSwitch(); }
++        };
++        button.MouseUp += delegate { if (heldSwitch == code) ReleaseSwitch(); };
++        button.MouseCaptureChanged += delegate {
++            if (!button.Capture && heldSwitch == code) ReleaseSwitch();
++        };
++        button.KeyDown += delegate { mousePress = false; };
++        faceplate.Add(button);
++        return button;
++    }
++
++    void ReleaseSwitch() {
++        if (heldSwitch == null) return;
++        try {
++            File.Delete(Path.Combine(root, "panel", "hold"));
++            heldSwitch = null;
++        } catch (IOException) { /* Retry when the shared reader releases the file. */ }
++    }
++
++    bool Idle() {
++        string state = ReadState("panel");
++        return (state == "ready" || state == "consumed") &&
++               !File.Exists(Path.Combine(root, "panel", "tap")) &&
++               !File.Exists(Path.Combine(root, "navigation", "tap"));
++    }
++
++    bool Physical(string command) {
++        nextTile = null;
++        return Idle() && Send("panel",command);
++    }
++
++    void Turn(string command) {
++        turns.Enqueue(command);
++        DispatchTurn();
++    }
++
++    void DispatchTurn() {
++        if (turns.Count > 0 && heldSwitch == null && Physical(turns.Peek())) turns.Dequeue();
+     }
+ 
+     Button Key(string title, int x, int y, int w, int h, EventHandler action) {
+@@ -102,10 +196,7 @@
+ 
+     void Press(string command) {
+         nextTile=null;
+-        if (File.Exists(Path.Combine(root,"navigation","tap")) ||
+-            File.Exists(Path.Combine(root,"panel","tap"))) return;
+-        string state=ReadState("panel");
+-        if (state!="ready" && state!="consumed") return;
++        if (!Idle()) return;
+         if (command=="FACTORY" || command=="DEALER") {
+             if (lastMode==command && modeClick.IsRunning &&
+                     modeClick.ElapsedMilliseconds<=SystemInformation.DoubleClickTime) return;
+@@ -135,9 +226,9 @@
+         }
+     }
+ 
+-    string ReadState(string route) {
+-        try {
+-            using (var stream = File.Open(Path.Combine(root,route,"state"),FileMode.Open,
++    string ReadState(string route, string file="state") {
++        try {
++            using (var stream = File.Open(Path.Combine(root,route,file),FileMode.Open,
+                        FileAccess.Read,FileShare.ReadWrite | FileShare.Delete))
+             using (var text = new StreamReader(stream, Encoding.ASCII))
+                 return stream.Length>60 ? "" : text.ReadToEnd().Trim();
+@@ -165,6 +256,10 @@
+         }
+         string state=ReadState("panel");
+         if (state=="closed") { Close(); return; }
++        bool fullPanel = ReadState("panel","capabilities") == "A";
++        foreach (var button in faceplate) button.Enabled = fullPanel;
++        if (fullPanel) DispatchTurn(); else turns.Clear();
++        if (heldSwitch != null && (MouseButtons & MouseButtons.Left) == 0) ReleaseSwitch();
+         if (nextTile==null) return;
+         // Expiration only cancels a stale click. The screen match, verified
+         // again by QEMU before input, is the sole condition for a tile tap.
+--- a/tools/graphics/a14_setup_slot.ps1
++++ b/tools/graphics/a14_setup_slot.ps1
+@@ -2,8 +2,43 @@
+ # owner returns and Windows, Docker and WSL all report the guests stopped.
+ function Test-A14PairIdle {
+     $windowsGuest = Get-Process -Name qemu-system-x86_64,qemu-proven,gr86-radio-peer,paired-phone,wifi-group -ErrorAction SilentlyContinue
+-    $dockerGuest = & docker ps --filter ancestor=gr86-vmvga-emmc-probe:local -q
+-    if ($LASTEXITCODE -ne 0) { throw 'Docker guest state unavailable.' }
++    if ($env:GR86_CONTAINER_ENGINE -eq 'podman') {
++        # Standalone Linux benches with disposable disks can run alongside the
++        # private Podman pair. Keep unknown QEMU workloads and paired guests busy.
++        $systemQemu = Join-Path $env:ProgramFiles 'qemu\qemu-system-x86_64.exe'
++        $separateGuests = @(Get-CimInstance Win32_Process -Filter "Name='qemu-system-x86_64.exe'" | Where-Object {
++            $cmd = $_.CommandLine
++            # QEMU command lines may quote the option as well as its value.
++            $cmd = $cmd -replace '"(-[a-zA-Z][a-zA-Z0-9-]*)"(?=\s)', '$1'
++            $stockShell = $cmd -match '[/\\]NAVIHVOS[/\\]bzImage(?=["\s])' -and $cmd -match '\binit=/bin/sh\b'
++            $offlineBench = $cmd -match '\s-nic none(?:\s|$)' -and $cmd -match '\s-monitor none(?:\s|$)' -and
++                $cmd -notmatch '\s-(?:netdev|net|qmp|chardev|vnc|incoming)\s' -and
++                ($cmd -match '\bgr86\.factory=1\b' -or $cmd -match '\brdinit=/bench-init\b')
++            if ($_.ExecutablePath -ne $systemQemu -or !$cmd -or !($stockShell -or $offlineBench) -or
++                $cmd -match 'stock-linux-pair\.|qnx-linux-vmvga-runs|qnx-serial-rpc\.|systemd-diag\.|\s-(?:blockdev|pflash|hd[a-d]|sd)\s') {
++                return $false
++            }
++            $drives = [regex]::Matches($cmd, '(?:^|\s)-drive\s+("[^"]+"|\S+)')
++            if ($stockShell -and $cmd -match '\s-monitor\s+"?none"?(?:\s|$)' -and
++                $cmd -match '\s-display\s+"?none"?(?:\s|$)' -and
++                $cmd -notmatch '\s-(?:netdev|net|qmp|vnc|incoming)\s' -and $drives.Count -gt 0) {
++                # An independent firmware bench may use writable private disks.
++                # Its kernel, drives and monitor must be distinct from the pair.
++                return !($drives | Where-Object {
++                    $_.Groups[1].Value -notmatch '^"?file=[A-Za-z]:[/\\]' -or
++                    $_.Groups[1].Value -match '[/\\](?:GR86-A14|paired-a14)[/\\]'
++                })
++            }
++            return $drives.Count -gt 0 -and !($drives | Where-Object {
++                $_.Groups[1].Value -notmatch ',(?:snapshot|readonly)=on(?:,|"?$)'
++            })
++        } | Select-Object -ExpandProperty ProcessId)
++        $windowsGuest = @($windowsGuest | Where-Object { $_ -and $_.Id -notin $separateGuests })
++        $dockerGuest = & wsl.exe -d Ubuntu --exec podman ps --filter ancestor=localhost/gr86-vmvga-emmc-probe:local -q
++    } else {
++        $dockerGuest = & docker ps --filter ancestor=gr86-vmvga-emmc-probe:local -q
++    }
++    if ($LASTEXITCODE -ne 0) { throw 'Container guest state unavailable.' }
+     $linuxGuest = & wsl.exe -d Ubuntu -- ps -C qemu-proven,qemu-system-x86_64,bt-controller -o pid=
+     if ($LASTEXITCODE -notin @(0,1)) { throw 'WSL guest state unavailable.' }
+     return -not ($windowsGuest -or $dockerGuest -or $linuxGuest)
+diff --git a/tools/graphics/etc2_rgba8.h b/tools/graphics/etc2_rgba8.h
+new file mode 100644
+--- /dev/null
++++ b/tools/graphics/etc2_rgba8.h
+@@ -0,0 +1,121 @@
++/* ETC2 RGBA8/EAC upload conversion for the QNX VMware ES2 graphics driver.
++ * Decodes the Khronos OpenGL ES ETC2 block layout in its original row order. */
++#include <stddef.h>
++#include <stdint.h>
++
++static int expand_component(int value, int bits)
++{
++    return (value << (8 - bits)) | (value >> (2 * bits - 8));
++}
++
++static uint8_t clamp_component(int value)
++{
++    return value < 0 ? 0 : value > 255 ? 255 : (uint8_t)value;
++}
++
++static void etc2_block(const uint8_t block[16], uint8_t *dst, size_t stride,
++                       int width, int height)
++{
++    static const int distance[] = {3, 6, 11, 16, 23, 32, 41, 64};
++    static const int rgb_modifier[8][4] = {
++        {2,8,-2,-8}, {5,17,-5,-17}, {9,29,-9,-29}, {13,42,-13,-42},
++        {18,60,-18,-60}, {24,80,-24,-80}, {33,106,-33,-106}, {47,183,-47,-183}
++    };
++    static const int alpha_minus[16][4] = {
++        {-3,-6,-9,-15}, {-3,-7,-10,-13}, {-2,-5,-8,-13}, {-2,-4,-6,-13},
++        {-3,-6,-8,-12}, {-3,-7,-9,-11}, {-4,-7,-8,-11}, {-3,-5,-8,-11},
++        {-2,-6,-8,-10}, {-2,-5,-8,-10}, {-2,-4,-8,-10}, {-2,-5,-7,-10},
++        {-3,-4,-7,-10}, {-1,-2,-3,-10}, {-4,-6,-8,-9}, {-3,-5,-7,-9}
++    };
++    const uint8_t *c = block + 8;
++    int base[2][3], colors[4][3], planar[3][3];
++    int differential = c[3] & 2, flip = c[3] & 1;
++    enum { SUBBLOCKS, T_MODE, H_MODE, PLANAR } mode = SUBBLOCKS;
++    int table[2] = {c[3] >> 5, (c[3] >> 2) & 7};
++    uint64_t alpha_bits = 0;
++    uint32_t indices = ((uint32_t)c[4] << 24) | ((uint32_t)c[5] << 16) |
++                       ((uint32_t)c[6] << 8) | c[7];
++    for (int i = 2; i < 8; ++i)
++        alpha_bits = (alpha_bits << 8) | block[i];
++    for (int k = 0; k < 3; ++k) {
++        if (differential) {
++            int delta = c[k] & 7;
++            int second = (c[k] >> 3) + (delta & 4 ? delta - 8 : delta);
++            if ((second < 0 || second > 31) && mode == SUBBLOCKS)
++                mode = k == 0 ? T_MODE : k == 1 ? H_MODE : PLANAR;
++            base[0][k] = expand_component(c[k] >> 3, 5);
++            base[1][k] = expand_component(second & 31, 5);
++        } else {
++            base[0][k] = expand_component(c[k] >> 4, 4);
++            base[1][k] = expand_component(c[k] & 15, 4);
++        }
++    }
++    if (mode == T_MODE) {
++        int first[] = {((c[0] & 24) >> 1) | (c[0] & 3), c[1] >> 4, c[1] & 15};
++        int second[] = {c[2] >> 4, c[2] & 15, c[3] >> 4};
++        int d = distance[((c[3] & 12) >> 1) | (c[3] & 1)];
++        for (int k = 0; k < 3; ++k) {
++            colors[0][k] = first[k] * 17;
++            colors[2][k] = second[k] * 17;
++            colors[1][k] = colors[2][k] + d;
++            colors[3][k] = colors[2][k] - d;
++        }
++    } else if (mode == H_MODE) {
++        int first[] = {(c[0] >> 3) & 15, ((c[0] & 7) << 1) | ((c[1] >> 4) & 1),
++                       (c[1] & 8) | ((c[1] & 3) << 1) | (c[2] >> 7)};
++        int second[] = {(c[2] >> 3) & 15, ((c[2] & 7) << 1) | (c[3] >> 7), (c[3] >> 3) & 15};
++        int first_value = first[0]*256 + first[1]*16 + first[2];
++        int second_value = second[0]*256 + second[1]*16 + second[2];
++        int d = distance[(c[3] & 4) | ((c[3] & 1) << 1) | (first_value >= second_value)];
++        for (int k = 0; k < 3; ++k) {
++            colors[0][k] = first[k]*17 + d;
++            colors[1][k] = first[k]*17 - d;
++            colors[2][k] = second[k]*17 + d;
++            colors[3][k] = second[k]*17 - d;
++        }
++    } else if (mode == PLANAR) {
++        int endpoints[3][3] = {
++            {(c[0] >> 1) & 63, ((c[0] & 1) << 6) | ((c[1] >> 1) & 63),
++             ((c[1] & 1) << 5) | (c[2] & 24) | ((c[2] & 3) << 1) | (c[3] >> 7)},
++            {((c[3] & 124) >> 1) | (c[3] & 1), c[4] >> 1, ((c[4] & 1) << 5) | (c[5] >> 3)},
++            {((c[5] & 7) << 3) | (c[6] >> 5), ((c[6] & 31) << 2) | (c[7] >> 6), c[7] & 63}
++        };
++        for (int e = 0; e < 3; ++e)
++            for (int k = 0; k < 3; ++k)
++                planar[e][k] = expand_component(endpoints[e][k], k == 1 ? 7 : 6);
++    }
++
++    for (int y = 0; y < height; ++y) {
++        for (int x = 0; x < width; ++x) {
++            int pos = 4*x + y;
++            int index = ((indices >> (15 + pos)) & 2) | ((indices >> pos) & 1);
++            int subblock = (flip ? y : x) >= 2;
++            uint8_t *pixel = dst + y*stride + x*4;
++            for (int k = 0; k < 3; ++k) {
++                int value;
++                if (mode == SUBBLOCKS)
++                    value = base[subblock][k] + rgb_modifier[table[subblock]][index];
++                else if (mode == PLANAR)
++                    value = ((4-x-y)*planar[0][k] + x*planar[1][k] + y*planar[2][k] + 2) >> 2;
++                else
++                    value = colors[index][k];
++                pixel[k] = clamp_component(value);
++            }
++            int ai = (alpha_bits >> (45 - pos*3)) & 7;
++            int modifier = alpha_minus[block[1] & 15][ai & 3];
++            if (ai & 4) modifier = -modifier - 1;
++            pixel[3] = clamp_component(block[0] + (block[1] >> 4)*modifier);
++        }
++    }
++}
++
++static void decode_etc2_rgba8(const uint8_t *src, uint8_t *dst, int width, int height)
++{
++    size_t stride = (size_t)width * 4;
++    for (int y = 0; y < height; y += 4) {
++        for (int x = 0; x < width; x += 4, src += 16) {
++            etc2_block(src, dst + (size_t)y*stride + x*4, stride,
++                       width - x < 4 ? width - x : 4, height - y < 4 ? height - y : 4);
++        }
++    }
++}
+--- a/tools/graphics/gr86_serial_rpc.py
++++ b/tools/graphics/gr86_serial_rpc.py
+@@ -22,6 +22,8 @@
+     action.add_argument("--probe-process", help="read-only A14 panel component thread state",
+                         choices=("ButtonPublisherForFHI", "ButtonDispatcher", "diag_service", "qnx_soft_vup"))
+     action.add_argument("--probe-port", type=int, help="read-only QNX socket state for one port")
++    action.add_argument("--probe-meter", action="store_true", help="read native meter swap and scene status")
++    action.add_argument("--probe-meter-link", action="store_true", help="read recorded meter handshake stages")
+     action.add_argument("--probe-lpdm", action="store_true",
+                         help="run the pinned read-only QNX LPDM procfs helper")
+     action.add_argument("--put-text", type=Path,
+@@ -68,7 +70,7 @@
+                "probe" if any((args.probe_path is not None,
+                                args.probe_process is not None,
+                                args.probe_port is not None,
+-                               args.probe_lpdm)) else "exec"),
++                               args.probe_lpdm, args.probe_meter, args.probe_meter_link)) else "exec"),
+     }
+     if args.command is not None:
+         request["command"] = args.command
+@@ -80,6 +82,10 @@
+         request.update(kind="process", value=args.probe_process)
+     if args.probe_port is not None:
+         request.update(kind="port", value=args.probe_port)
++    if args.probe_meter_link:
++        request.update(kind="meter_link", value=None)
++    if args.probe_meter:
++        request.update(kind="meter_display", value=None)
+     if args.probe_lpdm:
+         request.update(kind="procfs_lpdm")
+     target = control / f"request-{identifier}.json"
+--- a/tools/graphics/prepare_stock_linux_pair_disks.sh
++++ b/tools/graphics/prepare_stock_linux_pair_disks.sh
+@@ -58,15 +58,15 @@
+     else
+         backing="$out/root-air-transmitter.img"
+         cp --reflink=auto --sparse=always "$diagnostic_root" "$backing"
+-        debugfs -R "dump $config_path $out/weston-before.ini" "$backing" > "$out/weston-debugfs.log" 2>&1
++        (cd "$out" && debugfs -R "dump $config_path weston-before.ini" "$backing") > "$out/weston-debugfs.log" 2>&1
+         cmp -s "$out/weston-before.ini" "$diagnostic_dir/graphics-stage/weston-gr86-emulator.ini"
+         debugfs -w -R "rm $config_path" "$backing" >> "$out/weston-debugfs.log" 2>&1
+-        debugfs -w -R "write $out/weston-air-transmitter.ini $config_path" "$backing" >> "$out/weston-debugfs.log" 2>&1
++        (cd "$out" && debugfs -w -R "write weston-air-transmitter.ini $config_path" "$backing") >> "$out/weston-debugfs.log" 2>&1
+         debugfs -w -R "set_inode_field $config_path mode 0100644" "$backing" >> "$out/weston-debugfs.log" 2>&1
+     fi
+     test "$(stat -c %s "$backing")" -eq 3670016000
+     debugfs -R "stat $config_path" "$backing" 2>/dev/null | grep -q 'Mode:  0644'
+-    debugfs -R "dump $config_path $out/weston-after.ini" "$backing" >> "$out/weston-debugfs.log" 2>&1
++    (cd "$out" && debugfs -R "dump $config_path weston-after.ini" "$backing") >> "$out/weston-debugfs.log" 2>&1
+     cmp -s "$out/weston-after.ini" "$out/weston-air-transmitter.ini"
+     sha256sum "$out/weston-air-transmitter.ini" "$out/weston-after.ini" > "$out/weston-air-sha256.txt"
+     printf '%s\n' \
+--- a/tools/graphics/probe_qnx_vmvga_emmc_dualpair.py
++++ b/tools/graphics/probe_qnx_vmvga_emmc_dualpair.py
+@@ -123,6 +123,7 @@
+ 
+ def await_host_devices(run, qnx, deadline, recheck=False):
+     fallback = HostRecheck() if recheck else None
++    last_pending = None
+     while (now := time.monotonic()) < deadline:
+         if qnx.poll() is not None:
+             raise RuntimeError("QNX ended before Linux startup, readiness unknown")
+@@ -132,6 +133,10 @@
+         if logs:
+             serial = boot_sample(logs[0])
+             present = observed_host_paths(serial)
++            pending = tuple(path.decode("ascii") for path in HOST_PATH_ORDER if path not in present)
++            if pending and pending != last_pending and os.environ.get("GR86_NATIVE_METER") == "1":
++                print("GR86_QNX_BOOT_WAITING_FOR=" + ",".join(pending), flush=True)
++                last_pending = pending
+             if present == HOST_PATHS:
+                 return
+             if fallback and fallback.observe(logs[0], serial, present, now, deadline):
+@@ -672,7 +677,7 @@
+     if args.observe_linux_home:
+         linux_cmd += ["-qmp", f"unix:{LinuxVgaObserver.endpoint},server=on,wait=off"]
+     deadline = time.monotonic() + args.duration + (args.session_seconds if args.control_dir else 0) + 15
+-    qnx = linux = relay = None
++    qnx = linux = relay = meter = None
+     endpoint = None
+     private = None
+     copied = 0
+@@ -694,6 +699,10 @@
+                 time.sleep(0.1)
+             else:
+                 raise TimeoutError("QNX socket listener did not appear")
++            if os.environ.get("GR86_NATIVE_METER") == "1":
++                meter = subprocess.Popen(
++                    [sys.executable, "-B", "/opt/native_meter.py", "capture", str(args.control_dir)],
++                    stdin=subprocess.DEVNULL, stdout=sys.stderr, stderr=sys.stderr)
+             if args.passive_stock_observation:
+                 print("GR86_DUALPAIR_QNX_FACTORY_SOCKET_LISTENING=1", flush=True)
+             elif args.qnx_service_gate:
+@@ -721,6 +730,8 @@
+             while time.monotonic() < deadline:
+                 if qnx.poll() is not None:
+                     break
++                if meter is not None and meter.poll() not in (None, 0):
++                    raise RuntimeError(f"QNX meter capture exited early: {meter.returncode}")
+                 if args.whpx_linux:
+                     if (run / "linux-qemu-exit.txt").exists():
+                         raise RuntimeError("WHPX peer exited before QNX")
+@@ -755,6 +766,7 @@
+     finally:
+         if relay is not None:
+             relay.close()
++        stop(meter)
+         stop(linux)
+         stop(qnx)
+         if args.ram_factory_tap and qnx is not None and qnx.returncode == 74:
+--- a/tools/graphics/probe_qnx_vmvga_emmc_es1370_busproxy_persistent.py
++++ b/tools/graphics/probe_qnx_vmvga_emmc_es1370_busproxy_persistent.py
+@@ -173,8 +173,48 @@
+         print(f"GR86_HOST_CHECK_DONE_{token}={results[0].decode('ascii')}", flush=True)
+ 
+ 
++METER_LINK_STAGES = (
++    "DLT", "METM2AMM", "MCOR2AMC", "MIDD2AMI", "METS2AMS",
++    "LFLT_CHECK: in.", "LFLT -> Low", "middle_open success",
++    "HANDSHAKE_SEQ: in.", "state to RECEIVE.", "Meter ECUver:", "SerializerInit Ok.",
++    "Render state: UNKNOWN to BLACK", "Render state: BLACK to NORMAL",
++    "Draw state change: BLANK -> NORMAL", "first render done.",
++    "METSTATUS 100msec timeout", "METSTATUS -> Low", "recv timeout", "gpioLib_init failed",
++)
++
++
+ def readonly_probe_line(kind, value):
+     """Compile a metadata query from validated atoms; never accept shell text."""
++    if kind in ("meter_display", "meter_link"):
++        if value is not None:
++            raise ValueError(f"{kind} takes no value")
++        decoder = ("for decoder in /base/usr/bin/sed /usr/local/base/usr/bin/sed /usr/bin/sed; do "
++                   "[ -x $decoder ] && break; done; [ -x $decoder ]")
++        if kind == "meter_link":
++            # Separate binary DLT arguments in the guest. Only fixed stage
++            # labels leave QNX. The context tags are controls for log coverage.
++            alternatives = "|".join(stage.replace(".", r"\.") for stage in METER_LINK_STAGES)
++            return ("(LC_ALL=C; export LC_ALL; " + decoder + ' && { set -- /log/dlt/DN_MET_APP.*.dlt; [ -r "$1" ] && { '
++                    'echo METER_LOG_FILES=$#; '
++                    r"""$decoder 's/\x00/\n/g' "$@" | """
++                    rf"""$decoder -rn 's/^.*({alternatives}).*$/\1/p' | """
++                    ' { seen="|"; while IFS= read -r tag; do case $seen in *"|$tag|"*) ;; '
++                    '*) echo "METER_LINK recorded $tag"; seen="$seen$tag|";; esac; done; }; }; })')
++        # PPS objects are returned as one record. Small stdio reads may miss
++        # attributes. Report only numeric scene and power state.
++        fields = "met_ign|screen_status|powermode_type|display_num|base_type|info_type"
++        return ("(if [ -f /dev/shmem/gr86-parked-meter.log ]; then "
++                "grep '^GR86_PARKED_METER_INPUTS_' /dev/shmem/gr86-parked-meter.log; fi; "
++                "log=/dev/shmem/platform/gr86_mid_wrapper.log\n"
++                + decoder + " || exit 1\n"
++                "grep '^GR86_GL_BACKBUFFER ' $log | $decoder -n '1p;5p;$p'\n"
++                "grep '^GR86_GL_LINK ' $log | $decoder -n '1p;/linked=0/p'\n"
++                "grep '^GR86_GL_COMPRESSED ' $log | $decoder -n '1p;$p'\n"
++                "grep -E '^GR86_(GL_ALPHA |GL_ID |EGL_SWAP_BUFFERS index=[04] |SCREEN_WINDOW )' $log\n"
++                "[ -r /pps/pps_meter ] && "
++                r"dd if=/pps/pps_meter bs=65536 count=1 | $decoder 's/,/\n/g' | $decoder -rn "
++                rf"""-e '/^({fields}):[^:]*:-?[0-9]+$/p' """
++                rf"""-e 's/^.*"({fields})"[ ]*:[ ]*(-?[0-9]+)[ ]*[]}}]*$/\1::\2/p')""")
+     if kind == "procfs_lpdm":
+         if value is not None:
+             raise ValueError("procfs_lpdm takes no value")
+@@ -198,7 +238,7 @@
+             if value == component:
+                 return f"pidin -p {component} threads"
+         raise ValueError("expected an A14 panel component")
+-    raise ValueError("supported probes: path, procfs_lpdm, port, process")
++    raise ValueError("supported probes: path, procfs_lpdm, port, process, meter_display, meter_link")
+ 
+ 
+ def linux_discovery_count(path: Path, payload_length: int) -> int:
+@@ -679,13 +719,18 @@
+     vmvga = (f"vmvga,debug={debug},gr86-bus-master-compat=on"
+              if args.integrated_cid else "vmvga,debug=on")
+     vnc = "vnc=127.0.0.1:0" if args.integrated_cid else "none"
+-    if args.cid_cache_qemu:
+-        vmvga = ("vmvga,id=gr86paired,debug=on,gr86-bus-master-compat=on,"
++    native_meter = os.environ.get("GR86_NATIVE_METER") == "1"
++    if native_meter:
++        from native_meter import QMP_SOCKET
++        argv += ["-qmp", f"unix:{QMP_SOCKET},server=on,wait=off"]
++    if args.cid_cache_qemu or native_meter:
++        vmvga = (f"vmvga,id=gr86paired,debug={debug},gr86-bus-master-compat=on,"
+                  "gr86-dual-cache=on,gr86-cid-width=1600,"
+                  "gr86-cid-height=480,gr86-meter-width=480,"
+                  "gr86-meter-height=272")
+         vnc_host = "0.0.0.0" if args.expose_cid_cache_viewer else "127.0.0.1"
+-        vnc = f"vnc={vnc_host}:0,display=gr86paired,head=1"
++        if args.cid_cache_qemu:
++            vnc = f"vnc={vnc_host}:0,display=gr86paired,head=1"
+     argv += [
+         "-drive", f"file={paths['card']},if=none,id=gr86card,format=raw,snapshot=on",
+         # PIIX rotates the PCI interrupt with the slot. Compare SDHCI on
+@@ -840,7 +885,7 @@
+                                  encoding="utf-8")
+             os.replace(temporary, target)
+ 
+-        def serial_probe(line, timeout):
++        def serial_probe(line, timeout, kind):
+             offset = len(serial)
+             token = "GR86_PROBE_DONE_" + uuid.uuid4().hex
+             proc.stdin.write((line + "\ngr86_probe_rc=$?; echo " + token +
+@@ -853,11 +898,35 @@
+             match = done.search(output)
+             if not match:
+                 raise RuntimeError("serial probe completion marker missing")
+-            result = int(match.group(1)), output[:4096].decode("utf-8", "replace")
++            rc = int(match.group(1))
++            if rc == 0 and kind == "meter_link":
++                allowed = {b"METER_LINK recorded " + name.encode("ascii") for name in METER_LINK_STAGES}
++                output = b"\n".join(row for row in output.splitlines()
++                                    if row in allowed or re.fullmatch(rb"METER_LOG_FILES=[0-9]+", row))
++            elif rc == 0 and kind == "meter_display":
++                prefixes = (b"GR86_GL_", b"GR86_SCREEN_WINDOW ", b"GR86_EGL_SWAP_BUFFERS ",
++                            b"GR86_PARKED_METER_INPUTS_",
++                            b"base_type:", b"met_ign:", b"screen_status:", b"powermode_type:",
++                            b"display_num:", b"info_type:")
++                output = b"\n".join(row for row in output.splitlines() if row.startswith(prefixes) and row.isascii())
++            result = rc, output[:4096].decode("utf-8", "replace")
+             serial.clear()  # The full stream is already retained in serial.log.
+             return result
+ 
+         def service_control_requests():
++            if native_meter and os.environ.get("GR86_PARKED_METER_INPUTS") == "1":
++                # Select the factory basic page with a stationary north heading
++                # after MeterCore publishes its initial accessory-power state.
++                command("(waitfor /dev/shmem/platform/firstMeterDrawing 240 && "
++                        "waitfor /pps/pps_meter 60 || exit 1; n=0; "
++                        "while [ $n -lt 60 ]; do "
++                        "if dd if=/pps/pps_meter bs=65536 count=1 2>/dev/null | "
++                        "grep -q '^powermode_type:n:1'; then "
++                        "echo 'powermode_type:n:0\nmet_ign:n:1\nbase_type:n:6\n"
++                        "navi_condition:n:2\nnavi_vehicle_direction:n:0' >> /pps/pps_meter && "
++                        ": > /dev/shmem/gr86-parked-meter-on && echo GR86_PARKED_METER_INPUTS_PUBLISHED=1; exit; fi; "
++                        "sleep 1; n=$((n+1)); done; echo GR86_PARKED_METER_INPUTS_TIMEOUT=1) "
++                        "</dev/null >/dev/shmem/gr86-parked-meter.log 2>&1 &", timeout=20)
+             write_control_json("session.json", {"session": session_id,
+                                                 "state": "ready",
+                                                 "phase": "shell_ready"})
+@@ -884,7 +953,8 @@
+                         if payload.get("op") == "probe":
+                             kind = payload.get("kind")
+                             line = readonly_probe_line(kind, payload.get("value"))
+-                            rc, output = serial_probe(line, 8 if kind in ("procfs_lpdm", "port") else 12)
++                            timeouts = {"procfs_lpdm": 8, "port": 8, "meter_link": 30, "meter_display": 25}
++                            rc, output = serial_probe(line, timeouts.get(kind, 12), kind)
+                             response.update(ok=(rc == 0), rc=rc, output=output)
+                         elif payload.get("op") == "stop":
+                             response.update(ok=True, output="Stopping bounded paired session")
+--- a/tools/graphics/qnx_meter_egl2_probe.c
++++ b/tools/graphics/qnx_meter_egl2_probe.c
+@@ -15,6 +15,7 @@
+ #include <stdint.h>
+ #include <string.h>
+ #include <unistd.h>
++#include "etc2_rgba8.h"
+ 
+ static screen_window_t observed_window;
+ 
+@@ -698,6 +699,103 @@
+         (void)write(STDERR_FILENO, line, (size_t)length);
+ }
+ 
++void glLinkProgram(GLuint program)
++{
++    static void (*link_program)(GLuint);
++    static void (*get_program)(GLuint, GLenum, GLint *);
++    static unsigned reported;
++    GLint linked = 0;
++    if (!link_program) link_program = dlsym(RTLD_NEXT, "glLinkProgram");
++    if (!get_program) get_program = dlsym(RTLD_NEXT, "glGetProgramiv");
++    if (!link_program) return;
++    link_program(program);
++    if (get_program && reported < 16) {
++        get_program(program, GL_LINK_STATUS, &linked);
++        fprintf(stderr, "GR86_GL_LINK program=%u linked=%d\n", program, linked);
++        ++reported;
++    }
++}
++
++/* GL_COMPRESSED_RGBA8_ETC2_EAC is mandatory in ES3 but optional on ES2. */
++#define ETC2_RGBA8_EAC 0x9278
++
++static int texture_format_supported(GLenum format)
++{
++    GLint formats[256], count = 0;
++    glGetIntegerv(GL_NUM_COMPRESSED_TEXTURE_FORMATS, &count);
++    if (count < 0 || (size_t)count > sizeof(formats) / sizeof(formats[0])) return -1;
++    if (count) glGetIntegerv(GL_COMPRESSED_TEXTURE_FORMATS, formats);
++    for (GLint i = 0; i < count; ++i)
++        if ((GLenum)formats[i] == format) return 1;
++    return 0;
++}
++
++static uint8_t *expand_meter_texture(GLenum format, GLsizei width, GLsizei height,
++                                     GLsizei size, const void *data)
++{
++    static unsigned reported;
++    GLint maximum = 0;
++    if (format != ETC2_RGBA8_EAC || !data || width <= 0 || height <= 0 || size <= 0)
++        return NULL;
++    int supported = texture_format_supported(format);
++    if (reported < 24) {
++        fprintf(stderr, "GR86_GL_COMPRESSED format=%x supported=%d width=%d height=%d\n",
++                format, supported, width, height);
++        ++reported;
++    }
++    if (supported != 0) return NULL;
++    glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maximum);
++    if (width > maximum || height > maximum || (size_t)width > SIZE_MAX / 4 / (size_t)height)
++        return NULL;
++    size_t blocks = (((size_t)width + 3) / 4) * (((size_t)height + 3) / 4);
++    if (size % 16 || blocks != (size_t)size / 16) return NULL;
++    uint8_t *pixels = malloc((size_t)width * height * 4);
++    if (pixels) decode_etc2_rgba8(data, pixels, width, height);
++    return pixels;
++}
++
++void glCompressedTexImage2D(GLenum target, GLint level, GLenum format,
++                            GLsizei width, GLsizei height, GLint border,
++                            GLsizei size, const void *data)
++{
++    static void (*original)(GLenum, GLint, GLenum, GLsizei, GLsizei, GLint, GLsizei, const void *);
++    uint8_t *pixels = NULL;
++    if (target == GL_TEXTURE_2D && level >= 0 && border == 0)
++        pixels = expand_meter_texture(format, width, height, size, data);
++    if (pixels) {
++        GLint alignment = 4;
++        glGetIntegerv(GL_UNPACK_ALIGNMENT, &alignment);
++        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
++        glTexImage2D(target, level, GL_RGBA, width, height, border, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
++        glPixelStorei(GL_UNPACK_ALIGNMENT, alignment);
++        free(pixels);
++        return;
++    }
++    if (!original) original = dlsym(RTLD_NEXT, "glCompressedTexImage2D");
++    if (original) original(target, level, format, width, height, border, size, data);
++}
++
++void glCompressedTexSubImage2D(GLenum target, GLint level, GLint x, GLint y,
++                               GLsizei width, GLsizei height, GLenum format,
++                               GLsizei size, const void *data)
++{
++    static void (*original)(GLenum, GLint, GLint, GLint, GLsizei, GLsizei, GLenum, GLsizei, const void *);
++    uint8_t *pixels = NULL;
++    if (target == GL_TEXTURE_2D && level >= 0 && x >= 0 && y >= 0 && x % 4 == 0 && y % 4 == 0)
++        pixels = expand_meter_texture(format, width, height, size, data);
++    if (pixels) {
++        GLint alignment = 4;
++        glGetIntegerv(GL_UNPACK_ALIGNMENT, &alignment);
++        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
++        glTexSubImage2D(target, level, x, y, width, height, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
++        glPixelStorei(GL_UNPACK_ALIGNMENT, alignment);
++        free(pixels);
++        return;
++    }
++    if (!original) original = dlsym(RTLD_NEXT, "glCompressedTexSubImage2D");
++    if (original) original(target, level, x, y, width, height, format, size, data);
++}
++
+ EGLBoolean eglSwapBuffers(EGLDisplay display, EGLSurface surface)
+ {
+     static EGLBoolean (*original)(EGLDisplay, EGLSurface);
+@@ -740,7 +838,11 @@
+     if (!is_enabled)
+         is_enabled = (GLboolean (*)(GLenum))
+             dlsym(RTLD_NEXT, "glIsEnabled");
+-    if (swaps == 0 || swaps == 4) {
++    static unsigned parked_samples;
++    int parked_sample = swaps > 4 && swaps % 16 == 0 && parked_samples < 12 &&
++                        access("/dev/shmem/gr86-parked-meter-on", F_OK) == 0;
++    if (parked_sample) ++parked_samples;
++    if (swaps == 0 || swaps == 4 || parked_sample) {
+         GLint viewport[4] = {0, 0, 480, 272};
+         int width, height, x0, y0;
+         size_t bytes;
+--- a/tools/graphics/run_pair_whpx.py
++++ b/tools/graphics/run_pair_whpx.py
+@@ -31,6 +31,23 @@
+ KERNEL = TMP / "gr86-kernel"
+ QEMU_SHA = "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd"
+ KERNEL_SHA = "6ecef42f51f5d72c5d6866051a0a093543bc9aa04d2953619c7e50cbe78e61fa"
++
++
++def container_command(*arguments):
++    """Use the selected engine and translate Windows bind sources for WSL Podman."""
++    if os.environ.get("GR86_CONTAINER_ENGINE") != "podman":
++        return ["docker", *arguments]
++    command = ["wsl.exe", "-d", "Ubuntu", "--exec", "podman"]
++    for arg in arguments:
++        if arg.startswith("type=bind,source="):
++            prefix, target = arg.split(",target=", 1)
++            source = Path(prefix.removeprefix("type=bind,source="))
++            if not source.is_absolute() or not re.fullmatch(r"[A-Za-z]:", source.drive):
++                raise ValueError(f"Expected a Windows drive path in container mount: {source}")
++            mounted = "/mnt/" + source.drive[0].lower() + "/" + source.relative_to(source.anchor).as_posix()
++            arg = f"type=bind,source={mounted},target={target}"
++        command.append(arg)
++    return command
+ 
+ 
+ def checked(path, regex):
+@@ -705,7 +722,7 @@
+     linux_result = None
+     stopped = False
+     requested = False
+-    docker = subprocess.Popen(["docker", "run", "--name", name, "-i", *cli[1:]],
++    docker = subprocess.Popen(container_command("run", "--name", name, "-i", *cli[1:]),
+                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                               bufsize=0, cwd=ROOT)
+     try:
+@@ -873,7 +890,7 @@
+         def stop_pair_host():
+             if docker.poll() is None:
+                 try:
+-                    subprocess.run(["docker", "stop", "--time", "3", name], timeout=15,
++                    subprocess.run(container_command("stop", "--time", "3", name), timeout=15,
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                 finally:
+                     stop(docker)
+--- a/tools/graphics/run_qnx_vmvga_emmc_dualpair.ps1
++++ b/tools/graphics/run_qnx_vmvga_emmc_dualpair.ps1
+@@ -106,7 +106,6 @@
+     throw 'PairedFirstRequest requires a visible ReceiverLink comparison with compare-iap and two ACL buffers.'
+ }
+ $rootDir = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+-if ($rootDir -notmatch '^[Cc]:\\') { throw 'The paired launcher expects the GR86 workspace on C:.' }
+ if (($UseAplI2c -or $AirPathPlugin -or $AirPathSha256) -and
+     ($EmmcMode -ne 'madt' -or !$IntegratedCid -or !$UseAplUart5abc -or !$PassiveStockObservation -or !$PersistentSerialRpc)) {
+     throw 'The board extensions require the isolated A14 MADT pair with passive stock observation.'
+@@ -125,8 +124,8 @@
+ if ($UseAplSpi -and (!$UseAplVtd -or $EmmcMode -ne 'madt')) {
+     throw 'The isolated SPI board requires the paired VT-d MADT profile.'
+ }
+-if ($rootDir -notmatch '^[a-z]:\\[-A-Za-z0-9._\\]+$') {
+-    throw 'Use an Ubuntu-accessible workspace on a local drive without spaces.'
++if ($rootDir -notmatch '^[a-z]:\\[-A-Za-z0-9._\\ ]+$') {
++    throw 'Use a local drive path containing letters, numbers, spaces, dots, underscores or hyphens.'
+ }
+ $wslRoot = '/mnt/' + $rootDir.Substring(0,1).ToLowerInvariant() + '/' + ($rootDir.Substring(3) -replace '\\','/')
+ & wsl.exe -d Ubuntu --exec test -f "$wslRoot/tools/graphics/prepare_stock_linux_pair_disks.sh"
+@@ -562,6 +561,17 @@
+     Write-Output "GR86_DUALPAIR_AIR_BASE_SHA256=$AirBaseSha256"
+ }
+ $dockerArgs = @('run','--rm','--network',$(if ($ExposeCidCacheViewer) { 'bridge' } else { 'none' }))
++if ($env:GR86_NATIVE_METER_MODULE) {
++    if (!$WhpxLinux -or !$IntegratedCid -or !$PersistentSerialRpc -or !$StartLinuxOnHostReady) {
++        throw 'The native meter window requires the paired A14 Home profile.'
++    }
++    $meterModule = (Resolve-Path -LiteralPath $env:GR86_NATIVE_METER_MODULE).Path
++    $mounts += "type=bind,source=$meterModule,target=/opt/native_meter.py,readonly"
++    $dockerArgs += @('--env','GR86_NATIVE_METER=1')
++    if ($env:GR86_PARKED_METER_INPUTS -eq '1') {
++        $dockerArgs += @('--env','GR86_PARKED_METER_INPUTS=1')
++    }
++}
+ if ($ExposeCidCacheViewer) {
+     $dockerArgs += @('--publish',"127.0.0.1:${CidCacheViewerPort}:5900")
+ }
+@@ -670,7 +680,13 @@
+     if ($PhoneLinkCheck) { $peerArgs += @('--phone-link-check', $PhoneLinkCheck.ToLowerInvariant()) }
+     if ($PairedFirstRequest) { $peerArgs += '--paired-first-request' }
+     if ($PairedProjection) { $peerArgs += '--paired-projection' }
+-    & py -3.12 -B "$PSScriptRoot/run_pair_whpx.py" --disks $linuxDisks --base $airPath --display $display --control $controlDir --settings-probe $SettingsProbe --linux-cpus $LinuxCpus --linux-clock $LinuxClock --drm-cpu $DrmCpu @peerArgs -- @dockerArgs
++    $python = 'py'
++    $version = @('-3.12')
++    if ($env:GR86_NATIVE_METER_MODULE -and $env:GR86_CLUSTER_PYTHON312) {
++        $python = $env:GR86_CLUSTER_PYTHON312
++        $version = @()
++    }
++    & $python @version -B "$PSScriptRoot/run_pair_whpx.py" --disks $linuxDisks --base $airPath --display $display --control $controlDir --settings-probe $SettingsProbe --linux-cpus $LinuxCpus --linux-clock $LinuxClock --drm-cpu $DrmCpu @peerArgs -- @dockerArgs
+ } else {
+     & docker @dockerArgs
+ }
+--- a/tools/graphics/stage_a14_panel.sh
++++ b/tools/graphics/stage_a14_panel.sh
+@@ -14,9 +14,10 @@
+ echo "TRACE_WORK=tmp/$(basename "$work")"
+ export TMPDIR="$work"
+ lib=libgr86-cid-panel.so
+-docker run --rm --pull never --network none --read-only --tmpfs /tmp:rw,exec \
++engine=${GR86_CONTAINER_ENGINE:-docker}
++"$engine" run --rm --pull never --network none --read-only --tmpfs /tmp:rw,exec \
+     --cap-drop ALL --security-opt no-new-privileges \
+-    -v "$src:/src:ro" -v "$work:/out:rw" cerroy/qnx700:1.0 bash -ec '
++    -v "$src:/src:ro" -v "$work:/out:rw" docker.io/cerroy/qnx700:1.0 bash -ec '
+         source /opt/qnx700/qnxsdp-env.sh >/dev/null
+         cd /tmp
+         export TMPDIR=/tmp
+--- a/tools/graphics/stock_boot_adapter/cid_panel.c
++++ b/tools/graphics/stock_boot_adapter/cid_panel.c
+@@ -26,10 +26,13 @@
+     CID_RETURN = 0x887c, /* instruction following the call at A14 +0x8877 */
+     CID_BUFFER = 0x2140e0,
+     ESW_HOME = 0x2000,        /* publisher row 11 */
+-    ESW_SEEKS = 0x0400 | 0x0200, /* rows 14 and 15 */
++    ESW_SEEK_UP = 0x0400,     /* publisher row 14 */
++    ESW_SEEK_DOWN = 0x0200,   /* publisher row 15 */
++    ESW_SEEKS = ESW_SEEK_UP | ESW_SEEK_DOWN,
++    ESW_POWER_PUSH = 0x0080,  /* publisher row 1 */
+     /* The active A14 diag_service layout maps publisher row 2 to its
+      * knob action 8. Row 1 is audio Volume but maps to action 7 here.
+-     * The alternate layout accepts both. Never send a rotary delta. */
++     * The alternate layout accepts both. */
+     ESW_DIAG_PUSH = 0x0040,
+     DIAG_EDGE_WINDOW_MS = 500
+ };
+@@ -105,8 +108,8 @@
+     flags = fcntl(endpoint, F_GETFL);
+     if (flags < 0 || fcntl(endpoint, F_SETFL, flags & ~O_NONBLOCK) < 0)
+         return fail_endpoint(errno);
+-    /* A legacy 'R' helper understands Home only. */
+-    return transmit('M');
++    /* R advertises Home, M adds mode chords, A adds the two knobs and Seek. */
++    return transmit('A');
+ }
+ 
+ static int receive_panel(void *data)
+@@ -155,12 +158,23 @@
+                 continue;
+             if (n != 1)
+                 return fail_endpoint(n < 0 ? errno : EIO);
+-            if (command == 'H' || command == 'h' || command == 'F' || command == 'D')
++            if (command && strchr("HhFDPTUS+-<>", command))
+                 break;
+         }
+         consumed = command;
+-        if (command == 'H')
+-            switches = ESW_HOME;
++        /* RSW1 and RSW2 are sign/magnitude detents at CID bytes 25 and 27.
++         * Each nonzero sample is a new turn. Button bits are held levels. */
++        switch (command) {
++        case 'H': switches = ESW_HOME; break;
++        case 'P': switches = ESW_POWER_PUSH; break;
++        case 'T': switches = ESW_DIAG_PUSH; break;
++        case 'U': switches = ESW_SEEK_UP; break;
++        case 'S': switches = ESW_SEEK_DOWN; break;
++        case '+': body[25] = 0x01; break;
++        case '-': body[25] = 0x81; break;
++        case '>': body[27] = 0x01; break;
++        case '<': body[27] = 0x81; break;
++        }
+         if (command == 'F' || command == 'D') {
+             const unsigned int pushes = command == 'F' ? 2U : 6U;
+             switches = ESW_SEEKS;
+@@ -168,7 +182,7 @@
+         }
+     }
+ 
+-    /* Little-endian switch mask. Both rotary deltas remain zero. */
++    /* Little-endian switch mask. */
+     body[29] = (unsigned char)switches;
+     body[30] = (unsigned char)(switches >> 8);
+     for (unsigned i = 0; i < CID_BODY - 1; ++i)
+--- a/tools/graphics/stock_boot_adapter/qemu_panel.py
++++ b/tools/graphics/stock_boot_adapter/qemu_panel.py
+@@ -6,10 +6,13 @@
+ import select
+ import socket
+ import threading
++import time
+ 
+ 
+ TAPS = {b"HOME": b"H"}
+ CHORDS = {b"FACTORY": b"F", b"DEALER": b"D"}
++SWITCHES = {b"POWER": b"P", b"TUNE": b"T", b"SEEKUP": b"U", b"SEEKDOWN": b"S"}
++DETENTS = {b"VOLUP": b"+", b"VOLDOWN": b"-", b"TUNEUP": b">", b"TUNEDOWN": b"<"}
+ 
+ 
+ class QemuPanel:
+@@ -63,35 +66,51 @@
+         finally:
+             temporary.unlink(missing_ok=True)
+ 
+-    def _take(self, *, accept=False, modes=False):
++    def _take(self, *, accept=False, modes=False, faceplate=False):
+         try:
+             if not self.request.exists():
+                 return None
+             if not self.request.is_file() or self.request.is_symlink():
+                 raise ValueError("invalid panel request")
+             with self.request.open("rb") as src:
+-                value = src.read(12)
++                value = src.read(16)
+             accept = accept and not self.navigation.exists()
+             command = TAPS.get(value) if accept else None
+             if accept and modes and value in CHORDS:
+                 command = CHORDS[value]
++            if accept and faceplate:
++                command = SWITCHES.get(value) or DETENTS.get(value) or command
+             if command:
+                 # Close the window for a second click before removing tap.
+-                self._publish("down" if command == b"H" else "busy")
++                self._publish("down" if command == b"H" or command in SWITCHES.values() else "busy")
+             self.request.unlink()
+             return command
+         except FileNotFoundError:
+             return None
++
++    def _wait_for_release(self, press):
++        # Mouse-up removes the marker. A lost Windows client must still
++        # release the guest switch. A plain click has no hold marker.
++        until = time.monotonic() + 15
++        hold = self.folder / "hold"
++        while time.monotonic() < until and not self.stop.is_set():
++            try:
++                if hold.read_bytes() != press:
++                    return
++            except FileNotFoundError:
++                return
++            self.stop.wait(0.04)
+ 
+     def _pump(self):
+         # The small poll interval only checks for a Windows file rename.
+         # Every advance of the button state requires a guest edge or ACK.
+         expected = b"R"
+         modes = False
++        faceplate = False
+         try:
+             while not self.stop.is_set():
+                 if expected is None:
+-                    press = self._take(accept=True, modes=modes)
++                    press = self._take(accept=True, modes=modes, faceplate=faceplate)
+                     if press:
+                         self.peer.sendall(press)
+                         expected = press
+@@ -100,14 +119,18 @@
+                 reply = self.peer.recv(1)
+                 if not reply:
+                     break
+-                if reply in (b"R", b"M"):
++                if reply in (b"R", b"M", b"A"):
+                     self._take()  # discard any preboot request on a new receiver
+-                    modes = reply == b"M"
++                    modes = reply in (b"M", b"A")
++                    faceplate = reply == b"A"
++                    (self.folder / "capabilities").write_bytes(reply)
+                     expected = None
+                     self._publish("ready")
+                 elif reply == expected:
+-                    if reply == b"H":
+-                        expected = reply.lower()
++                    if reply == b"H" or reply in SWITCHES.values():
++                        if reply != b"H":
++                            self._wait_for_release(reply)
++                        expected = b"h"  # neutral CID switch sample
+                         self.peer.sendall(expected)
+                         self._publish("up")
+                     else:
+--- a/tools/graphics/stock_boot_adapter/test_qemu_panel.py
++++ b/tools/graphics/stock_boot_adapter/test_qemu_panel.py
+@@ -49,7 +49,7 @@
+         self.expect("ready")
+         self.assertFalse(self.panel.request.exists())
+         self.guest.settimeout(0.2)
+-        for data in (b"H", b"HOME\n", b"unknown", b"HOME" * 40, b"FACTORY", b"DEALER"):
++        for data in (b"H", b"HOME\n", b"unknown", b"HOME" * 40, b"FACTORY", b"DEALER", b"VOLUP"):
+             self.panel.request.write_bytes(data)
+             with self.assertRaises(socket.timeout):
+                 self.guest.recv(1)
+@@ -125,6 +125,30 @@
+             self.guest.sendall(b"D")
+             self.expect("consumed")
+ 
++    def test_faceplate_switches_detents_and_hold(self):
++        self.guest.sendall(b"A")
++        self.expect("ready")
++        self.assertEqual((self.panel.folder / "capabilities").read_bytes(), b"A")
++        for name, code in ((b"POWER", b"P"), (b"TUNE", b"T"), (b"SEEKUP", b"U"), (b"SEEKDOWN", b"S")):
++            hold = self.panel.folder / "hold"
++            hold.write_bytes(code)
++            self.panel.request.write_bytes(name)
++            self.assertEqual(self.guest.recv(1), code)
++            self.guest.sendall(code)
++            self.guest.settimeout(0.15)
++            with self.assertRaises(socket.timeout):
++                self.guest.recv(1)
++            hold.unlink()
++            self.guest.settimeout(2)
++            self.assertEqual(self.guest.recv(1), b"h")
++            self.guest.sendall(b"h")
++            self.expect("consumed")
++        for name, code in ((b"VOLUP", b"+"), (b"VOLDOWN", b"-"), (b"TUNEUP", b">"), (b"TUNEDOWN", b"<")):
++            self.panel.request.write_bytes(name)
++            self.assertEqual(self.guest.recv(1), code)
++            self.guest.sendall(code)
++            self.expect("consumed")
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+--- a/tools/graphics/stock_boot_adapter/tests/test_cid_panel.c
++++ b/tools/graphics/stock_boot_adapter/tests/test_cid_panel.c
+@@ -218,7 +218,7 @@
+     return rc;
+ }
+ 
+-static void frame(unsigned switches)
++static void faceplate_frame(unsigned switches, unsigned volume, unsigned tune)
+ {
+     uint32_t size = 0;
+     memcpy(&size, buf, 4);
+@@ -227,13 +227,19 @@
+     assert(p[0] == 0x81 && p[1] == 35 && p[2] == 1 && p[13] == 2);
+     assert(p[24] == 3 && p[26] == 4 && p[28] == 5 && p[31] == 13);
+     assert((p[29] | ((unsigned)p[30] << 8)) == switches);
++    assert(p[25] == volume && p[27] == tune);
+     for (unsigned i = 0; i < 34; ++i)
+         if (i != 0 && i != 1 && i != 2 && i != 13 && i != 24 &&
+-            i != 26 && i != 28 && i != 29 && i != 30 && i != 31)
++            i != 25 && i != 26 && i != 27 && i != 28 && i != 29 && i != 30 && i != 31)
+             assert(p[i] == 0);
+-    assert(p[34] == (uint8_t)(0xc0 + (switches >> 8) + (switches & 0xff)));
++    assert(p[34] == (uint8_t)(0xc0 + (switches >> 8) + (switches & 0xff) + volume + tune));
+     for (unsigned i = 39; i <= 100; ++i)
+         assert(buf[i] == 0xa5);
++}
++
++static void frame(unsigned switches)
++{
++    faceplate_frame(switches, 0, 0);
+ }
+ 
+ static void chord(unsigned pushes)
+@@ -290,39 +296,39 @@
+     write_intr = read_intr = 1;
+     expected_output = 1;
+     incoming = "XbB\r\nHhH";
+-    assert(recv_result() == 0 && !strcmp(emitted, "M"));
++    assert(recv_result() == 0 && !strcmp(emitted, "A"));
+     frame(0x2000);
+     pass(8, 0x40080582, buf, 8, NULL);
+-    assert(!strcmp(emitted, "M"));
++    assert(!strcmp(emitted, "A"));
+     expected_output = 2;
+-    assert(recv_result() == 0 && !strcmp(emitted, "MH"));
++    assert(recv_result() == 0 && !strcmp(emitted, "AH"));
+     frame(0);
+     expected_output = 3;
+-    assert(recv_result() == 0 && !strcmp(emitted, "MHh"));
++    assert(recv_result() == 0 && !strcmp(emitted, "AHh"));
+     frame(0x2000);
+     expected_output = 4;
+-    assert(recv_result() == EIO && !strcmp(emitted, "MHhH"));
++    assert(recv_result() == EIO && !strcmp(emitted, "AHhH"));
+     assert(!connected);
+     frame(0x2000);
+ 
+     fail_at = 7;
+     expected_output = 5;
+-    assert(recv_result() == ENXIO && !strcmp(emitted, "MHhHM"));
++    assert(recv_result() == ENXIO && !strcmp(emitted, "AHhHA"));
+     assert(!connected);
+     fail_at = 0;
+     incoming = "hFD";
+     expected_output = 6;
+-    assert(recv_result() == 0 && !strcmp(emitted, "MHhHMM"));
++    assert(recv_result() == 0 && !strcmp(emitted, "AHhHAA"));
+     frame(0);
+     assert(positions == 0);
+     expected_output = 7;
+     chord(2);
+-    assert(!strcmp(emitted, "MHhHMMh"));
++    assert(!strcmp(emitted, "AHhHAAh"));
+     expected_output = 8;
+     chord(6);
+-    assert(!strcmp(emitted, "MHhHMMhF"));
++    assert(!strcmp(emitted, "AHhHAAhF"));
+     expected_output = 9;
+-    assert(recv_result() == EIO && !strcmp(emitted, "MHhHMMhFD"));
++    assert(recv_result() == EIO && !strcmp(emitted, "AHhHAAhFD"));
+     frame(0);
+     incoming = "D";
+     expected_output = 10;
+@@ -331,6 +337,18 @@
+     assert(recv_result() == EPIPE && !connected);
+     frame(0);
+     assert(closes + 1 == opens && forwards == 11);
++    fail_at = 0;
++    incoming = "PhThUhSh+-><"; /* each push is followed by the neutral release */
++    const unsigned switches[] = {0x80, 0, 0x40, 0, 0x400, 0, 0x200, 0, 0, 0, 0, 0};
++    const unsigned volume[] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 0x81, 0, 0};
++    const unsigned tune[] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0x81};
++    for (unsigned i = 0; i < sizeof switches / sizeof switches[0]; ++i) {
++        expected_output = count + 1;
++        assert(recv_result() == 0);
++        faceplate_frame(switches[i], volume[i], tune[i]);
++    }
++    expected_output = count + 1;
++    assert(recv_result() == EIO && !connected);
+     puts("CID panel stub checks passed");
+     return 0;
+ }

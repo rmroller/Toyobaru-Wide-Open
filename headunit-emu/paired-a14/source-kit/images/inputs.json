@@ -1,0 +1,68 @@
+{
+  "sha256": "bc4ddee1bff7a37d3a8d1c6ce2fb754bb2eea20ad7e15ffc59f5bcf32a3058aa",
+  "size": 3252581307,
+  "member": "MSOC/TG1CMM/ALLUPD-NAVI.pkg",
+  "member_size": 4339236930,
+  "inputs": {
+    "QNX_rfs.img": {
+      "offset": 4004,
+      "size": 629145600,
+      "sha256": "dcbd57be3ff5776166e5d52164395faa7a954ad900eb8de8cfb9932bcf7f3e66"
+    },
+    "Linux_rfs.img": {
+      "offset": 629149604,
+      "size": 3670016000,
+      "sha256": "c65a522e3da7c5fc62e150cbec83e3f2a51ba82932a7e310a0cafcca5e4a7f78"
+    },
+    "hvImage_abl_emmc.img": {
+      "offset": 4299175311,
+      "size": 33554432,
+      "sha256": "7e65dcf29a8414e46f47712fca9247f4723df9728d8da85ae6688f8d1068aefb"
+    },
+    "mount_qnxrootfs_1.sh": {
+      "offset": 4332729999,
+      "size": 110,
+      "sha256": "6ac95d4a70455914d4eb2338a4ed15fb9be4f4154a3f8b6316c743a64af921f3"
+    },
+    "bzImage": {
+      "offset": 4332730365,
+      "size": 6485424,
+      "sha256": "6ecef42f51f5d72c5d6866051a0a093543bc9aa04d2953619c7e50cbe78e61fa"
+    },
+    "mount_qnxrootfs_2.sh": {
+      "offset": 4339228023,
+      "size": 110,
+      "sha256": "4f180e86e356ade3df6cb637ee73729c2e1ceefc474429efd81f6bdf6fd0ad94"
+    }
+  },
+  "containers": {
+    "3": "0f8018a240cd6c0fd731668bb625b0070be1f65d509bae38f5c78a3c358b8047",
+    "7": "b5a5a256997b1a01937d1432f96019d4f8d2fd5b2fd573023ade0de7c28bc937",
+    "31": "2d06c78181b219a683378088e22d7aa331bbdb421426fabbbcff71af685f68a3",
+    "hv": "402d7fbc83ecab81b5342b7bf61f22e876fb159df1214b11e1bef4d9feeb75ae"
+  },
+  "board": {
+    "dlt.conf": {
+      "offset": 109479381,
+      "size": 7975,
+      "sha256": "35cda79aa5cbb96385ba20fb316bcd441c37f186c35c8109653c4b9d1af5e7e7"
+    },
+    "libPBM_Manifest.so": {
+      "offset": 56450812,
+      "size": 12568,
+      "sha256": "75e01a0fee935497427d3194a3566d9615b90dd7d5bfa51c38153bf3bedcf859"
+    },
+    "libPSM_Manifest.so": {
+      "offset": 56581884,
+      "size": 73832,
+      "sha256": "5b60c1d651d921a08f02c6a6726f9453cb2cf58ff894984ad3cfe1f17d1db099"
+    },
+    "psm": {
+      "offset": 15195900,
+      "size": 102544,
+      "sha256": "67e23cc68899802db1326ed439f5ec05ed75d3c25642de7455b7f68cbaccb6de"
+    }
+  },
+  "hv_file": "f6decee7bdb748c7ec71551f1b9f2a0052c0b5d249ae310716705a82d5b0f8b5",
+  "fhi": "ce99f3e6ff120f28b184a41306ace07685105c71f1c27c6a109bb3e631fc6fb3"
+}

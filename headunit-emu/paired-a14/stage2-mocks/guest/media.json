@@ -1,0 +1,13 @@
+{
+  "_comment": "Fixture track list for the GR86 emulator USB mock. Durations in seconds. make_media.py writes a 2 s sine-tone WAV per track on a tmpfs; the HMI shows these durations.",
+  "tracks": [
+    {"title": "Midnight Drive", "artist": "The Boxer Four", "album": "Touge Sessions", "track": 1, "duration": 214},
+    {"title": "Redline Sunset", "artist": "The Boxer Four", "album": "Touge Sessions", "track": 2, "duration": 187},
+    {"title": "Hairpin", "artist": "The Boxer Four", "album": "Touge Sessions", "track": 3, "duration": 243},
+    {"title": "Coastal Highway", "artist": "Nora Vale", "album": "Open Road", "track": 1, "duration": 201},
+    {"title": "Long Way Home", "artist": "Nora Vale", "album": "Open Road", "track": 2, "duration": 265},
+    {"title": "Neon Rain", "artist": "Kenji Arata", "album": "City Lights", "track": 1, "duration": 178},
+    {"title": "Tunnel Echo", "artist": "Kenji Arata", "album": "City Lights", "track": 2, "duration": 232},
+    {"title": "First Light", "artist": "Kenji Arata", "album": "City Lights", "track": 3, "duration": 196}
+  ]
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- AIR descriptor for the engine-data parameter view (example app).
+     Modeled on the HU stock VIEW_MODE_VEHICLE_INFO-app.xml (GR86 v14).
+     HU runtime namespace: air/application/3.8 (AIRPlayer 3.8.0.1520 bespoke).
+     Compile with: amxmlc -swf-version=21 (AIR SDK 32 compiler + JDK>=11). -->
+<application xmlns="http://ns.adobe.com/air/application/3.8">
+
+	<!-- Unique identifier (reverse-DNS style, like the HU ones: VIEW.MODE.*) -->
+	<id>VIEW.MODE.ENGINE.DATA</id>
+
+	<!-- Output SWF filename (without extension) -->
+	<filename>VIEW_MODE_ENGINEDATA</filename>
+
+	<name>VIEW_MODE_ENGINEDATA</name>
+
+	<versionNumber>0.0.1</versionNumber>
+
+	<initialWindow>
+		<!-- Main view SWF. amxmlc generates this value; overwritten at build time. -->
+		<content>VIEW_MODE_ENGINEDATA.swf</content>
+		<!-- Full-screen 800x480 view (HU resolution), no system chrome -->
+		<systemChrome>none</systemChrome>
+		<transparent>false</transparent>
+		<visible>true</visible>
+		<fullScreen>true</fullScreen>
+		<aspectRatio>landscape</aspectRatio>
+		<renderMode>direct</renderMode>
+		<maximizable>false</maximizable>
+		<resizable>false</resizable>
+	</initialWindow>
+
+	<!-- Service-bus ANE (AS3 proxy -> libHMIsvcontainer.so). The HU accepts unsigned ANEs. -->
+	<extensionID>model.service.basic.ServiceConnect</extensionID>
+
+	<!-- No certificates: the HU consumes loose swf+app.xml, not packaged .air. -->
+	<supportedProfiles>extendedDesktop</supportedProfiles>
+
+</application>

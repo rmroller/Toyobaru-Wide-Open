@@ -1,0 +1,32 @@
+{
+  "_comment": "Fixture data for the GR86 emulator radio mock. Call signs and formats are illustrative, not a real market scan. FM in kHz (US 200 kHz spacing), AM in kHz (10 kHz spacing). FM presets 1-3 (100.9, 103.3, 104.1) are the real unit's stock presets shown by radiopreset_ps on this guest [V local]; 4-6 on the real unit are SiriusXM (Holly, Hits 1, Lithium), which UsRadioSvc cannot carry.",
+  "fm": [
+    {"freq": 88500, "call": "KQED", "ps": "KQED-FM", "genre": "News/Talk"},
+    {"freq": 89300, "call": "KPFA", "ps": "KPFA", "genre": "Public"},
+    {"freq": 91100, "call": "KCSM", "ps": "JAZZ911", "genre": "Jazz"},
+    {"freq": 93700, "call": "KBAY", "ps": "KBAY937", "genre": "Adult Contemporary"},
+    {"freq": 95500, "call": "KBRG", "ps": "KBRG", "genre": "Latin"},
+    {"freq": 97100, "call": "KFFG", "ps": "KFOG", "genre": "Rock"},
+    {"freq": 98700, "call": "KMVQ", "ps": "MOVIN987", "genre": "Top 40"},
+    {"freq": 100300, "call": "KBLX", "ps": "KBLX", "genre": "R&B"},
+    {"freq": 100900, "call": "KDFC", "ps": "KDFC", "genre": "Classical"},
+    {"freq": 103300, "call": "KOIT", "ps": "KOIT", "genre": "Soft Rock"},
+    {"freq": 104100, "call": "KRTY", "ps": "COUNTRY", "genre": "Country"},
+    {"freq": 106700, "call": "KMEL", "ps": "KMEL", "genre": "Hip Hop"}
+  ],
+  "am": [
+    {"freq": 610, "call": "KEAR", "ps": "KEAR", "genre": "Religious"},
+    {"freq": 680, "call": "KNBR", "ps": "KNBR", "genre": "Sports"},
+    {"freq": 740, "call": "KCBS", "ps": "KCBS", "genre": "News"},
+    {"freq": 810, "call": "KGO", "ps": "KGO", "genre": "Talk"},
+    {"freq": 910, "call": "KNEW", "ps": "KNEW", "genre": "Business"},
+    {"freq": 1010, "call": "KIQI", "ps": "KIQI", "genre": "Spanish"},
+    {"freq": 1260, "call": "KSFB", "ps": "KSFB", "genre": "Catholic"},
+    {"freq": 1450, "call": "KEST", "ps": "KEST", "genre": "Ethnic"}
+  ],
+  "presets": {
+    "fm": [100900, 103300, 104100, 97100, 98700, 106700],
+    "am": [680, 740, 810, 610, 910, 1010]
+  },
+  "rds": {"song": "Hotel California", "artist": "Eagles", "album": "Hotel California"}
+}

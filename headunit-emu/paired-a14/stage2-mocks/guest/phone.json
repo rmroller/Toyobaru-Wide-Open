@@ -1,0 +1,23 @@
+{
+  "_note": "Fixture data (fake), not from a real phone. Not consumed yet: TelephoneService/ConnectionService layouts are a [GAP] (evidence.md Phase 3 > Phone).",
+  "device": {"name": "GR86 Bench Phone", "bd_addr": "02:00:00:86:00:01", "battery": 4, "battery_max": 5, "signal": 3, "signal_max": 5},
+  "contacts": [
+    {"name": "Alex Rivera", "number": "555-0101"},
+    {"name": "Brooke Tanaka", "number": "555-0102"},
+    {"name": "Carlos Mendes", "number": "555-0103"},
+    {"name": "Dana Whitfield", "number": "555-0104"},
+    {"name": "Eli Park", "number": "555-0105"},
+    {"name": "Fiona Grant", "number": "555-0106"},
+    {"name": "Gus Okafor", "number": "555-0107"},
+    {"name": "Hana Sato", "number": "555-0108"},
+    {"name": "Ivan Petrov", "number": "555-0109"},
+    {"name": "Jade Morgan", "number": "555-0110"}
+  ],
+  "recents": [
+    {"name": "Brooke Tanaka", "number": "555-0102", "kind": "incoming", "time": "2026-12-22 08:41"},
+    {"name": "Eli Park", "number": "555-0105", "kind": "outgoing", "time": "2026-12-22 08:12"},
+    {"name": "Alex Rivera", "number": "555-0101", "kind": "missed", "time": "2026-12-21 19:55"},
+    {"name": "Hana Sato", "number": "555-0108", "kind": "outgoing", "time": "2026-12-21 17:30"},
+    {"name": "Gus Okafor", "number": "555-0107", "kind": "incoming", "time": "2026-12-21 12:04"}
+  ]
+}

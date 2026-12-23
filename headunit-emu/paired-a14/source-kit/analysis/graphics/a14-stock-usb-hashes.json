@@ -1,0 +1,39 @@
+{
+  "archive": {
+    "path": "US/rb_update_2025_GR86_HU_A_14.zip",
+    "size": 3252581307,
+    "sha256": "bc4ddee1bff7a37d3a8d1c6ce2fb754bb2eea20ad7e15ffc59f5bcf32a3058aa"
+  },
+  "files": [
+    {
+      "path": "AUDIO/02/HASHLIST.DAT",
+      "size": 32,
+      "sha256": "0d014abcb659b3e858cdebaf80670c4395bd824556082d6ccaaf2c23d1a3792b"
+    },
+    {
+      "path": "AUDIO/02/LOADING_ADP.KWI",
+      "size": 186404,
+      "sha256": "fc01945b611a7b09db7872deb4c5f1297f29467a6b7f51cc020704d6afac6aef"
+    },
+    {
+      "path": "MSOC/T41CMM/ALLUPD-NAVI.pkg",
+      "size": 4339236930,
+      "sha256": "c6bb5667ba60c3f1f071f95a67b61b3b76f911af3ea22767cef9cc90b85c9ff4"
+    },
+    {
+      "path": "MSOC/TG1CMM/ALLUPD-NAVI.pkg",
+      "size": 4339236930,
+      "sha256": "85d3812dec3813ab5cdeb5e2a8ee76622744992b041c9d88e915f370f29e8775"
+    },
+    {
+      "path": "MSOC/TJ1CMM/ALLUPD-NAVI.pkg",
+      "size": 4339236930,
+      "sha256": "ee9688c40d6ebde8065ef912148c8e672caf7757a4429cd8647cf23a15368c9b"
+    },
+    {
+      "path": "REPRO_MNG.csv",
+      "size": 5253,
+      "sha256": "985bff458ae049b883b4378825cebf8c61c215d73d4958483930983a91d6629e"
+    }
+  ]
+}
