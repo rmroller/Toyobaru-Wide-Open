@@ -1,0 +1,3442 @@
+{
+ "generated": "2026-12-16",
+ "zips": [
+  {
+   "version": "v11",
+   "file": "rb_update_2022_GR86_HU_A_11.zip",
+   "size": 2140478396,
+   "sha256": "41704ecb6c53a9db4c62d051a3dd930b063dd9a6af1229d4d4948c3ebda568c6",
+   "entries": [
+    {
+     "name": "Version11(RC2208)_Tx1CMM13x-x8x/AUDIO/02/HASHLIST.DAT",
+     "size": 32,
+     "compressed": 32,
+     "method": 0
+    },
+    {
+     "name": "Version11(RC2208)_Tx1CMM13x-x8x/AUDIO/02/LOADING_ADP.KWI",
+     "size": 186404,
+     "compressed": 74477,
+     "method": 8
+    },
+    {
+     "name": "Version11(RC2208)_Tx1CMM13x-x8x/MSOC/T41CMM/ALLUPD-NAVI.pkg",
+     "size": 4339212418,
+     "compressed": 1070313499,
+     "method": 8
+    },
+    {
+     "name": "Version11(RC2208)_Tx1CMM13x-x8x/MSOC/TG1CMM/ALLUPD-NAVI.pkg",
+     "size": 4339212418,
+     "compressed": 1070087549,
+     "method": 8
+    },
+    {
+     "name": "Version11(RC2208)_Tx1CMM13x-x8x/REPRO_MNG.csv",
+     "size": 4564,
+     "compressed": 505,
+     "method": 8
+    }
+   ],
+   "csv": {
+    "name": "Version11(RC2208)_Tx1CMM13x-x8x/REPRO_MNG.csv",
+    "size": 4564,
+    "sha256": "0afbf4cf48166bdf17cb11038b21fc6b43eba1cbf3330ccd682d1ab7d5907c14",
+    "lines": 101,
+    "header": "ASSY\u3000\u54c1\u756a,MSOC,VCPU,CID,AUDIO,RADIO,DTV,SXM,MAP,GRC",
+    "rows": [
+     "468700310*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700311*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700312*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700314*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700315*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700316*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700319*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700320*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700322*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700323*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700327*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700328*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700329*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700336*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700339*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700340*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700352*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "468700353*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "468700354*,F17GBM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700355*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700356*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "468700357*,F17GBM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700358*,F17GBM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "468700359*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700360*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "468700361*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700364*,F12GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700365*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "468700366*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "468700367*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700368*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700395*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700396*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700397*,FC7BBM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700398*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700399*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700400*,FC7BBM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700401*,FC7BBM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700402*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700403*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700404*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700405*,FC2BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700406*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700407*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700408*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700409*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700369*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700370*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700371*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700372*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700373*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700374*,F47CHM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700375*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700376*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700377*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700378*,F42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700379*,T42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700380*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700381*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700382*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800086*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800089*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "469800090*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "469800093*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "469800094*,F17GBM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800096*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800097*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "469800098*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800100*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "469800101*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "469800102*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800103*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800104*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800105*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800106*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800107*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800108*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800109*,F47CHM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800110*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800111*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800112*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800113*,F42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800114*,T42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800115*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800116*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800117*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700477*,FG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700478*,TG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700479*,FG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700480*,TG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700481*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700482*,FG7CHM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700483*,FG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700484*,FG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700485*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700486*,FG2CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700487*,TG2CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700488*,FG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700489*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700490*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA"
+    ]
+   },
+   "audio_hashlist": {
+    "name": "Version11(RC2208)_Tx1CMM13x-x8x/AUDIO/02/HASHLIST.DAT",
+    "size": 32,
+    "hex": "0010000100100c0000000000000000004c4f4144494e475f4144502e98261057"
+   },
+   "audio_kwi": {
+    "name": "Version11(RC2208)_Tx1CMM13x-x8x/AUDIO/02/LOADING_ADP.KWI",
+    "size": 186404,
+    "sha256": "fc01945b611a7b09db7872deb4c5f1297f29467a6b7f51cc020704d6afac6aef",
+    "magic@4": "YAMAH",
+    "core": "AUDIO",
+    "denso_magic": false
+   },
+   "pkgs": [
+    {
+     "header_size": 3828,
+     "platform": "NAVI",
+     "release": "2000-01-01-01",
+     "format": "T",
+     "group_count": 3,
+     "groups": [
+      {
+       "name": "NAVIQRFS",
+       "version": "T41CMM132-180",
+       "entry_count": 2,
+       "offset": 104,
+       "entries": [
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 3828,
+         "crc32": 202073755,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "QNX_rfs.img",
+         "type": 2,
+         "size": 629145600,
+         "offset": 4004,
+         "crc32": 3180022770,
+         "expected_crc32": 3180022770,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "QNX_rfs.img": 3180022770
+       }
+      },
+      {
+       "name": "NAVILRFS",
+       "version": "T41CMM132-180",
+       "entry_count": 2,
+       "offset": 484,
+       "entries": [
+        {
+         "name": "Linux_rfs.img",
+         "type": 2,
+         "size": 3670016000,
+         "offset": 629149604,
+         "crc32": 2438398054,
+         "expected_crc32": 2438398054,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 4299165604,
+         "crc32": 919420146,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "Linux_rfs.img": 2438398054
+       }
+      },
+      {
+       "name": "NAVIHVOS",
+       "version": "T41CMM132-180",
+       "entry_count": 19,
+       "offset": 864,
+       "entries": [
+        {
+         "name": "linux.config_1.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299165780,
+         "crc32": 3459175297,
+         "sha256": "0246ba8f39ebc01446dc9c4c8e2fc4599866f304c8163a35cf5fc65e2c1f36a5",
+         "expected_crc32": 3459175297,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6",
+         "type": 2,
+         "size": 4350,
+         "offset": 4299166036,
+         "crc32": 1405930119,
+         "sha256": "d896d58712295cc1421a13822594df7c8b26e88b00dd7c8c2d58231e33581f6a",
+         "expected_crc32": 1405930119,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170386,
+         "crc32": 1926341190,
+         "sha256": "22992c716b7472d1404e7e1d39afb019fe07fdda396b1a536fb4100c294a8182",
+         "expected_crc32": 1926341190,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_2.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170642,
+         "crc32": 36797161,
+         "sha256": "966b33c72f4a5d24c6383218b325b248f5d968c64522fc52d8fc89b432feb0a8",
+         "expected_crc32": 36797161,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_4",
+         "type": 2,
+         "size": 4413,
+         "offset": 4299170898,
+         "crc32": 2330435970,
+         "sha256": "586121945d3ac46e6f785eba2e43db136fc07345a1acd2322c5c407997bee2c3",
+         "expected_crc32": 2330435970,
+         "status": "OK"
+        },
+        {
+         "name": "hvImage_abl_emmc.img",
+         "type": 2,
+         "size": 33554432,
+         "offset": 4299175311,
+         "crc32": 2616560141,
+         "sha256": "30375cca6115f3751c0daca0949ceb4646c5dd62c7b69689f690525873ac5624",
+         "expected_crc32": 2616560141,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332729743,
+         "crc32": 589707504,
+         "sha256": "70656b556be35849083b8c1a16b710fbf6a70f03c232d436c6cf1f9a996fe564",
+         "expected_crc32": 589707504,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_1.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4332729999,
+         "crc32": 3148824171,
+         "sha256": "6ac95d4a70455914d4eb2338a4ed15fb9be4f4154a3f8b6316c743a64af921f3",
+         "expected_crc32": 3148824171,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332730109,
+         "crc32": 3166433590,
+         "sha256": "620d5a638a53190750466253268ff2d9b58eb040714aeac2ec6c21fc5c33e181",
+         "expected_crc32": 3166433590,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage",
+         "type": 2,
+         "size": 6460912,
+         "offset": 4332730365,
+         "crc32": 4294967295,
+         "sha256": "9c60c2a541ea11b402b9213d525a02841138f83928aa60f797f1c73ef1b0d01f",
+         "expected_crc32": 4294967295,
+         "status": "SENTINEL"
+        },
+        {
+         "name": "linux.config_2",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339191277,
+         "crc32": 2679968539,
+         "sha256": "1dc0ff94e8e3ecf8de3586984c81772abfa87f7d789ed8fbd159754dfca634f9",
+         "expected_crc32": 2679968539,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339195690,
+         "crc32": 1923135243,
+         "sha256": "a000fdbccd15d947f0854de2fe2d6411bbda9b6aadf16af8c557a96e60096667",
+         "expected_crc32": 1923135243,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339200103,
+         "crc32": 3556043433,
+         "sha256": "934f6105518cb94f4be9a4163444dd8a0ea203cc52654e0a54d005daa47c57f4",
+         "expected_crc32": 3556043433,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 2896,
+         "offset": 4339200359,
+         "crc32": 958912538,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "linux.config_4.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339203255,
+         "crc32": 3650124137,
+         "sha256": "e82252218a84000f8099e4ebd9a72e952919afb71b0b3220c4313639a9aabd74",
+         "expected_crc32": 3650124137,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_2.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4339203511,
+         "crc32": 1232897105,
+         "sha256": "4f180e86e356ade3df6cb637ee73729c2e1ceefc474429efd81f6bdf6fd0ad94",
+         "expected_crc32": 1232897105,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_1",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339203621,
+         "crc32": 1744438674,
+         "sha256": "bdd0a671d2164200d460ab74389917ccb615bb8962951224878252f45873cbd1",
+         "expected_crc32": 1744438674,
+         "status": "OK"
+        },
+        {
+         "name": "hmvup.sh",
+         "type": 2,
+         "size": 34,
+         "offset": 4339208034,
+         "crc32": 1702464566,
+         "sha256": "686434eb8451254133693868e1677ab1747108d046ca18c96c32098132683214",
+         "expected_crc32": 1702464566,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5",
+         "type": 2,
+         "size": 4350,
+         "offset": 4339208068,
+         "crc32": 2906414268,
+         "sha256": "b92981947f4983707c86cdd00dc918da19c15a9e350dc752d9d64eee6278ade4",
+         "expected_crc32": 2906414268,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 18,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "linux.config_1.sign": 3459175297,
+        "linux.config_6": 1405930119,
+        "bzImage.sign": 1926341190,
+        "linux.config_2.sign": 36797161,
+        "linux.config_4": 2330435970,
+        "hvImage_abl_emmc.img": 2616560141,
+        "linux.config_3.sign": 589707504,
+        "mount_qnxrootfs_1.sh": 3148824171,
+        "linux.config_5.sign": 3166433590,
+        "bzImage": 4294967295,
+        "linux.config_2": 2679968539,
+        "linux.config_3": 1923135243,
+        "linux.config_6.sign": 3556043433,
+        "linux.config_4.sign": 3650124137,
+        "mount_qnxrootfs_2.sh": 1232897105,
+        "linux.config_1": 1744438674,
+        "hmvup.sh": 1702464566,
+        "linux.config_5": 2906414268
+       }
+      }
+     ],
+     "file_size": 4339212418,
+     "member": "Version11(RC2208)_Tx1CMM13x-x8x/MSOC/T41CMM/ALLUPD-NAVI.pkg",
+     "scan_seconds": 6.0
+    },
+    {
+     "header_size": 3828,
+     "platform": "NAVI",
+     "release": "2000-01-01-01",
+     "format": "T",
+     "group_count": 3,
+     "groups": [
+      {
+       "name": "NAVIQRFS",
+       "version": "TG1CMM130-680",
+       "entry_count": 2,
+       "offset": 104,
+       "entries": [
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 3828,
+         "crc32": 2495014541,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "QNX_rfs.img",
+         "type": 2,
+         "size": 629145600,
+         "offset": 4004,
+         "crc32": 612721601,
+         "expected_crc32": 612721601,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "QNX_rfs.img": 612721601
+       }
+      },
+      {
+       "name": "NAVILRFS",
+       "version": "TG1CMM130-680",
+       "entry_count": 2,
+       "offset": 484,
+       "entries": [
+        {
+         "name": "Linux_rfs.img",
+         "type": 2,
+         "size": 3670016000,
+         "offset": 629149604,
+         "crc32": 2925985014,
+         "expected_crc32": 2925985014,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 4299165604,
+         "crc32": 3080449279,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "Linux_rfs.img": 2925985014
+       }
+      },
+      {
+       "name": "NAVIHVOS",
+       "version": "TG1CMM130-680",
+       "entry_count": 19,
+       "offset": 864,
+       "entries": [
+        {
+         "name": "linux.config_1.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299165780,
+         "crc32": 3459175297,
+         "sha256": "0246ba8f39ebc01446dc9c4c8e2fc4599866f304c8163a35cf5fc65e2c1f36a5",
+         "expected_crc32": 3459175297,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6",
+         "type": 2,
+         "size": 4350,
+         "offset": 4299166036,
+         "crc32": 1405930119,
+         "sha256": "d896d58712295cc1421a13822594df7c8b26e88b00dd7c8c2d58231e33581f6a",
+         "expected_crc32": 1405930119,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170386,
+         "crc32": 1926341190,
+         "sha256": "22992c716b7472d1404e7e1d39afb019fe07fdda396b1a536fb4100c294a8182",
+         "expected_crc32": 1926341190,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_2.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170642,
+         "crc32": 36797161,
+         "sha256": "966b33c72f4a5d24c6383218b325b248f5d968c64522fc52d8fc89b432feb0a8",
+         "expected_crc32": 36797161,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_4",
+         "type": 2,
+         "size": 4413,
+         "offset": 4299170898,
+         "crc32": 2330435970,
+         "sha256": "586121945d3ac46e6f785eba2e43db136fc07345a1acd2322c5c407997bee2c3",
+         "expected_crc32": 2330435970,
+         "status": "OK"
+        },
+        {
+         "name": "hvImage_abl_emmc.img",
+         "type": 2,
+         "size": 33554432,
+         "offset": 4299175311,
+         "crc32": 2144462618,
+         "sha256": "185d8d3cc0571b3d2347475b79459d3d0a66aabfd5895d1ba89dec9d7c525a42",
+         "expected_crc32": 2144462618,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332729743,
+         "crc32": 589707504,
+         "sha256": "70656b556be35849083b8c1a16b710fbf6a70f03c232d436c6cf1f9a996fe564",
+         "expected_crc32": 589707504,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_1.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4332729999,
+         "crc32": 3148824171,
+         "sha256": "6ac95d4a70455914d4eb2338a4ed15fb9be4f4154a3f8b6316c743a64af921f3",
+         "expected_crc32": 3148824171,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332730109,
+         "crc32": 3166433590,
+         "sha256": "620d5a638a53190750466253268ff2d9b58eb040714aeac2ec6c21fc5c33e181",
+         "expected_crc32": 3166433590,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage",
+         "type": 2,
+         "size": 6460912,
+         "offset": 4332730365,
+         "crc32": 4294967295,
+         "sha256": "9c60c2a541ea11b402b9213d525a02841138f83928aa60f797f1c73ef1b0d01f",
+         "expected_crc32": 4294967295,
+         "status": "SENTINEL"
+        },
+        {
+         "name": "linux.config_2",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339191277,
+         "crc32": 2679968539,
+         "sha256": "1dc0ff94e8e3ecf8de3586984c81772abfa87f7d789ed8fbd159754dfca634f9",
+         "expected_crc32": 2679968539,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339195690,
+         "crc32": 1923135243,
+         "sha256": "a000fdbccd15d947f0854de2fe2d6411bbda9b6aadf16af8c557a96e60096667",
+         "expected_crc32": 1923135243,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339200103,
+         "crc32": 3556043433,
+         "sha256": "934f6105518cb94f4be9a4163444dd8a0ea203cc52654e0a54d005daa47c57f4",
+         "expected_crc32": 3556043433,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 2896,
+         "offset": 4339200359,
+         "crc32": 1142805480,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "linux.config_4.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339203255,
+         "crc32": 3650124137,
+         "sha256": "e82252218a84000f8099e4ebd9a72e952919afb71b0b3220c4313639a9aabd74",
+         "expected_crc32": 3650124137,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_2.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4339203511,
+         "crc32": 1232897105,
+         "sha256": "4f180e86e356ade3df6cb637ee73729c2e1ceefc474429efd81f6bdf6fd0ad94",
+         "expected_crc32": 1232897105,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_1",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339203621,
+         "crc32": 1744438674,
+         "sha256": "bdd0a671d2164200d460ab74389917ccb615bb8962951224878252f45873cbd1",
+         "expected_crc32": 1744438674,
+         "status": "OK"
+        },
+        {
+         "name": "hmvup.sh",
+         "type": 2,
+         "size": 34,
+         "offset": 4339208034,
+         "crc32": 1702464566,
+         "sha256": "686434eb8451254133693868e1677ab1747108d046ca18c96c32098132683214",
+         "expected_crc32": 1702464566,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5",
+         "type": 2,
+         "size": 4350,
+         "offset": 4339208068,
+         "crc32": 2906414268,
+         "sha256": "b92981947f4983707c86cdd00dc918da19c15a9e350dc752d9d64eee6278ade4",
+         "expected_crc32": 2906414268,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 18,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "linux.config_1.sign": 3459175297,
+        "linux.config_6": 1405930119,
+        "bzImage.sign": 1926341190,
+        "linux.config_2.sign": 36797161,
+        "linux.config_4": 2330435970,
+        "hvImage_abl_emmc.img": 2144462618,
+        "linux.config_3.sign": 589707504,
+        "mount_qnxrootfs_1.sh": 3148824171,
+        "linux.config_5.sign": 3166433590,
+        "bzImage": 4294967295,
+        "linux.config_2": 2679968539,
+        "linux.config_3": 1923135243,
+        "linux.config_6.sign": 3556043433,
+        "linux.config_4.sign": 3650124137,
+        "mount_qnxrootfs_2.sh": 1232897105,
+        "linux.config_1": 1744438674,
+        "hmvup.sh": 1702464566,
+        "linux.config_5": 2906414268
+       }
+      }
+     ],
+     "file_size": 4339212418,
+     "member": "Version11(RC2208)_Tx1CMM13x-x8x/MSOC/TG1CMM/ALLUPD-NAVI.pkg",
+     "scan_seconds": 6.1
+    }
+   ]
+  },
+  {
+   "version": "v12",
+   "file": "rb_update_2023_GR86_HU_A_12.zip",
+   "size": 2177883231,
+   "sha256": "7cfd16d7af7e872416cc31323b55056126153929c317337ff64acf2b0d34fe5a",
+   "entries": [
+    {
+     "name": "rb_update_2023_GR86_HU_A_12/AUDIO/02/HASHLIST.DAT",
+     "size": 32,
+     "compressed": 27,
+     "method": 8
+    },
+    {
+     "name": "rb_update_2023_GR86_HU_A_12/AUDIO/02/LOADING_ADP.KWI",
+     "size": 186404,
+     "compressed": 75985,
+     "method": 8
+    },
+    {
+     "name": "rb_update_2023_GR86_HU_A_12/MSOC/T41CMM/ALLUPD-NAVI.pkg",
+     "size": 4339212418,
+     "compressed": 1088926285,
+     "method": 8
+    },
+    {
+     "name": "rb_update_2023_GR86_HU_A_12/MSOC/TG1CMM/ALLUPD-NAVI.pkg",
+     "size": 4339212418,
+     "compressed": 1088878637,
+     "method": 8
+    },
+    {
+     "name": "rb_update_2023_GR86_HU_A_12/REPRO_MNG.csv",
+     "size": 5173,
+     "compressed": 579,
+     "method": 8
+    }
+   ],
+   "csv": {
+    "name": "rb_update_2023_GR86_HU_A_12/REPRO_MNG.csv",
+    "size": 5173,
+    "sha256": "6c82a307e067cb03d03030bdf240837ae9b3cd84b0ce73d9c0b95e03c059af9d",
+    "lines": 114,
+    "header": "ASSY\u3000\u54c1\u756a,MSOC,VCPU,CID,AUDIO,RADIO,DTV,SXM,MAP,GRC",
+    "rows": [
+     "468700310*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700311*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700312*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700314*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700315*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700316*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700319*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700320*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700322*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700323*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700327*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700328*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700329*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700336*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700339*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700340*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700352*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "468700353*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "468700356*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "468700357*,F17GBM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700359*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700360*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "468700361*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700364*,F12GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700365*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "468700366*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "468700367*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700368*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700395*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700396*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700397*,FC7BBM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700398*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700399*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700400*,FC7BBM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700401*,FC7BBM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700402*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700403*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700404*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700405*,FC2BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700406*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700407*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700408*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700409*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700369*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700370*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700371*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700372*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700373*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700374*,F47CHM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700375*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700376*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700377*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700378*,F42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700379*,T42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700380*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700381*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700382*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800086*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800089*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "469800090*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "469800093*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "469800094*,F17GBM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800096*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800097*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "469800098*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800100*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "469800101*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "469800102*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800103*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800104*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800105*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800106*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800107*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800108*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800109*,F47CHM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800110*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800111*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800112*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800113*,F42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800114*,T42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800115*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800116*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800117*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700477*,FG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700478*,TG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700479*,FG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700480*,TG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700481*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700482*,FG7CHM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700483*,FG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700484*,FG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700485*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700486*,FG2CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700487*,TG2CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700488*,FG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700489*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700490*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800073*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800074*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800075*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800076*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800077*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800078*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800079*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800080*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800081*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800082*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800083*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800084*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800085*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800087*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800088*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800099*,F12GMM,F17GHV,NA,02,NA,NA,NA,NA,NA"
+    ]
+   },
+   "audio_hashlist": {
+    "name": "rb_update_2023_GR86_HU_A_12/AUDIO/02/HASHLIST.DAT",
+    "size": 32,
+    "hex": "0010000100100c0000000000000000004c4f4144494e475f4144502e98261057"
+   },
+   "audio_kwi": {
+    "name": "rb_update_2023_GR86_HU_A_12/AUDIO/02/LOADING_ADP.KWI",
+    "size": 186404,
+    "sha256": "fc01945b611a7b09db7872deb4c5f1297f29467a6b7f51cc020704d6afac6aef",
+    "magic@4": "YAMAH",
+    "core": "AUDIO",
+    "denso_magic": false
+   },
+   "pkgs": [
+    {
+     "header_size": 3828,
+     "platform": "NAVI",
+     "release": "2000-01-01-01",
+     "format": "T",
+     "group_count": 3,
+     "groups": [
+      {
+       "name": "NAVIQRFS",
+       "version": "T41CMM142-280",
+       "entry_count": 2,
+       "offset": 104,
+       "entries": [
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 3828,
+         "crc32": 319410785,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "QNX_rfs.img",
+         "type": 2,
+         "size": 629145600,
+         "offset": 4004,
+         "crc32": 2587535377,
+         "expected_crc32": 2587535377,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "QNX_rfs.img": 2587535377
+       }
+      },
+      {
+       "name": "NAVILRFS",
+       "version": "T41CMM142-280",
+       "entry_count": 2,
+       "offset": 484,
+       "entries": [
+        {
+         "name": "Linux_rfs.img",
+         "type": 2,
+         "size": 3670016000,
+         "offset": 629149604,
+         "crc32": 2069235724,
+         "expected_crc32": 2069235724,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 4299165604,
+         "crc32": 3054745387,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "Linux_rfs.img": 2069235724
+       }
+      },
+      {
+       "name": "NAVIHVOS",
+       "version": "T41CMM142-280",
+       "entry_count": 19,
+       "offset": 864,
+       "entries": [
+        {
+         "name": "linux.config_1.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299165780,
+         "crc32": 3459175297,
+         "sha256": "0246ba8f39ebc01446dc9c4c8e2fc4599866f304c8163a35cf5fc65e2c1f36a5",
+         "expected_crc32": 3459175297,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6",
+         "type": 2,
+         "size": 4350,
+         "offset": 4299166036,
+         "crc32": 1405930119,
+         "sha256": "d896d58712295cc1421a13822594df7c8b26e88b00dd7c8c2d58231e33581f6a",
+         "expected_crc32": 1405930119,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170386,
+         "crc32": 1154034409,
+         "sha256": "7a4b47399dce7db975129c43eab6a8bf7af75918508215f1806a385ed9c8d2d1",
+         "expected_crc32": 1154034409,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_2.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170642,
+         "crc32": 36797161,
+         "sha256": "966b33c72f4a5d24c6383218b325b248f5d968c64522fc52d8fc89b432feb0a8",
+         "expected_crc32": 36797161,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_4",
+         "type": 2,
+         "size": 4413,
+         "offset": 4299170898,
+         "crc32": 2330435970,
+         "sha256": "586121945d3ac46e6f785eba2e43db136fc07345a1acd2322c5c407997bee2c3",
+         "expected_crc32": 2330435970,
+         "status": "OK"
+        },
+        {
+         "name": "hvImage_abl_emmc.img",
+         "type": 2,
+         "size": 33554432,
+         "offset": 4299175311,
+         "crc32": 1888237150,
+         "sha256": "1e966e03996cc3715bdaf14178f573ed691e945f968a61058366458ba37466bb",
+         "expected_crc32": 1888237150,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332729743,
+         "crc32": 589707504,
+         "sha256": "70656b556be35849083b8c1a16b710fbf6a70f03c232d436c6cf1f9a996fe564",
+         "expected_crc32": 589707504,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_1.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4332729999,
+         "crc32": 3148824171,
+         "sha256": "6ac95d4a70455914d4eb2338a4ed15fb9be4f4154a3f8b6316c743a64af921f3",
+         "expected_crc32": 3148824171,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332730109,
+         "crc32": 3166433590,
+         "sha256": "620d5a638a53190750466253268ff2d9b58eb040714aeac2ec6c21fc5c33e181",
+         "expected_crc32": 3166433590,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage",
+         "type": 2,
+         "size": 6460912,
+         "offset": 4332730365,
+         "crc32": 4294967295,
+         "sha256": "b6a8b8bcb2440708280b6c2d61d14637fbd8120982053b87c5c73ee76a5ab8e1",
+         "expected_crc32": 4294967295,
+         "status": "SENTINEL"
+        },
+        {
+         "name": "linux.config_2",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339191277,
+         "crc32": 2679968539,
+         "sha256": "1dc0ff94e8e3ecf8de3586984c81772abfa87f7d789ed8fbd159754dfca634f9",
+         "expected_crc32": 2679968539,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339195690,
+         "crc32": 1923135243,
+         "sha256": "a000fdbccd15d947f0854de2fe2d6411bbda9b6aadf16af8c557a96e60096667",
+         "expected_crc32": 1923135243,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339200103,
+         "crc32": 3556043433,
+         "sha256": "934f6105518cb94f4be9a4163444dd8a0ea203cc52654e0a54d005daa47c57f4",
+         "expected_crc32": 3556043433,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 2896,
+         "offset": 4339200359,
+         "crc32": 457307117,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "linux.config_4.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339203255,
+         "crc32": 3650124137,
+         "sha256": "e82252218a84000f8099e4ebd9a72e952919afb71b0b3220c4313639a9aabd74",
+         "expected_crc32": 3650124137,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_2.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4339203511,
+         "crc32": 1232897105,
+         "sha256": "4f180e86e356ade3df6cb637ee73729c2e1ceefc474429efd81f6bdf6fd0ad94",
+         "expected_crc32": 1232897105,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_1",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339203621,
+         "crc32": 1744438674,
+         "sha256": "bdd0a671d2164200d460ab74389917ccb615bb8962951224878252f45873cbd1",
+         "expected_crc32": 1744438674,
+         "status": "OK"
+        },
+        {
+         "name": "hmvup.sh",
+         "type": 2,
+         "size": 34,
+         "offset": 4339208034,
+         "crc32": 1702464566,
+         "sha256": "686434eb8451254133693868e1677ab1747108d046ca18c96c32098132683214",
+         "expected_crc32": 1702464566,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5",
+         "type": 2,
+         "size": 4350,
+         "offset": 4339208068,
+         "crc32": 2906414268,
+         "sha256": "b92981947f4983707c86cdd00dc918da19c15a9e350dc752d9d64eee6278ade4",
+         "expected_crc32": 2906414268,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 18,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "linux.config_1.sign": 3459175297,
+        "linux.config_6": 1405930119,
+        "bzImage.sign": 1154034409,
+        "linux.config_2.sign": 36797161,
+        "linux.config_4": 2330435970,
+        "hvImage_abl_emmc.img": 1888237150,
+        "linux.config_3.sign": 589707504,
+        "mount_qnxrootfs_1.sh": 3148824171,
+        "linux.config_5.sign": 3166433590,
+        "bzImage": 4294967295,
+        "linux.config_2": 2679968539,
+        "linux.config_3": 1923135243,
+        "linux.config_6.sign": 3556043433,
+        "linux.config_4.sign": 3650124137,
+        "mount_qnxrootfs_2.sh": 1232897105,
+        "linux.config_1": 1744438674,
+        "hmvup.sh": 1702464566,
+        "linux.config_5": 2906414268
+       }
+      }
+     ],
+     "file_size": 4339212418,
+     "member": "rb_update_2023_GR86_HU_A_12/MSOC/T41CMM/ALLUPD-NAVI.pkg",
+     "scan_seconds": 5.9
+    },
+    {
+     "header_size": 3828,
+     "platform": "NAVI",
+     "release": "2000-01-01-01",
+     "format": "T",
+     "group_count": 3,
+     "groups": [
+      {
+       "name": "NAVIQRFS",
+       "version": "TG1CMM140-780",
+       "entry_count": 2,
+       "offset": 104,
+       "entries": [
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 3828,
+         "crc32": 512770060,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "QNX_rfs.img",
+         "type": 2,
+         "size": 629145600,
+         "offset": 4004,
+         "crc32": 3021781757,
+         "expected_crc32": 3021781757,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "QNX_rfs.img": 3021781757
+       }
+      },
+      {
+       "name": "NAVILRFS",
+       "version": "TG1CMM140-780",
+       "entry_count": 2,
+       "offset": 484,
+       "entries": [
+        {
+         "name": "Linux_rfs.img",
+         "type": 2,
+         "size": 3670016000,
+         "offset": 629149604,
+         "crc32": 2045963464,
+         "expected_crc32": 2045963464,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 4299165604,
+         "crc32": 1498528712,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "Linux_rfs.img": 2045963464
+       }
+      },
+      {
+       "name": "NAVIHVOS",
+       "version": "TG1CMM140-780",
+       "entry_count": 19,
+       "offset": 864,
+       "entries": [
+        {
+         "name": "linux.config_1.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299165780,
+         "crc32": 3459175297,
+         "sha256": "0246ba8f39ebc01446dc9c4c8e2fc4599866f304c8163a35cf5fc65e2c1f36a5",
+         "expected_crc32": 3459175297,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6",
+         "type": 2,
+         "size": 4350,
+         "offset": 4299166036,
+         "crc32": 1405930119,
+         "sha256": "d896d58712295cc1421a13822594df7c8b26e88b00dd7c8c2d58231e33581f6a",
+         "expected_crc32": 1405930119,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170386,
+         "crc32": 1154034409,
+         "sha256": "7a4b47399dce7db975129c43eab6a8bf7af75918508215f1806a385ed9c8d2d1",
+         "expected_crc32": 1154034409,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_2.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170642,
+         "crc32": 36797161,
+         "sha256": "966b33c72f4a5d24c6383218b325b248f5d968c64522fc52d8fc89b432feb0a8",
+         "expected_crc32": 36797161,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_4",
+         "type": 2,
+         "size": 4413,
+         "offset": 4299170898,
+         "crc32": 2330435970,
+         "sha256": "586121945d3ac46e6f785eba2e43db136fc07345a1acd2322c5c407997bee2c3",
+         "expected_crc32": 2330435970,
+         "status": "OK"
+        },
+        {
+         "name": "hvImage_abl_emmc.img",
+         "type": 2,
+         "size": 33554432,
+         "offset": 4299175311,
+         "crc32": 3106209948,
+         "sha256": "b5c6242b53f923ba207cdc89a0996666bac89c7b7846319400c863d07c708711",
+         "expected_crc32": 3106209948,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332729743,
+         "crc32": 589707504,
+         "sha256": "70656b556be35849083b8c1a16b710fbf6a70f03c232d436c6cf1f9a996fe564",
+         "expected_crc32": 589707504,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_1.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4332729999,
+         "crc32": 3148824171,
+         "sha256": "6ac95d4a70455914d4eb2338a4ed15fb9be4f4154a3f8b6316c743a64af921f3",
+         "expected_crc32": 3148824171,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332730109,
+         "crc32": 3166433590,
+         "sha256": "620d5a638a53190750466253268ff2d9b58eb040714aeac2ec6c21fc5c33e181",
+         "expected_crc32": 3166433590,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage",
+         "type": 2,
+         "size": 6460912,
+         "offset": 4332730365,
+         "crc32": 4294967295,
+         "sha256": "b6a8b8bcb2440708280b6c2d61d14637fbd8120982053b87c5c73ee76a5ab8e1",
+         "expected_crc32": 4294967295,
+         "status": "SENTINEL"
+        },
+        {
+         "name": "linux.config_2",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339191277,
+         "crc32": 2679968539,
+         "sha256": "1dc0ff94e8e3ecf8de3586984c81772abfa87f7d789ed8fbd159754dfca634f9",
+         "expected_crc32": 2679968539,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339195690,
+         "crc32": 1923135243,
+         "sha256": "a000fdbccd15d947f0854de2fe2d6411bbda9b6aadf16af8c557a96e60096667",
+         "expected_crc32": 1923135243,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339200103,
+         "crc32": 3556043433,
+         "sha256": "934f6105518cb94f4be9a4163444dd8a0ea203cc52654e0a54d005daa47c57f4",
+         "expected_crc32": 3556043433,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 2896,
+         "offset": 4339200359,
+         "crc32": 735389316,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "linux.config_4.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339203255,
+         "crc32": 3650124137,
+         "sha256": "e82252218a84000f8099e4ebd9a72e952919afb71b0b3220c4313639a9aabd74",
+         "expected_crc32": 3650124137,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_2.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4339203511,
+         "crc32": 1232897105,
+         "sha256": "4f180e86e356ade3df6cb637ee73729c2e1ceefc474429efd81f6bdf6fd0ad94",
+         "expected_crc32": 1232897105,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_1",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339203621,
+         "crc32": 1744438674,
+         "sha256": "bdd0a671d2164200d460ab74389917ccb615bb8962951224878252f45873cbd1",
+         "expected_crc32": 1744438674,
+         "status": "OK"
+        },
+        {
+         "name": "hmvup.sh",
+         "type": 2,
+         "size": 34,
+         "offset": 4339208034,
+         "crc32": 1702464566,
+         "sha256": "686434eb8451254133693868e1677ab1747108d046ca18c96c32098132683214",
+         "expected_crc32": 1702464566,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5",
+         "type": 2,
+         "size": 4350,
+         "offset": 4339208068,
+         "crc32": 2906414268,
+         "sha256": "b92981947f4983707c86cdd00dc918da19c15a9e350dc752d9d64eee6278ade4",
+         "expected_crc32": 2906414268,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 18,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "linux.config_1.sign": 3459175297,
+        "linux.config_6": 1405930119,
+        "bzImage.sign": 1154034409,
+        "linux.config_2.sign": 36797161,
+        "linux.config_4": 2330435970,
+        "hvImage_abl_emmc.img": 3106209948,
+        "linux.config_3.sign": 589707504,
+        "mount_qnxrootfs_1.sh": 3148824171,
+        "linux.config_5.sign": 3166433590,
+        "bzImage": 4294967295,
+        "linux.config_2": 2679968539,
+        "linux.config_3": 1923135243,
+        "linux.config_6.sign": 3556043433,
+        "linux.config_4.sign": 3650124137,
+        "mount_qnxrootfs_2.sh": 1232897105,
+        "linux.config_1": 1744438674,
+        "hmvup.sh": 1702464566,
+        "linux.config_5": 2906414268
+       }
+      }
+     ],
+     "file_size": 4339212418,
+     "member": "rb_update_2023_GR86_HU_A_12/MSOC/TG1CMM/ALLUPD-NAVI.pkg",
+     "scan_seconds": 5.9
+    }
+   ]
+  },
+  {
+   "version": "v13",
+   "file": "rb_update_2024_GR86_HU_A_13.zip",
+   "size": 2141225070,
+   "sha256": "c7ad97c5cad33b7dffd84ad0d7607a1fa1eddcfd8077665b87148323d5738f15",
+   "entries": [
+    {
+     "name": "Version13(RC2304)_Tx1CMM15x-x8x/AUDIO/02/HASHLIST.DAT",
+     "size": 32,
+     "compressed": 32,
+     "method": 0
+    },
+    {
+     "name": "Version13(RC2304)_Tx1CMM15x-x8x/AUDIO/02/LOADING_ADP.KWI",
+     "size": 186404,
+     "compressed": 74477,
+     "method": 8
+    },
+    {
+     "name": "Version13(RC2304)_Tx1CMM15x-x8x/MSOC/T41CMM/ALLUPD-NAVI.pkg",
+     "size": 4339236930,
+     "compressed": 1070541257,
+     "method": 8
+    },
+    {
+     "name": "Version13(RC2304)_Tx1CMM15x-x8x/MSOC/TG1CMM/ALLUPD-NAVI.pkg",
+     "size": 4339236930,
+     "compressed": 1070606429,
+     "method": 8
+    },
+    {
+     "name": "Version13(RC2304)_Tx1CMM15x-x8x/REPRO_MNG.csv",
+     "size": 5038,
+     "compressed": 541,
+     "method": 8
+    }
+   ],
+   "csv": {
+    "name": "Version13(RC2304)_Tx1CMM15x-x8x/REPRO_MNG.csv",
+    "size": 5038,
+    "sha256": "5028524d566fac84ee1d9c3ec39eb777e3b9b641101bc37ca04952fd2b9f15ca",
+    "lines": 111,
+    "header": "ASSY\u3000\u54c1\u756a,MSOC,VCPU,CID,AUDIO,RADIO,DTV,SXM,MAP,GRC",
+    "rows": [
+     "468700310*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700311*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700312*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700314*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700315*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700316*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700319*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700320*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700322*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700323*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700327*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700328*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700329*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700336*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700339*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700340*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700352*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "468700353*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "468700356*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "468700357*,F17GBM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700359*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700360*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "468700361*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700364*,F12GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700365*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "468700366*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "468700367*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700368*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700395*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700396*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700399*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700400*,FC7BBM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700402*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700403*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700404*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700405*,FC2BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700406*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700407*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700408*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700409*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700369*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700370*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700371*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700372*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700373*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700374*,F47CHM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700375*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700376*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700377*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700378*,F42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700379*,T42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700380*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700381*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700382*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800086*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800089*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "469800090*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "469800093*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "469800094*,F17GBM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800096*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800097*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "469800098*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800100*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "469800101*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "469800102*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800103*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800104*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800105*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800106*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800107*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800108*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800109*,F47CHM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800110*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800111*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800112*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800113*,F42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800114*,T42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800115*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800116*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800117*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700477*,FG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700478*,TG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700479*,FG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700480*,TG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700481*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700482*,FG7CHM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700483*,FG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700484*,FG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700485*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700486*,FG2CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700487*,TG2CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700488*,FG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700489*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700490*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800073*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800074*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800075*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800076*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800077*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800078*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800079*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800080*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800081*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800082*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800083*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800084*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800085*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800087*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800088*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800099*,F12GMM,F17GHV,NA,02,NA,NA,NA,NA,NA"
+    ]
+   },
+   "audio_hashlist": {
+    "name": "Version13(RC2304)_Tx1CMM15x-x8x/AUDIO/02/HASHLIST.DAT",
+    "size": 32,
+    "hex": "0010000100100c0000000000000000004c4f4144494e475f4144502e98261057"
+   },
+   "audio_kwi": {
+    "name": "Version13(RC2304)_Tx1CMM15x-x8x/AUDIO/02/LOADING_ADP.KWI",
+    "size": 186404,
+    "sha256": "fc01945b611a7b09db7872deb4c5f1297f29467a6b7f51cc020704d6afac6aef",
+    "magic@4": "YAMAH",
+    "core": "AUDIO",
+    "denso_magic": false
+   },
+   "pkgs": [
+    {
+     "header_size": 3828,
+     "platform": "NAVI",
+     "release": "2000-01-01-01",
+     "format": "T",
+     "group_count": 3,
+     "groups": [
+      {
+       "name": "NAVIQRFS",
+       "version": "T41CMM152-380",
+       "entry_count": 2,
+       "offset": 104,
+       "entries": [
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 3828,
+         "crc32": 4036970171,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "QNX_rfs.img",
+         "type": 2,
+         "size": 629145600,
+         "offset": 4004,
+         "crc32": 275553258,
+         "expected_crc32": 275553258,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "QNX_rfs.img": 275553258
+       }
+      },
+      {
+       "name": "NAVILRFS",
+       "version": "T41CMM152-380",
+       "entry_count": 2,
+       "offset": 484,
+       "entries": [
+        {
+         "name": "Linux_rfs.img",
+         "type": 2,
+         "size": 3670016000,
+         "offset": 629149604,
+         "crc32": 4110110860,
+         "expected_crc32": 4110110860,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 4299165604,
+         "crc32": 3785043902,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "Linux_rfs.img": 4110110860
+       }
+      },
+      {
+       "name": "NAVIHVOS",
+       "version": "T41CMM152-380",
+       "entry_count": 19,
+       "offset": 864,
+       "entries": [
+        {
+         "name": "linux.config_1.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299165780,
+         "crc32": 3459175297,
+         "sha256": "0246ba8f39ebc01446dc9c4c8e2fc4599866f304c8163a35cf5fc65e2c1f36a5",
+         "expected_crc32": 3459175297,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6",
+         "type": 2,
+         "size": 4350,
+         "offset": 4299166036,
+         "crc32": 1405930119,
+         "sha256": "d896d58712295cc1421a13822594df7c8b26e88b00dd7c8c2d58231e33581f6a",
+         "expected_crc32": 1405930119,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170386,
+         "crc32": 3464052835,
+         "sha256": "9c0e4570d5a12072e194b0be2df0daaab5385edb5ccae5a427038baed8a92bb2",
+         "expected_crc32": 3464052835,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_2.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170642,
+         "crc32": 36797161,
+         "sha256": "966b33c72f4a5d24c6383218b325b248f5d968c64522fc52d8fc89b432feb0a8",
+         "expected_crc32": 36797161,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_4",
+         "type": 2,
+         "size": 4413,
+         "offset": 4299170898,
+         "crc32": 2330435970,
+         "sha256": "586121945d3ac46e6f785eba2e43db136fc07345a1acd2322c5c407997bee2c3",
+         "expected_crc32": 2330435970,
+         "status": "OK"
+        },
+        {
+         "name": "hvImage_abl_emmc.img",
+         "type": 2,
+         "size": 33554432,
+         "offset": 4299175311,
+         "crc32": 416293539,
+         "sha256": "82c06546b73e5344f0be859ad21e121ebfd0086907471bdc67a075f179dd1faf",
+         "expected_crc32": 416293539,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332729743,
+         "crc32": 589707504,
+         "sha256": "70656b556be35849083b8c1a16b710fbf6a70f03c232d436c6cf1f9a996fe564",
+         "expected_crc32": 589707504,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_1.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4332729999,
+         "crc32": 3148824171,
+         "sha256": "6ac95d4a70455914d4eb2338a4ed15fb9be4f4154a3f8b6316c743a64af921f3",
+         "expected_crc32": 3148824171,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332730109,
+         "crc32": 3166433590,
+         "sha256": "620d5a638a53190750466253268ff2d9b58eb040714aeac2ec6c21fc5c33e181",
+         "expected_crc32": 3166433590,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage",
+         "type": 2,
+         "size": 6485424,
+         "offset": 4332730365,
+         "crc32": 4294967295,
+         "sha256": "6ecef42f51f5d72c5d6866051a0a093543bc9aa04d2953619c7e50cbe78e61fa",
+         "expected_crc32": 4294967295,
+         "status": "SENTINEL"
+        },
+        {
+         "name": "linux.config_2",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339215789,
+         "crc32": 2679968539,
+         "sha256": "1dc0ff94e8e3ecf8de3586984c81772abfa87f7d789ed8fbd159754dfca634f9",
+         "expected_crc32": 2679968539,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339220202,
+         "crc32": 1923135243,
+         "sha256": "a000fdbccd15d947f0854de2fe2d6411bbda9b6aadf16af8c557a96e60096667",
+         "expected_crc32": 1923135243,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339224615,
+         "crc32": 3556043433,
+         "sha256": "934f6105518cb94f4be9a4163444dd8a0ea203cc52654e0a54d005daa47c57f4",
+         "expected_crc32": 3556043433,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 2896,
+         "offset": 4339224871,
+         "crc32": 1721419906,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "linux.config_4.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339227767,
+         "crc32": 3650124137,
+         "sha256": "e82252218a84000f8099e4ebd9a72e952919afb71b0b3220c4313639a9aabd74",
+         "expected_crc32": 3650124137,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_2.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4339228023,
+         "crc32": 1232897105,
+         "sha256": "4f180e86e356ade3df6cb637ee73729c2e1ceefc474429efd81f6bdf6fd0ad94",
+         "expected_crc32": 1232897105,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_1",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339228133,
+         "crc32": 1744438674,
+         "sha256": "bdd0a671d2164200d460ab74389917ccb615bb8962951224878252f45873cbd1",
+         "expected_crc32": 1744438674,
+         "status": "OK"
+        },
+        {
+         "name": "hmvup.sh",
+         "type": 2,
+         "size": 34,
+         "offset": 4339232546,
+         "crc32": 1702464566,
+         "sha256": "686434eb8451254133693868e1677ab1747108d046ca18c96c32098132683214",
+         "expected_crc32": 1702464566,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5",
+         "type": 2,
+         "size": 4350,
+         "offset": 4339232580,
+         "crc32": 2906414268,
+         "sha256": "b92981947f4983707c86cdd00dc918da19c15a9e350dc752d9d64eee6278ade4",
+         "expected_crc32": 2906414268,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 18,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "linux.config_1.sign": 3459175297,
+        "linux.config_6": 1405930119,
+        "bzImage.sign": 3464052835,
+        "linux.config_2.sign": 36797161,
+        "linux.config_4": 2330435970,
+        "hvImage_abl_emmc.img": 416293539,
+        "linux.config_3.sign": 589707504,
+        "mount_qnxrootfs_1.sh": 3148824171,
+        "linux.config_5.sign": 3166433590,
+        "bzImage": 4294967295,
+        "linux.config_2": 2679968539,
+        "linux.config_3": 1923135243,
+        "linux.config_6.sign": 3556043433,
+        "linux.config_4.sign": 3650124137,
+        "mount_qnxrootfs_2.sh": 1232897105,
+        "linux.config_1": 1744438674,
+        "hmvup.sh": 1702464566,
+        "linux.config_5": 2906414268
+       }
+      }
+     ],
+     "file_size": 4339236930,
+     "member": "Version13(RC2304)_Tx1CMM15x-x8x/MSOC/T41CMM/ALLUPD-NAVI.pkg",
+     "scan_seconds": 6.2
+    },
+    {
+     "header_size": 3828,
+     "platform": "NAVI",
+     "release": "2000-01-01-01",
+     "format": "T",
+     "group_count": 3,
+     "groups": [
+      {
+       "name": "NAVIQRFS",
+       "version": "TG1CMM150-880",
+       "entry_count": 2,
+       "offset": 104,
+       "entries": [
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 3828,
+         "crc32": 1509610947,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "QNX_rfs.img",
+         "type": 2,
+         "size": 629145600,
+         "offset": 4004,
+         "crc32": 2721706380,
+         "expected_crc32": 2721706380,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "QNX_rfs.img": 2721706380
+       }
+      },
+      {
+       "name": "NAVILRFS",
+       "version": "TG1CMM150-880",
+       "entry_count": 2,
+       "offset": 484,
+       "entries": [
+        {
+         "name": "Linux_rfs.img",
+         "type": 2,
+         "size": 3670016000,
+         "offset": 629149604,
+         "crc32": 2117032777,
+         "expected_crc32": 2117032777,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 4299165604,
+         "crc32": 3341141296,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "Linux_rfs.img": 2117032777
+       }
+      },
+      {
+       "name": "NAVIHVOS",
+       "version": "TG1CMM150-880",
+       "entry_count": 19,
+       "offset": 864,
+       "entries": [
+        {
+         "name": "linux.config_1.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299165780,
+         "crc32": 3459175297,
+         "sha256": "0246ba8f39ebc01446dc9c4c8e2fc4599866f304c8163a35cf5fc65e2c1f36a5",
+         "expected_crc32": 3459175297,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6",
+         "type": 2,
+         "size": 4350,
+         "offset": 4299166036,
+         "crc32": 1405930119,
+         "sha256": "d896d58712295cc1421a13822594df7c8b26e88b00dd7c8c2d58231e33581f6a",
+         "expected_crc32": 1405930119,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170386,
+         "crc32": 3464052835,
+         "sha256": "9c0e4570d5a12072e194b0be2df0daaab5385edb5ccae5a427038baed8a92bb2",
+         "expected_crc32": 3464052835,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_2.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170642,
+         "crc32": 36797161,
+         "sha256": "966b33c72f4a5d24c6383218b325b248f5d968c64522fc52d8fc89b432feb0a8",
+         "expected_crc32": 36797161,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_4",
+         "type": 2,
+         "size": 4413,
+         "offset": 4299170898,
+         "crc32": 2330435970,
+         "sha256": "586121945d3ac46e6f785eba2e43db136fc07345a1acd2322c5c407997bee2c3",
+         "expected_crc32": 2330435970,
+         "status": "OK"
+        },
+        {
+         "name": "hvImage_abl_emmc.img",
+         "type": 2,
+         "size": 33554432,
+         "offset": 4299175311,
+         "crc32": 1153042118,
+         "sha256": "28e432588c71978e2c76ad340d7448df28bc72f58a84dbcbae4b813c9ce32db5",
+         "expected_crc32": 1153042118,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332729743,
+         "crc32": 589707504,
+         "sha256": "70656b556be35849083b8c1a16b710fbf6a70f03c232d436c6cf1f9a996fe564",
+         "expected_crc32": 589707504,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_1.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4332729999,
+         "crc32": 3148824171,
+         "sha256": "6ac95d4a70455914d4eb2338a4ed15fb9be4f4154a3f8b6316c743a64af921f3",
+         "expected_crc32": 3148824171,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332730109,
+         "crc32": 3166433590,
+         "sha256": "620d5a638a53190750466253268ff2d9b58eb040714aeac2ec6c21fc5c33e181",
+         "expected_crc32": 3166433590,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage",
+         "type": 2,
+         "size": 6485424,
+         "offset": 4332730365,
+         "crc32": 4294967295,
+         "sha256": "6ecef42f51f5d72c5d6866051a0a093543bc9aa04d2953619c7e50cbe78e61fa",
+         "expected_crc32": 4294967295,
+         "status": "SENTINEL"
+        },
+        {
+         "name": "linux.config_2",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339215789,
+         "crc32": 2679968539,
+         "sha256": "1dc0ff94e8e3ecf8de3586984c81772abfa87f7d789ed8fbd159754dfca634f9",
+         "expected_crc32": 2679968539,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339220202,
+         "crc32": 1923135243,
+         "sha256": "a000fdbccd15d947f0854de2fe2d6411bbda9b6aadf16af8c557a96e60096667",
+         "expected_crc32": 1923135243,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339224615,
+         "crc32": 3556043433,
+         "sha256": "934f6105518cb94f4be9a4163444dd8a0ea203cc52654e0a54d005daa47c57f4",
+         "expected_crc32": 3556043433,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 2896,
+         "offset": 4339224871,
+         "crc32": 4233248627,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "linux.config_4.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339227767,
+         "crc32": 3650124137,
+         "sha256": "e82252218a84000f8099e4ebd9a72e952919afb71b0b3220c4313639a9aabd74",
+         "expected_crc32": 3650124137,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_2.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4339228023,
+         "crc32": 1232897105,
+         "sha256": "4f180e86e356ade3df6cb637ee73729c2e1ceefc474429efd81f6bdf6fd0ad94",
+         "expected_crc32": 1232897105,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_1",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339228133,
+         "crc32": 1744438674,
+         "sha256": "bdd0a671d2164200d460ab74389917ccb615bb8962951224878252f45873cbd1",
+         "expected_crc32": 1744438674,
+         "status": "OK"
+        },
+        {
+         "name": "hmvup.sh",
+         "type": 2,
+         "size": 34,
+         "offset": 4339232546,
+         "crc32": 1702464566,
+         "sha256": "686434eb8451254133693868e1677ab1747108d046ca18c96c32098132683214",
+         "expected_crc32": 1702464566,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5",
+         "type": 2,
+         "size": 4350,
+         "offset": 4339232580,
+         "crc32": 2906414268,
+         "sha256": "b92981947f4983707c86cdd00dc918da19c15a9e350dc752d9d64eee6278ade4",
+         "expected_crc32": 2906414268,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 18,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "linux.config_1.sign": 3459175297,
+        "linux.config_6": 1405930119,
+        "bzImage.sign": 3464052835,
+        "linux.config_2.sign": 36797161,
+        "linux.config_4": 2330435970,
+        "hvImage_abl_emmc.img": 1153042118,
+        "linux.config_3.sign": 589707504,
+        "mount_qnxrootfs_1.sh": 3148824171,
+        "linux.config_5.sign": 3166433590,
+        "bzImage": 4294967295,
+        "linux.config_2": 2679968539,
+        "linux.config_3": 1923135243,
+        "linux.config_6.sign": 3556043433,
+        "linux.config_4.sign": 3650124137,
+        "mount_qnxrootfs_2.sh": 1232897105,
+        "linux.config_1": 1744438674,
+        "hmvup.sh": 1702464566,
+        "linux.config_5": 2906414268
+       }
+      }
+     ],
+     "file_size": 4339236930,
+     "member": "Version13(RC2304)_Tx1CMM15x-x8x/MSOC/TG1CMM/ALLUPD-NAVI.pkg",
+     "scan_seconds": 6.1
+    }
+   ]
+  },
+  {
+   "version": "v14",
+   "file": "rb_update_2025_GR86_HU_A_14.zip",
+   "size": 3252581307,
+   "sha256": "bc4ddee1bff7a37d3a8d1c6ce2fb754bb2eea20ad7e15ffc59f5bcf32a3058aa",
+   "entries": [
+    {
+     "name": "AUDIO/02/HASHLIST.DAT",
+     "size": 32,
+     "compressed": 27,
+     "method": 8
+    },
+    {
+     "name": "AUDIO/02/LOADING_ADP.KWI",
+     "size": 186404,
+     "compressed": 75598,
+     "method": 8
+    },
+    {
+     "name": "MSOC/T41CMM/ALLUPD-NAVI.pkg",
+     "size": 4339236930,
+     "compressed": 1084173726,
+     "method": 8
+    },
+    {
+     "name": "MSOC/TG1CMM/ALLUPD-NAVI.pkg",
+     "size": 4339236930,
+     "compressed": 1084067566,
+     "method": 8
+    },
+    {
+     "name": "MSOC/TJ1CMM/ALLUPD-NAVI.pkg",
+     "size": 4339236930,
+     "compressed": 1084261638,
+     "method": 8
+    },
+    {
+     "name": "REPRO_MNG.csv",
+     "size": 5253,
+     "compressed": 588,
+     "method": 8
+    }
+   ],
+   "csv": {
+    "name": "REPRO_MNG.csv",
+    "size": 5253,
+    "sha256": "985bff458ae049b883b4378825cebf8c61c215d73d4958483930983a91d6629e",
+    "lines": 116,
+    "header": "ASSY\u3000\u54c1\u756a,MSOC,VCPU,CID,AUDIO,RADIO,DTV,SXM,MAP,GRC",
+    "rows": [
+     "468700310*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700311*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700312*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700314*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700315*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700316*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700319*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700320*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700322*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700323*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700327*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700328*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700329*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700336*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700339*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700340*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "468700352*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "468700353*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "468700356*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "468700357*,F17GBM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700359*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700360*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "468700361*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700364*,F12GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700365*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "468700366*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "468700367*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700368*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "468700395*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700396*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700399*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700400*,FC7BBM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700402*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700403*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700404*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700405*,FC2BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700406*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700407*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700408*,FC7BMM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700409*,FC7BHM,NA,NA,0229,NA,NA,NA,NA,NA",
+     "468700369*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700370*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700371*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700372*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700373*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700374*,F47CHM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700375*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700376*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700377*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700378*,F42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700379*,T42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700380*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700381*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700382*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800086*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800089*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "469800090*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "469800093*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "469800094*,F17GBM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800096*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800097*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "469800098*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800100*,F17GMM,F17GHV,NA,02,07,NA,NA,NA,NA",
+     "469800101*,F17GHM,F17GHV,NA,02,08,NA,NA,NA,NA",
+     "469800102*,F17GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800103*,F17GHM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800104*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800105*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800106*,F41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800107*,T41CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800108*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800109*,F47CHM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800110*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800111*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800112*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800113*,F42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800114*,T42CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800115*,F47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800116*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800117*,T47CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700477*,FG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700478*,TG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700479*,FG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700480*,TG1CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700481*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700482*,FG7CHM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700483*,FG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700484*,FG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700485*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700486*,FG2CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700487*,TG2CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700488*,FG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700489*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "468700490*,TG7CMM,NA,NA,02,NA,NA,NA,NA,NA",
+     "469800073*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800074*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800075*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800076*,F21SBM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800077*,F21SMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800078*,F21SHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800079*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800080*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800081*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800082*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800083*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800084*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800085*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800087*,F27WMM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800088*,F27WHM,F21SHV,NA,02,NA,NA,NA,NA,NA",
+     "469800099*,F12GMM,F17GHV,NA,02,NA,NA,NA,NA,NA",
+     "469800196*,FJ1CMM,NA,NA,NA,NA,NA,NA,NA,NA",
+     "469800198*,FJ1CMM,NA,NA,NA,NA,NA,NA,NA,NA",
+     "469800197*,TJ1CMM,NA,NA,NA,NA,NA,NA,NA,NA",
+     "469800199*,TJ1CMM,NA,NA,NA,NA,NA,NA,NA,NA",
+     "469800207*,FJ2CMM,NA,NA,NA,NA,NA,NA,NA,NA"
+    ]
+   },
+   "audio_hashlist": {
+    "name": "AUDIO/02/HASHLIST.DAT",
+    "size": 32,
+    "hex": "0010000100100c0000000000000000004c4f4144494e475f4144502e98261057"
+   },
+   "audio_kwi": {
+    "name": "AUDIO/02/LOADING_ADP.KWI",
+    "size": 186404,
+    "sha256": "fc01945b611a7b09db7872deb4c5f1297f29467a6b7f51cc020704d6afac6aef",
+    "magic@4": "YAMAH",
+    "core": "AUDIO",
+    "denso_magic": false
+   },
+   "pkgs": [
+    {
+     "header_size": 3828,
+     "platform": "NAVI",
+     "release": "2000-01-01-01",
+     "format": "T",
+     "group_count": 3,
+     "groups": [
+      {
+       "name": "NAVIQRFS",
+       "version": "T41CMM162-480",
+       "entry_count": 2,
+       "offset": 104,
+       "entries": [
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 3828,
+         "crc32": 1130471265,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "QNX_rfs.img",
+         "type": 2,
+         "size": 629145600,
+         "offset": 4004,
+         "crc32": 1915550338,
+         "expected_crc32": 1915550338,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "QNX_rfs.img": 1915550338
+       }
+      },
+      {
+       "name": "NAVILRFS",
+       "version": "T41CMM162-480",
+       "entry_count": 2,
+       "offset": 484,
+       "entries": [
+        {
+         "name": "Linux_rfs.img",
+         "type": 2,
+         "size": 3670016000,
+         "offset": 629149604,
+         "crc32": 30382216,
+         "expected_crc32": 30382216,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 4299165604,
+         "crc32": 1303976919,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "Linux_rfs.img": 30382216
+       }
+      },
+      {
+       "name": "NAVIHVOS",
+       "version": "T41CMM162-480",
+       "entry_count": 19,
+       "offset": 864,
+       "entries": [
+        {
+         "name": "linux.config_1.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299165780,
+         "crc32": 3459175297,
+         "sha256": "0246ba8f39ebc01446dc9c4c8e2fc4599866f304c8163a35cf5fc65e2c1f36a5",
+         "expected_crc32": 3459175297,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6",
+         "type": 2,
+         "size": 4350,
+         "offset": 4299166036,
+         "crc32": 1405930119,
+         "sha256": "d896d58712295cc1421a13822594df7c8b26e88b00dd7c8c2d58231e33581f6a",
+         "expected_crc32": 1405930119,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170386,
+         "crc32": 3464052835,
+         "sha256": "9c0e4570d5a12072e194b0be2df0daaab5385edb5ccae5a427038baed8a92bb2",
+         "expected_crc32": 3464052835,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_2.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170642,
+         "crc32": 36797161,
+         "sha256": "966b33c72f4a5d24c6383218b325b248f5d968c64522fc52d8fc89b432feb0a8",
+         "expected_crc32": 36797161,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_4",
+         "type": 2,
+         "size": 4413,
+         "offset": 4299170898,
+         "crc32": 2330435970,
+         "sha256": "586121945d3ac46e6f785eba2e43db136fc07345a1acd2322c5c407997bee2c3",
+         "expected_crc32": 2330435970,
+         "status": "OK"
+        },
+        {
+         "name": "hvImage_abl_emmc.img",
+         "type": 2,
+         "size": 33554432,
+         "offset": 4299175311,
+         "crc32": 2258420336,
+         "sha256": "79e78823cab4c261ea0c29057d76f5ffebf4d4741bceefa9a1e22285d7a3e392",
+         "expected_crc32": 2258420336,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332729743,
+         "crc32": 589707504,
+         "sha256": "70656b556be35849083b8c1a16b710fbf6a70f03c232d436c6cf1f9a996fe564",
+         "expected_crc32": 589707504,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_1.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4332729999,
+         "crc32": 3148824171,
+         "sha256": "6ac95d4a70455914d4eb2338a4ed15fb9be4f4154a3f8b6316c743a64af921f3",
+         "expected_crc32": 3148824171,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332730109,
+         "crc32": 3166433590,
+         "sha256": "620d5a638a53190750466253268ff2d9b58eb040714aeac2ec6c21fc5c33e181",
+         "expected_crc32": 3166433590,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage",
+         "type": 2,
+         "size": 6485424,
+         "offset": 4332730365,
+         "crc32": 4294967295,
+         "sha256": "6ecef42f51f5d72c5d6866051a0a093543bc9aa04d2953619c7e50cbe78e61fa",
+         "expected_crc32": 4294967295,
+         "status": "SENTINEL"
+        },
+        {
+         "name": "linux.config_2",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339215789,
+         "crc32": 2679968539,
+         "sha256": "1dc0ff94e8e3ecf8de3586984c81772abfa87f7d789ed8fbd159754dfca634f9",
+         "expected_crc32": 2679968539,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339220202,
+         "crc32": 1923135243,
+         "sha256": "a000fdbccd15d947f0854de2fe2d6411bbda9b6aadf16af8c557a96e60096667",
+         "expected_crc32": 1923135243,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339224615,
+         "crc32": 3556043433,
+         "sha256": "934f6105518cb94f4be9a4163444dd8a0ea203cc52654e0a54d005daa47c57f4",
+         "expected_crc32": 3556043433,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 2896,
+         "offset": 4339224871,
+         "crc32": 3318241268,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "linux.config_4.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339227767,
+         "crc32": 3650124137,
+         "sha256": "e82252218a84000f8099e4ebd9a72e952919afb71b0b3220c4313639a9aabd74",
+         "expected_crc32": 3650124137,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_2.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4339228023,
+         "crc32": 1232897105,
+         "sha256": "4f180e86e356ade3df6cb637ee73729c2e1ceefc474429efd81f6bdf6fd0ad94",
+         "expected_crc32": 1232897105,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_1",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339228133,
+         "crc32": 1744438674,
+         "sha256": "bdd0a671d2164200d460ab74389917ccb615bb8962951224878252f45873cbd1",
+         "expected_crc32": 1744438674,
+         "status": "OK"
+        },
+        {
+         "name": "hmvup.sh",
+         "type": 2,
+         "size": 34,
+         "offset": 4339232546,
+         "crc32": 1702464566,
+         "sha256": "686434eb8451254133693868e1677ab1747108d046ca18c96c32098132683214",
+         "expected_crc32": 1702464566,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5",
+         "type": 2,
+         "size": 4350,
+         "offset": 4339232580,
+         "crc32": 2906414268,
+         "sha256": "b92981947f4983707c86cdd00dc918da19c15a9e350dc752d9d64eee6278ade4",
+         "expected_crc32": 2906414268,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 18,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "linux.config_1.sign": 3459175297,
+        "linux.config_6": 1405930119,
+        "bzImage.sign": 3464052835,
+        "linux.config_2.sign": 36797161,
+        "linux.config_4": 2330435970,
+        "hvImage_abl_emmc.img": 2258420336,
+        "linux.config_3.sign": 589707504,
+        "mount_qnxrootfs_1.sh": 3148824171,
+        "linux.config_5.sign": 3166433590,
+        "bzImage": 4294967295,
+        "linux.config_2": 2679968539,
+        "linux.config_3": 1923135243,
+        "linux.config_6.sign": 3556043433,
+        "linux.config_4.sign": 3650124137,
+        "mount_qnxrootfs_2.sh": 1232897105,
+        "linux.config_1": 1744438674,
+        "hmvup.sh": 1702464566,
+        "linux.config_5": 2906414268
+       }
+      }
+     ],
+     "file_size": 4339236930,
+     "member": "MSOC/T41CMM/ALLUPD-NAVI.pkg",
+     "scan_seconds": 5.8
+    },
+    {
+     "header_size": 3828,
+     "platform": "NAVI",
+     "release": "2000-01-01-01",
+     "format": "T",
+     "group_count": 3,
+     "groups": [
+      {
+       "name": "NAVIQRFS",
+       "version": "TG1CMM160-980",
+       "entry_count": 2,
+       "offset": 104,
+       "entries": [
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 3828,
+         "crc32": 4142904438,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "QNX_rfs.img",
+         "type": 2,
+         "size": 629145600,
+         "offset": 4004,
+         "crc32": 3178765730,
+         "expected_crc32": 3178765730,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "QNX_rfs.img": 3178765730
+       }
+      },
+      {
+       "name": "NAVILRFS",
+       "version": "TG1CMM160-980",
+       "entry_count": 2,
+       "offset": 484,
+       "entries": [
+        {
+         "name": "Linux_rfs.img",
+         "type": 2,
+         "size": 3670016000,
+         "offset": 629149604,
+         "crc32": 1017788891,
+         "expected_crc32": 1017788891,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 4299165604,
+         "crc32": 2377138990,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "Linux_rfs.img": 1017788891
+       }
+      },
+      {
+       "name": "NAVIHVOS",
+       "version": "TG1CMM160-980",
+       "entry_count": 19,
+       "offset": 864,
+       "entries": [
+        {
+         "name": "linux.config_1.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299165780,
+         "crc32": 3459175297,
+         "sha256": "0246ba8f39ebc01446dc9c4c8e2fc4599866f304c8163a35cf5fc65e2c1f36a5",
+         "expected_crc32": 3459175297,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6",
+         "type": 2,
+         "size": 4350,
+         "offset": 4299166036,
+         "crc32": 1405930119,
+         "sha256": "d896d58712295cc1421a13822594df7c8b26e88b00dd7c8c2d58231e33581f6a",
+         "expected_crc32": 1405930119,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170386,
+         "crc32": 3464052835,
+         "sha256": "9c0e4570d5a12072e194b0be2df0daaab5385edb5ccae5a427038baed8a92bb2",
+         "expected_crc32": 3464052835,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_2.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170642,
+         "crc32": 36797161,
+         "sha256": "966b33c72f4a5d24c6383218b325b248f5d968c64522fc52d8fc89b432feb0a8",
+         "expected_crc32": 36797161,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_4",
+         "type": 2,
+         "size": 4413,
+         "offset": 4299170898,
+         "crc32": 2330435970,
+         "sha256": "586121945d3ac46e6f785eba2e43db136fc07345a1acd2322c5c407997bee2c3",
+         "expected_crc32": 2330435970,
+         "status": "OK"
+        },
+        {
+         "name": "hvImage_abl_emmc.img",
+         "type": 2,
+         "size": 33554432,
+         "offset": 4299175311,
+         "crc32": 1373460467,
+         "sha256": "7e65dcf29a8414e46f47712fca9247f4723df9728d8da85ae6688f8d1068aefb",
+         "expected_crc32": 1373460467,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332729743,
+         "crc32": 589707504,
+         "sha256": "70656b556be35849083b8c1a16b710fbf6a70f03c232d436c6cf1f9a996fe564",
+         "expected_crc32": 589707504,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_1.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4332729999,
+         "crc32": 3148824171,
+         "sha256": "6ac95d4a70455914d4eb2338a4ed15fb9be4f4154a3f8b6316c743a64af921f3",
+         "expected_crc32": 3148824171,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332730109,
+         "crc32": 3166433590,
+         "sha256": "620d5a638a53190750466253268ff2d9b58eb040714aeac2ec6c21fc5c33e181",
+         "expected_crc32": 3166433590,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage",
+         "type": 2,
+         "size": 6485424,
+         "offset": 4332730365,
+         "crc32": 4294967295,
+         "sha256": "6ecef42f51f5d72c5d6866051a0a093543bc9aa04d2953619c7e50cbe78e61fa",
+         "expected_crc32": 4294967295,
+         "status": "SENTINEL"
+        },
+        {
+         "name": "linux.config_2",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339215789,
+         "crc32": 2679968539,
+         "sha256": "1dc0ff94e8e3ecf8de3586984c81772abfa87f7d789ed8fbd159754dfca634f9",
+         "expected_crc32": 2679968539,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339220202,
+         "crc32": 1923135243,
+         "sha256": "a000fdbccd15d947f0854de2fe2d6411bbda9b6aadf16af8c557a96e60096667",
+         "expected_crc32": 1923135243,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339224615,
+         "crc32": 3556043433,
+         "sha256": "934f6105518cb94f4be9a4163444dd8a0ea203cc52654e0a54d005daa47c57f4",
+         "expected_crc32": 3556043433,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 2896,
+         "offset": 4339224871,
+         "crc32": 3492969877,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "linux.config_4.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339227767,
+         "crc32": 3650124137,
+         "sha256": "e82252218a84000f8099e4ebd9a72e952919afb71b0b3220c4313639a9aabd74",
+         "expected_crc32": 3650124137,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_2.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4339228023,
+         "crc32": 1232897105,
+         "sha256": "4f180e86e356ade3df6cb637ee73729c2e1ceefc474429efd81f6bdf6fd0ad94",
+         "expected_crc32": 1232897105,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_1",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339228133,
+         "crc32": 1744438674,
+         "sha256": "bdd0a671d2164200d460ab74389917ccb615bb8962951224878252f45873cbd1",
+         "expected_crc32": 1744438674,
+         "status": "OK"
+        },
+        {
+         "name": "hmvup.sh",
+         "type": 2,
+         "size": 34,
+         "offset": 4339232546,
+         "crc32": 1702464566,
+         "sha256": "686434eb8451254133693868e1677ab1747108d046ca18c96c32098132683214",
+         "expected_crc32": 1702464566,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5",
+         "type": 2,
+         "size": 4350,
+         "offset": 4339232580,
+         "crc32": 2906414268,
+         "sha256": "b92981947f4983707c86cdd00dc918da19c15a9e350dc752d9d64eee6278ade4",
+         "expected_crc32": 2906414268,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 18,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "linux.config_1.sign": 3459175297,
+        "linux.config_6": 1405930119,
+        "bzImage.sign": 3464052835,
+        "linux.config_2.sign": 36797161,
+        "linux.config_4": 2330435970,
+        "hvImage_abl_emmc.img": 1373460467,
+        "linux.config_3.sign": 589707504,
+        "mount_qnxrootfs_1.sh": 3148824171,
+        "linux.config_5.sign": 3166433590,
+        "bzImage": 4294967295,
+        "linux.config_2": 2679968539,
+        "linux.config_3": 1923135243,
+        "linux.config_6.sign": 3556043433,
+        "linux.config_4.sign": 3650124137,
+        "mount_qnxrootfs_2.sh": 1232897105,
+        "linux.config_1": 1744438674,
+        "hmvup.sh": 1702464566,
+        "linux.config_5": 2906414268
+       }
+      }
+     ],
+     "file_size": 4339236930,
+     "member": "MSOC/TG1CMM/ALLUPD-NAVI.pkg",
+     "scan_seconds": 5.8
+    },
+    {
+     "header_size": 3828,
+     "platform": "NAVI",
+     "release": "2000-01-01-01",
+     "format": "T",
+     "group_count": 3,
+     "groups": [
+      {
+       "name": "NAVIQRFS",
+       "version": "TJ1CMM040-480",
+       "entry_count": 2,
+       "offset": 104,
+       "entries": [
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 3828,
+         "crc32": 2175311409,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "QNX_rfs.img",
+         "type": 2,
+         "size": 629145600,
+         "offset": 4004,
+         "crc32": 736150331,
+         "expected_crc32": 736150331,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "QNX_rfs.img": 736150331
+       }
+      },
+      {
+       "name": "NAVILRFS",
+       "version": "TJ1CMM040-480",
+       "entry_count": 2,
+       "offset": 484,
+       "entries": [
+        {
+         "name": "Linux_rfs.img",
+         "type": 2,
+         "size": 3670016000,
+         "offset": 629149604,
+         "crc32": 2647326095,
+         "expected_crc32": 2647326095,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 176,
+         "offset": 4299165604,
+         "crc32": 3679555397,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 1,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "Linux_rfs.img": 2647326095
+       }
+      },
+      {
+       "name": "NAVIHVOS",
+       "version": "TJ1CMM040-480",
+       "entry_count": 19,
+       "offset": 864,
+       "entries": [
+        {
+         "name": "linux.config_1.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299165780,
+         "crc32": 3459175297,
+         "sha256": "0246ba8f39ebc01446dc9c4c8e2fc4599866f304c8163a35cf5fc65e2c1f36a5",
+         "expected_crc32": 3459175297,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6",
+         "type": 2,
+         "size": 4350,
+         "offset": 4299166036,
+         "crc32": 1405930119,
+         "sha256": "d896d58712295cc1421a13822594df7c8b26e88b00dd7c8c2d58231e33581f6a",
+         "expected_crc32": 1405930119,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170386,
+         "crc32": 3464052835,
+         "sha256": "9c0e4570d5a12072e194b0be2df0daaab5385edb5ccae5a427038baed8a92bb2",
+         "expected_crc32": 3464052835,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_2.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4299170642,
+         "crc32": 36797161,
+         "sha256": "966b33c72f4a5d24c6383218b325b248f5d968c64522fc52d8fc89b432feb0a8",
+         "expected_crc32": 36797161,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_4",
+         "type": 2,
+         "size": 4413,
+         "offset": 4299170898,
+         "crc32": 2330435970,
+         "sha256": "586121945d3ac46e6f785eba2e43db136fc07345a1acd2322c5c407997bee2c3",
+         "expected_crc32": 2330435970,
+         "status": "OK"
+        },
+        {
+         "name": "hvImage_abl_emmc.img",
+         "type": 2,
+         "size": 33554432,
+         "offset": 4299175311,
+         "crc32": 3837712459,
+         "sha256": "00d49c19f9311088bf8b7a665e85db932bfc8c7ad5865909305a1cf35afbf3f1",
+         "expected_crc32": 3837712459,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332729743,
+         "crc32": 589707504,
+         "sha256": "70656b556be35849083b8c1a16b710fbf6a70f03c232d436c6cf1f9a996fe564",
+         "expected_crc32": 589707504,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_1.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4332729999,
+         "crc32": 3148824171,
+         "sha256": "6ac95d4a70455914d4eb2338a4ed15fb9be4f4154a3f8b6316c743a64af921f3",
+         "expected_crc32": 3148824171,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4332730109,
+         "crc32": 3166433590,
+         "sha256": "620d5a638a53190750466253268ff2d9b58eb040714aeac2ec6c21fc5c33e181",
+         "expected_crc32": 3166433590,
+         "status": "OK"
+        },
+        {
+         "name": "bzImage",
+         "type": 2,
+         "size": 6485424,
+         "offset": 4332730365,
+         "crc32": 4294967295,
+         "sha256": "6ecef42f51f5d72c5d6866051a0a093543bc9aa04d2953619c7e50cbe78e61fa",
+         "expected_crc32": 4294967295,
+         "status": "SENTINEL"
+        },
+        {
+         "name": "linux.config_2",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339215789,
+         "crc32": 2679968539,
+         "sha256": "1dc0ff94e8e3ecf8de3586984c81772abfa87f7d789ed8fbd159754dfca634f9",
+         "expected_crc32": 2679968539,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_3",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339220202,
+         "crc32": 1923135243,
+         "sha256": "a000fdbccd15d947f0854de2fe2d6411bbda9b6aadf16af8c557a96e60096667",
+         "expected_crc32": 1923135243,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_6.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339224615,
+         "crc32": 3556043433,
+         "sha256": "934f6105518cb94f4be9a4163444dd8a0ea203cc52654e0a54d005daa47c57f4",
+         "expected_crc32": 3556043433,
+         "status": "OK"
+        },
+        {
+         "name": "HASHLISTEX.DAT",
+         "type": 2,
+         "size": 2896,
+         "offset": 4339224871,
+         "crc32": 3433510575,
+         "expected_crc32": null,
+         "status": "NO_RECORD"
+        },
+        {
+         "name": "linux.config_4.sign",
+         "type": 2,
+         "size": 256,
+         "offset": 4339227767,
+         "crc32": 3650124137,
+         "sha256": "e82252218a84000f8099e4ebd9a72e952919afb71b0b3220c4313639a9aabd74",
+         "expected_crc32": 3650124137,
+         "status": "OK"
+        },
+        {
+         "name": "mount_qnxrootfs_2.sh",
+         "type": 2,
+         "size": 110,
+         "offset": 4339228023,
+         "crc32": 1232897105,
+         "sha256": "4f180e86e356ade3df6cb637ee73729c2e1ceefc474429efd81f6bdf6fd0ad94",
+         "expected_crc32": 1232897105,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_1",
+         "type": 2,
+         "size": 4413,
+         "offset": 4339228133,
+         "crc32": 1744438674,
+         "sha256": "bdd0a671d2164200d460ab74389917ccb615bb8962951224878252f45873cbd1",
+         "expected_crc32": 1744438674,
+         "status": "OK"
+        },
+        {
+         "name": "hmvup.sh",
+         "type": 2,
+         "size": 34,
+         "offset": 4339232546,
+         "crc32": 1702464566,
+         "sha256": "686434eb8451254133693868e1677ab1747108d046ca18c96c32098132683214",
+         "expected_crc32": 1702464566,
+         "status": "OK"
+        },
+        {
+         "name": "linux.config_5",
+         "type": 2,
+         "size": 4350,
+         "offset": 4339232580,
+         "crc32": 2906414268,
+         "sha256": "b92981947f4983707c86cdd00dc918da19c15a9e350dc752d9d64eee6278ade4",
+         "expected_crc32": 2906414268,
+         "status": "OK"
+        }
+       ],
+       "hashlistex": {
+        "hsize": 16,
+        "count": 18,
+        "recsz": 160,
+        "flags": 32768
+       },
+       "hashlistex_records": {
+        "linux.config_1.sign": 3459175297,
+        "linux.config_6": 1405930119,
+        "bzImage.sign": 3464052835,
+        "linux.config_2.sign": 36797161,
+        "linux.config_4": 2330435970,
+        "hvImage_abl_emmc.img": 3837712459,
+        "linux.config_3.sign": 589707504,
+        "mount_qnxrootfs_1.sh": 3148824171,
+        "linux.config_5.sign": 3166433590,
+        "bzImage": 4294967295,
+        "linux.config_2": 2679968539,
+        "linux.config_3": 1923135243,
+        "linux.config_6.sign": 3556043433,
+        "linux.config_4.sign": 3650124137,
+        "mount_qnxrootfs_2.sh": 1232897105,
+        "linux.config_1": 1744438674,
+        "hmvup.sh": 1702464566,
+        "linux.config_5": 2906414268
+       }
+      }
+     ],
+     "file_size": 4339236930,
+     "member": "MSOC/TJ1CMM/ALLUPD-NAVI.pkg",
+     "scan_seconds": 5.8
+    }
+   ]
+  }
+ ]
+}
