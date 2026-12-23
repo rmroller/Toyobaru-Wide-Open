@@ -22,6 +22,18 @@ Research documents label evidence as **[V] Verified**, **[I] Inferred**, **[E] E
 
 Contributions should add sanitized, reproducible evidence with its method and source. Do not commit firmware or dump images, raw captures, credentials, keys, private identities, VINs, serial numbers, generated output, or uncommitted work from other repositories. Record unknowns and limitations alongside positive results.
 
+## License
+The project's own code and documentation are released under the [MIT License](LICENSE).
+
+Third-party material is not covered by the MIT License and keeps its own terms. This includes:
+- hp3721's [68RG](https://github.com/hp3721/68RG) repository, kept locally as a provenance snapshot under `docs/reference/68rg/` (not tracked), and the 68RG-derived code in `headunit-emu/` and `root-ssh/`. 68RG publishes no license.
+- The Toyota T-SB-0110-24 Rev1 service bulletin PDF (`docs/reference/firmware/bulletins/`, not tracked).
+- QEMU patches and QEMU-derived device code (`headunit-emu/qemu/*.patch`, `tools/graphics/sdio_lab/qemu_*.inc`): GPL-2.0-or-later.
+- BlueZ-derived code (`tools/graphics/radio_peer/bluez_peer.c`): LGPL-2.1-or-later.
+- The ivi-wm Wayland protocol (`tools/graphics/ivi-wm.xml`): Advanced Driver Information Technology, MIT-style notice in the file.
+- The Cogent Embedded SDK container definition (`headunit-emu/paired-a14/sdk/Dockerfile`), subject to Cogent Embedded's license terms.
+- Names, screenshots and analysis of Toyota, Subaru, Denso, CSR, Apple and BlackBerry QNX software, which remain the property of their owners.
+The same paths under `headunit-emu/paired-a14/source-kit/` carry the same terms.
 ## Questions and credits
 
 Use GitHub issues for questions or research discussion. This project acknowledges the original 68RG work and the community research sources recorded in the [source register](docs/research/sources.md).
