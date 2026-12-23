@@ -87,6 +87,7 @@ root-ssh/build-ssh-package-v3/plan.md
 root-ssh/build-ssh-package-v3/report.md
 root-ssh/build-ssh-package-v3/verify_v3_ap_config.py
 root-ssh/build-ssh-package-v3/task-build-ssh-package-v3/
+root-ssh/build-ssh-package-v3/*.log
 
 # Third-party 68RG provenance snapshots (docs/research/sources.md: not added).
 docs/reference/68rg/
