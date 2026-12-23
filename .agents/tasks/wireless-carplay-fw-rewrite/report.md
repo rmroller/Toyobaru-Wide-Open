@@ -272,6 +272,75 @@ must be edited before it can join a real network — is only provable by flashin
 
 ---
 
+## 5b. `TG1CMM182-980` — root SSH key-mismatch fix (this session)
+
+`181-980` was flashed and confirmed installed, and it proved the `judge_kenpro.sh` fix: wired
+SSH on `eth_debug` (`root@192.168.3.55:5657`) now completes a full SSH handshake. But login
+still fails. The cause, confirmed on-car: `181`'s `/home/root/.ssh/authorized_keys` was carried
+forward from `180` unchanged and contains only the public key `gr86-headunit-owner`
+(`<redacted public key>`). Nobody in this session's chain of
+work holds that key's private half — it was never generated or stored locally — so pubkey auth
+has no usable credential, and empty-password login was also rejected on-car (root's shadow
+entry carries a real password hash on `181`, not an empty one), leaving no way in over `eth_debug`
+despite the transport working.
+
+**`182-980` adds, on top of the already-edited `181` rootfs (all `181` payload preserved,
+nothing else changed):**
+
+| Path | Change |
+|---|---|
+| `/home/root/.ssh/authorized_keys` | replaced with the `gr86-rootssh` public key (`<redacted public key>`) — the key whose private half the operator actually holds (`local-files/local-data/ssh-pkg-68rg/build/gr86_ssh_key.pub`). `/home/root/.ssh` stays 700, the file 600, both 0:0. |
+| `/etc/shadow` root entry | password field cleared (`root::`) as a password-fallback belt-and-suspenders path, mirroring the known-good wireless-SSH build's root edit (`root-ssh/build-ssh-package-v3/work/guest-out/do_edits.sh`). `adit-service`'s existing shadow entry (already `adit-service:::…`) was left untouched — out of scope. |
+| `/etc/ssh/sshd_config` | no structural change needed — `181`'s single `Match User root` block already set `PermitRootLogin yes` and `PasswordAuthentication yes`; it was missing `PermitEmptyPasswords yes`, which was added to that same block (one line, no new `Match` block) so the empty-password fallback actually works under the global `PermitEmptyPasswords no` posture. |
+| `/usr/etc/version/linux/msoc_ver` | `TG1CMM181-980` → `TG1CMM182-980` (13 bytes in, 13 bytes out) |
+
+Edited via WSL loop-mount of a working copy of `181`'s `Linux_rfs.img` (not debugfs — same
+space-in-path reason as `181`). `e2fsck -fn` clean before and after
+(`evidence/package_e2fsck_182.txt`). `181`'s payload — patched `unifi_sdio.ko` (`bada7570…`),
+`judge_kenpro.sh` line 39 `exit 1`, `gr86-wifi-station` service + conf + enable symlink,
+`gr86_cp_ident_shim.so` + `cpident.conf`, the `cplay-hostapd`/`wifi-setup`/`cplay-dhcpd`/
+`gr86-ap-vif-bringup` AP enable symlinks, `gr86_ap_vif_bringup`, the `gr86-ssh-firewall` enable
+symlink, and `carplay.cfg`'s `vocoderInfo` section — was read back and spot-checked present and
+unchanged (`evidence/package_rootfs_readback_182.txt`).
+
+**Validation:**
+
+- `validate_pkg.py … --version TG1CMM182-980` → `PASS: canonical structure, contiguous data,
+  CRCs, rootfs, and all NAVIHVOS bytes verified` (`evidence/package_validation_182.txt`).
+- `gate_sim.py … --current TG1CMM181-980` → `ALL GATES PASS` (`evidence/package_gate_sim_182.txt`);
+  G4 confirms `182-980 > 181-980`; G7 confirms all 14 signed entries (`bzImage`/`bzImage.sign`/
+  `linux.config_1..6`/`.sign`) remain byte-identical to the official source — untouched.
+- `e2fsck -fn` on the edited rootfs: clean (`evidence/package_e2fsck_182.txt`).
+- Final package: `package/ALLUPD-NAVI-182.pkg`, **3,710,090,770 B**, SHA-256
+  **`ef287789caf97e9653f9ee0e02fe3cb3b86d067f7f07b5abc737597d18204733`**
+  (`evidence/package_hashes_182.txt`). The `181` package (`package/ALLUPD-NAVI-181.pkg`) and the
+  `180` package were left untouched as fallbacks.
+- Readback of `authorized_keys`: `<redacted public key>`,
+  perms `700 0:0` (`/home/root/.ssh`) / `600 0:0` (`authorized_keys`). Root shadow: `root::`
+  (empty password field). `sshd_config`'s only `Match User root` block: `PermitRootLogin yes`,
+  `PasswordAuthentication yes`, `PermitEmptyPasswords yes`, under an unchanged global posture of
+  `PermitRootLogin no` / `PasswordAuthentication no` / `PermitEmptyPasswords no`
+  (`evidence/package_rootfs_readback_182.txt`).
+- Staged to `F:\MSOC\TG1CMM\ALLUPD-NAVI.pkg` (overwriting the `181` copy). F: copy hash confirmed
+  to match the built package byte-for-byte (`evidence/stage_f_182.txt`); F: drive is FAT32 on a
+  removable USB flash drive, and an initial `Copy-Item`-based copy silently produced a
+  size-correct but hash-mismatched file twice in a row before an explicit read/write-with-fsync
+  copy matched — the final staged copy was independently re-hashed and confirmed identical to the
+  built package, so this is recorded as a verified-good copy, not an assumed one.
+  `F:\REPRO_MNG.csv` and `F:\AUDIO\` were left untouched; the whole drive was walked afterward and
+  contains exactly one `ALLUPD-NAVI*` file, at `F:\MSOC\TG1CMM\ALLUPD-NAVI.pkg`.
+
+**Still unverified — the car was not touched in this session:** whether `182-980` actually
+installs and whether `ssh -p 5657 root@192.168.3.55` (with the `gr86-rootssh` private key, or
+with `-o PubkeyAuthentication=no` and an empty password) succeeds once flashed. The key and
+shadow edits are structurally correct and read back exactly as written, and `sshd_config`'s
+`Match User root` block is coherent (single block, no duplicates, all three directives needed
+for the dual key/empty-password path), but sshd's actual accept/reject decision — and whether
+sshd's own strict-permissions check on `/home/root/.ssh` and `authorized_keys` is satisfied by
+the 700/600 0:0 values set here — is only provable by flashing and testing.
+
+---
+
 ## 5. Honest offline limits and the exact next-car-session steps
 
 **Nothing in this package's on-car behavior was verified. The car was disconnected for the

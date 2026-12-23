@@ -1,0 +1,3 @@
+built=D:\Downloads\Kiro WorkSpaces\Toyobaru-Wide-Open\.agents\tasks\wireless-carplay-fw-rewrite\package\ALLUPD-NAVI-182.pkg size=3710090770 sha256=ef287789caf97e9653f9ee0e02fe3cb3b86d067f7f07b5abc737597d18204733
+staged=F:\MSOC\TG1CMM\ALLUPD-NAVI.pkg size=3710090770 sha256=ef287789caf97e9653f9ee0e02fe3cb3b86d067f7f07b5abc737597d18204733
+match=YES

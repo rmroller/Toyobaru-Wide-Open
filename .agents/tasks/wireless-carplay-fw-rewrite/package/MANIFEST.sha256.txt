@@ -12,5 +12,11 @@ gr86_cp_ident_shim.so       28536  e78380cac2890acbff47cd59995097665c750531968d0
 ALLUPD-NAVI-181.pkg    3710090770  2088aa2cb4f70f80b5d4568908a9c229cc72f99174c2e4d65868d6f805a0cc38
 Linux_rfs.181.img      3670016000  (edited copy of Linux_rfs.img; see evidence/package_rootfs_readback_181.txt)
 
+# TG1CMM182-980 (this session) — fixes the 181 root-key mismatch (installs gr86-rootssh pubkey
+# + empty-password fallback), built from the 181 rootfs above (Linux_rfs.181.img is the 181
+# base; 182 edits applied to a copy):
+ALLUPD-NAVI-182.pkg    3710090770  ef287789caf97e9653f9ee0e02fe3cb3b86d067f7f07b5abc737597d18204733
+Linux_rfs.182.img      3670016000  530ca18490f284e61436d0f91dee38b35be0066698ce052221c845160f893a44
+
 # Official source (input, not produced here):
 # ALLUPD-NAVI.pkg (official) 4339236930  85d3812dec3813ab5cdeb5e2a8ee76622744992b041c9d88e915f370f29e8775
